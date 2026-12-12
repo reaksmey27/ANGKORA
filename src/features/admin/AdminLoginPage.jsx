@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowLeft, LockKeyhole, ShieldCheck } from "lucide-react";
-import { Link, useNavigate } from "react-router-dom";
+import { useNavigate } from "react-router-dom";
 import { isAdminSupabaseConfigured } from "../../services/adminSupabase";
 import { useAdminAuth } from "./AdminAuthContext";
 
@@ -33,13 +33,13 @@ function AdminLoginPage() {
   return (
     <main className="min-h-screen bg-stone-100 px-4 py-10 flex items-center justify-center">
       <section className="w-full max-w-md rounded-3xl bg-white border border-stone-200 shadow-xl p-7 sm:p-9">
-        <Link
-          to="/"
+        <a
+          href="/"
           className="inline-flex items-center gap-2 text-sm text-stone-500 hover:text-stone-900"
         >
           <ArrowLeft className="w-4 h-4" />
           Marketplace
-        </Link>
+        </a>
         <div className="mt-8 flex items-center gap-3">
           <span className="w-12 h-12 rounded-2xl bg-[#801428] text-white flex items-center justify-center">
             <LockKeyhole className="w-5 h-5" />

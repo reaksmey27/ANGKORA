@@ -14,7 +14,7 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { Link, NavLink, Outlet, useNavigate } from "react-router-dom";
+import { NavLink, Outlet, useNavigate } from "react-router-dom";
 import { adminSupabase } from "../../services/adminSupabase";
 import { useAdminAuth } from "./AdminAuthContext";
 
@@ -76,13 +76,13 @@ function AdminDashboardLayout() {
         ))}
       </nav>
       <div className="border-t border-white/10 p-3">
-        <Link
-          to="/"
+        <a
+          href="/"
           className="mb-1 flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-stone-300 hover:bg-white/10 hover:text-white"
         >
           <Store className="h-4 w-4" />
           View User Website
-        </Link>
+        </a>
         <button
           type="button"
           onClick={handleSignOut}
@@ -145,13 +145,13 @@ function AdminDashboardLayout() {
               {admin?.display_name || "Administrator"}
             </p>
           </div>
-          <Link
-            to="/"
+          <a
+            href="/"
             className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-stone-200 px-3 text-xs font-semibold text-stone-700 hover:bg-stone-50"
           >
             <Store className="h-4 w-4" />
             <span className="hidden sm:inline">View User Website</span>
-          </Link>
+          </a>
         </header>
         <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
           <Outlet />
