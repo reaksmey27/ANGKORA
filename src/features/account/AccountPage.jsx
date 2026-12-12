@@ -62,11 +62,19 @@ function CambodiaFlagIcon() {
     </svg>
   );
 }
-function EnglishFlagBadge() {
+function EnglishFlagIcon() {
   return (
-    <span className="text-[11px] font-display font-bold tracking-tight text-[#801428] dark:text-[#E598A5]">
-      EN
-    </span>
+    <svg
+      viewBox="0 0 28 20"
+      className="w-6 h-4 rounded-[3px] overflow-hidden shadow-xs"
+      aria-hidden="true"
+    >
+      <rect width="28" height="20" fill="#012169" />
+      <path d="M0 0 28 20M28 0 0 20" stroke="#FFFFFF" strokeWidth="4" />
+      <path d="M0 0 28 20M28 0 0 20" stroke="#C8102E" strokeWidth="1.5" />
+      <path d="M14 0v20M0 10h28" stroke="#FFFFFF" strokeWidth="7" />
+      <path d="M14 0v20M0 10h28" stroke="#C8102E" strokeWidth="3" />
+    </svg>
   );
 }
 function AccountPage({
@@ -860,7 +868,7 @@ function AccountPage({
                 {settings.language === "km" ? (
                   <CambodiaFlagIcon />
                 ) : (
-                  <EnglishFlagBadge />
+                  <EnglishFlagIcon />
                 )}
               </button>
             </div>
