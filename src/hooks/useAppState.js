@@ -1,88 +1,70 @@
 import { useCallback, useEffect, useState } from "react";
 import { createInitialAppState, loadAppState, saveAppState } from "../services/storageService";
+import {
+  callTelegramAppFunction,
+  isSupabaseConfigured,
+} from "../services/supabaseApi";
 import { addItemToCart, updateCartItemQuantity } from "../utils/catalogLogic";
-function useAppState(telegramUser, telegramVerified) {
+function useAppState(telegramUser, telegramVerified, telegramInitData) {
   const [state, setState] = useState(() => loadAppState());
   const [catalogItems, setCatalogItems] = useState([]);
   const [categories, setCategories] = useState([]);
   const [globalSettings, setGlobalSettings] = useState(null);
   const [userModeration, setUserModeration] = useState(null);
+  const [backendError, setBackendError] = useState("");
   useEffect(() => {
     saveAppState(state);
   }, [state]);
   const refreshBootstrap = useCallback(async () => {
-    try {
-      const params = new URLSearchParams();
-      if (state.profile.username) params.set("username", state.profile.username);
-      if (state.profile.telegramId !== null) {
-        params.set("telegramId", String(state.profile.telegramId));
-      }
-      const res = await fetch(`/api/public/bootstrap?${params.toString()}`);
-      if (!res.ok) return;
-      const data = await res.json();
-      if (Array.isArray(data.items)) {
-        setCatalogItems(data.items);
-      }
-      if (Array.isArray(data.categories)) {
-        setCategories(data.categories);
-      }
-      if (data.settings) {
-        setGlobalSettings(data.settings);
-      }
-      if (data.userStatus) {
-        setUserModeration(data.userStatus);
-      }
-    } catch {
+    if (!isSupabaseConfigured()) return;
+    const data = await callTelegramAppFunction(
+      "bootstrap",
+      telegramVerified ? telegramInitData : "",
+    );
+    setCatalogItems(Array.isArray(data.items) ? data.items : []);
+    setCategories(Array.isArray(data.categories) ? data.categories : []);
+    setGlobalSettings(data.settings ?? null);
+    setUserModeration(data.userStatus ?? null);
+    if (data.profile && data.appState) {
+      setState((previous) => ({
+        ...previous,
+        profile: { ...previous.profile, ...data.profile },
+        settings: { ...previous.settings, ...data.appState.settings },
+        inquiries: data.appState.inquiries,
+        activity: data.appState.activity,
+        notifications: data.appState.notifications,
+        supportTickets: data.appState.supportTickets,
+      }));
     }
-  }, [state.profile.username, state.profile.telegramId]);
+    setBackendError("");
+  }, [telegramInitData, telegramVerified]);
   useEffect(() => {
-    void refreshBootstrap();
+    void refreshBootstrap().catch((error) => {
+      setBackendError(error instanceof Error ? error.message : "Unable to load Supabase data.");
+    });
   }, [refreshBootstrap]);
   useEffect(() => {
     if (!telegramUser) return;
     setState((prev) => {
+      const base = prev.profile.telegramId === telegramUser.id
+        ? prev
+        : createInitialAppState();
       const fullName = [telegramUser.first_name, telegramUser.last_name].filter(Boolean).join(" ");
       if (prev.profile.telegramId === telegramUser.id && prev.profile.telegramVerified === telegramVerified) {
         return prev;
       }
       return {
-        ...prev,
+        ...base,
         profile: {
-          ...prev.profile,
+          ...base.profile,
           telegramId: telegramUser.id,
-          username: telegramUser.username || prev.profile.username,
-          displayName: fullName || prev.profile.displayName,
+          username: telegramUser.username || base.profile.username,
+          displayName: fullName || base.profile.displayName,
           telegramVerified
         }
       };
     });
   }, [telegramUser, telegramVerified]);
-  const syncUserWithBackend = useCallback(async (profile) => {
-    try {
-      const res = await fetch("/api/public/users/sync", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          telegramId: profile.telegramId,
-          username: profile.username,
-          displayName: profile.displayName,
-          phone: profile.phone,
-          city: profile.city,
-          addressLat: profile.addressLat,
-          addressLng: profile.addressLng,
-          addressPlaceId: profile.addressPlaceId,
-          hairProfile: profile.hairProfile,
-          telegramVerified: profile.telegramVerified
-        })
-      });
-      if (!res.ok) return;
-      const data = await res.json();
-      if (data.userStatus) {
-        setUserModeration(data.userStatus);
-      }
-    } catch {
-    }
-  }, []);
   const appendActivity = (prev, title, detail, category) => [
     {
       id: `act-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -94,7 +76,7 @@ function useAppState(telegramUser, telegramVerified) {
     ...prev.activity
   ];
   const submitProductInquiry = useCallback(
-    (input) => {
+    async (input) => {
       if (userModeration?.isBanned) {
         throw new Error(
           userModeration.bannedReason || "Your account access has been suspended."
@@ -104,13 +86,26 @@ function useAppState(telegramUser, telegramVerified) {
         throw new Error("New product inquiries are temporarily paused.");
       }
       const refNum = Math.floor(1050 + Math.random() * 8900);
-      const referenceCode = `MC-${refNum}`;
       const nowIso = new Date().toISOString();
       const cleanedPhone = input.phone.trim();
       const cleanedDistrict = input.deliveryDistrict.trim();
-      const newInquiry = {
+      const response = telegramVerified
+        ? await callTelegramAppFunction("create-inquiries", telegramInitData, {
+          items: [{
+            productId: input.product.id,
+            quantity: input.quantity,
+          }],
+          phone: cleanedPhone,
+          deliveryDistrict: cleanedDistrict,
+          deliveryLat: input.deliveryLat,
+          deliveryLng: input.deliveryLng,
+          deliveryPlaceId: input.deliveryPlaceId,
+          note: input.note.trim(),
+        })
+        : null;
+      const newInquiry = response?.inquiries?.[0] ?? {
         id: `inq-${Date.now()}`,
-        referenceCode,
+        referenceCode: `MC-${refNum}`,
         productId: input.product.id,
         productName: input.product.name,
         quantity: input.quantity,
@@ -121,8 +116,9 @@ function useAppState(telegramUser, telegramVerified) {
         deliveryPlaceId: input.deliveryPlaceId,
         note: input.note.trim(),
         status: "Pending Review",
-        createdAt: nowIso
+        createdAt: nowIso,
       };
+      const referenceCode = newInquiry.referenceCode;
       setState((prev) => {
         const hasCoords = typeof input.deliveryLat === "number" && typeof input.deliveryLng === "number";
         const nextProfile = hasCoords || cleanedPhone ? {
@@ -158,20 +154,9 @@ function useAppState(telegramUser, telegramVerified) {
           ]
         };
       });
-      void fetch("/api/public/inquiries", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          username: state.profile.username,
-          telegramId: state.profile.telegramId,
-          displayName: state.profile.displayName,
-          inquiry: newInquiry
-        })
-      }).catch(() => {
-      });
       return referenceCode;
     },
-    [state.profile.username, state.profile.telegramId, state.profile.displayName, userModeration, globalSettings]
+    [telegramInitData, telegramVerified, userModeration, globalSettings]
   );
   const addToCart = useCallback((product, quantity = 1) => {
     setState((prev) => ({
@@ -192,7 +177,7 @@ function useAppState(telegramUser, telegramVerified) {
     }));
   }, []);
   const submitCartInquiries = useCallback(
-    (input) => {
+    async (input) => {
       if (userModeration?.isBanned) {
         throw new Error(
           userModeration.bannedReason || "Your account access has been suspended."
@@ -208,7 +193,21 @@ function useAppState(telegramUser, telegramVerified) {
       const nowIso = new Date(nowMs).toISOString();
       const cleanedPhone = input.phone.trim();
       const cleanedDistrict = input.deliveryDistrict.trim();
-      const createdRecords = state.cart.map((item, idx) => {
+      const response = telegramVerified
+        ? await callTelegramAppFunction("create-inquiries", telegramInitData, {
+          items: state.cart.map((item) => ({
+            productId: item.productId,
+            quantity: item.quantity,
+          })),
+          phone: cleanedPhone,
+          deliveryDistrict: cleanedDistrict,
+          deliveryLat: input.deliveryLat,
+          deliveryLng: input.deliveryLng,
+          deliveryPlaceId: input.deliveryPlaceId,
+          note: input.note.trim(),
+        })
+        : null;
+      const createdRecords = response?.inquiries ?? state.cart.map((item, idx) => {
         const refNum = Math.floor(1050 + Math.random() * 8900);
         return {
           id: `inq-${nowMs}-${idx}`,
@@ -264,24 +263,17 @@ function useAppState(telegramUser, telegramVerified) {
           ]
         };
       });
-      for (const inquiry of createdRecords) {
-        void fetch("/api/public/inquiries", {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            username: state.profile.username,
-            telegramId: state.profile.telegramId,
-            displayName: state.profile.displayName,
-            inquiry
-          })
-        }).catch(() => {
-        });
-      }
       return refCodes;
     },
-    [state.cart, state.profile.username, state.profile.telegramId, state.profile.displayName, userModeration, globalSettings]
+    [telegramInitData, telegramVerified, state.cart, userModeration, globalSettings]
   );
-  const updateInquiryStatus = useCallback((inquiryId, nextStatus) => {
+  const updateInquiryStatus = useCallback(async (inquiryId, nextStatus) => {
+    if (telegramVerified) {
+      await callTelegramAppFunction("update-inquiry-status", telegramInitData, {
+        inquiryId,
+        status: nextStatus,
+      });
+    }
     setState((prev) => {
       const target = prev.inquiries.find((i) => i.id === inquiryId);
       if (!target) return prev;
@@ -298,30 +290,43 @@ function useAppState(telegramUser, telegramVerified) {
         )
       };
     });
-  }, []);
-  const markNotificationRead = useCallback((id) => {
+  }, [telegramInitData, telegramVerified]);
+  const markNotificationRead = useCallback(async (id) => {
+    if (telegramVerified) {
+      await callTelegramAppFunction("notification-read", telegramInitData, {
+        notificationId: id,
+      });
+    }
     setState((prev) => ({
       ...prev,
       notifications: prev.notifications.map((n) => n.id === id ? { ...n, read: true } : n)
     }));
-  }, []);
-  const markAllNotificationsRead = useCallback(() => {
+  }, [telegramInitData, telegramVerified]);
+  const markAllNotificationsRead = useCallback(async () => {
+    if (telegramVerified) {
+      await callTelegramAppFunction("notifications-read-all", telegramInitData);
+    }
     setState((prev) => ({
       ...prev,
       notifications: prev.notifications.map((n) => ({ ...n, read: true }))
     }));
-  }, []);
-  const clearReadNotifications = useCallback(() => {
+  }, [telegramInitData, telegramVerified]);
+  const clearReadNotifications = useCallback(async () => {
+    if (telegramVerified) {
+      await callTelegramAppFunction("notifications-clear-read", telegramInitData);
+    }
     setState((prev) => ({
       ...prev,
       notifications: prev.notifications.filter((n) => !n.read)
     }));
-  }, []);
+  }, [telegramInitData, telegramVerified]);
   const updateProfile = useCallback(
-    (patch) => {
+    async (patch) => {
+      const response = telegramVerified
+        ? await callTelegramAppFunction("sync-profile", telegramInitData, { patch })
+        : null;
       setState((prev) => {
-        const nextProfile = { ...prev.profile, ...patch };
-        void syncUserWithBackend(nextProfile);
+        const nextProfile = response?.profile ?? { ...prev.profile, ...patch };
         return {
           ...prev,
           profile: nextProfile,
@@ -334,18 +339,26 @@ function useAppState(telegramUser, telegramVerified) {
         };
       });
     },
-    [syncUserWithBackend]
+    [telegramInitData, telegramVerified]
   );
-  const updateSettings = useCallback((patch) => {
+  const updateSettings = useCallback(async (patch) => {
+    if (telegramVerified) {
+      await callTelegramAppFunction("update-settings", telegramInitData, { patch });
+    }
     setState((prev) => ({
       ...prev,
       settings: { ...prev.settings, ...patch }
     }));
-  }, []);
+  }, [telegramInitData, telegramVerified]);
   const submitSupportTicket = useCallback(
-    (input) => {
+    async (input) => {
       const nowIso = new Date().toISOString();
-      const ticket = {
+      const response = telegramVerified
+        ? await callTelegramAppFunction("create-support-ticket", telegramInitData, {
+          ticket: input,
+        })
+        : null;
+      const ticket = response?.ticket ?? {
         id: `sup-${Date.now()}`,
         subject: input.subject.trim(),
         topic: input.topic,
@@ -376,10 +389,13 @@ function useAppState(telegramUser, telegramVerified) {
       }));
       return ticket;
     },
-    []
+    [telegramInitData, telegramVerified]
   );
   const resetAppState = useCallback(() => {
     setState(createInitialAppState());
+  }, []);
+  const clearBackendError = useCallback(() => {
+    setBackendError("");
   }, []);
   return {
     state,
@@ -387,6 +403,8 @@ function useAppState(telegramUser, telegramVerified) {
     categories,
     globalSettings,
     userModeration,
+    backendError,
+    clearBackendError,
     refreshBootstrap,
     addToCart,
     updateCartQuantity,

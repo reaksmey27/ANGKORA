@@ -40,6 +40,8 @@ function App() {
     categories,
     globalSettings,
     userModeration,
+    backendError,
+    clearBackendError,
     addToCart,
     updateCartQuantity,
     clearCart,
@@ -56,6 +58,7 @@ function App() {
   } = useAppState(
     telegram.bridge.user,
     telegram.validationStatus === "verified",
+    telegram.bridge.initData,
   );
   useEffect(() => {
     setThemeHint(state.settings.theme);
@@ -70,6 +73,11 @@ function App() {
   const showToast = useCallback((msg) => {
     setToastMessage(msg);
   }, []);
+  useEffect(() => {
+    if (!backendError) return;
+    showToast(`Supabase: ${backendError}`);
+    clearBackendError();
+  }, [backendError, clearBackendError, showToast]);
   useEffect(() => {
     if (!toastMessage) return;
     const timer = window.setTimeout(() => setToastMessage(null), 2800);
@@ -174,8 +182,10 @@ function App() {
         resolvedTheme={telegram.resolvedTheme}
         onToggleTheme={() => {
           telegram.haptic("light");
-          updateSettings({
+          void updateSettings({
             theme: telegram.resolvedTheme === "dark" ? "light" : "dark",
+          }).catch((error) => {
+            showToast(error.message || "Unable to save settings.");
           });
         }}
         unreadNotifications={unreadCount}
@@ -278,8 +288,9 @@ function App() {
                 language={state.settings.language}
                 onUpdateInquiryStatus={(id, status) => {
                   telegram.haptic("success");
-                  updateInquiryStatus(id, status);
-                  showToast(`Order updated to ${status}`);
+                  void updateInquiryStatus(id, status)
+                    .then(() => showToast(`Order updated to ${status}`))
+                    .catch((error) => showToast(error.message || "Unable to update order."));
                 }}
                 onSelectProduct={(item) => {
                   telegram.haptic("light");
@@ -327,30 +338,35 @@ function App() {
                 onSectionChange={setYouSection}
                 onUpdateProfile={(patch) => {
                   telegram.haptic("success");
-                  updateProfile(patch);
-                  showToast("Account profile saved");
+                  return updateProfile(patch);
                 }}
                 onUpdateSettings={(patch) => {
                   telegram.haptic("light");
-                  updateSettings(patch);
+                  void updateSettings(patch).catch((error) => {
+                    showToast(error.message || "Unable to save settings.");
+                  });
                 }}
                 onMarkNotificationRead={(id) => {
                   telegram.haptic("light");
-                  markNotificationRead(id);
+                  void markNotificationRead(id).catch((error) => {
+                    showToast(error.message || "Unable to update notification.");
+                  });
                 }}
                 onMarkAllNotificationsRead={() => {
                   telegram.haptic("success");
-                  markAllNotificationsRead();
-                  showToast("All alerts marked read");
+                  void markAllNotificationsRead()
+                    .then(() => showToast("All alerts marked read"))
+                    .catch((error) => showToast(error.message || "Unable to update notifications."));
                 }}
                 onClearReadNotifications={() => {
                   telegram.haptic("light");
-                  clearReadNotifications();
-                  showToast("Cleared read alerts");
+                  void clearReadNotifications()
+                    .then(() => showToast("Cleared read alerts"))
+                    .catch((error) => showToast(error.message || "Unable to clear notifications."));
                 }}
-                onSubmitSupport={(input) => {
+                onSubmitSupport={async (input) => {
                   telegram.haptic("success");
-                  submitSupportTicket(input);
+                  await submitSupportTicket(input);
                   showToast("Support request sent");
                 }}
                 onOpenOrders={() => {
@@ -388,9 +404,10 @@ function App() {
           onAddToCart={handleAddToCart}
           onSubmitInquiry={(input) => {
             telegram.haptic("success");
-            const refCode = submitProductInquiry(input);
-            showToast(`Inquiry ${refCode} submitted`);
-            return refCode;
+            return submitProductInquiry(input).then((refCode) => {
+              showToast(`Inquiry ${refCode} submitted`);
+              return refCode;
+            });
           }}
         />
         <CartSheet
@@ -417,11 +434,12 @@ function App() {
           onBrowseCatalog={() => setActiveTab("products")}
           onSubmitCartInquiry={(input) => {
             telegram.haptic("success");
-            const refs = submitCartInquiries(input);
-            showToast(
-              `Submitted ${refs.length} cart inquir${refs.length === 1 ? "y" : "ies"}`,
-            );
-            return refs;
+            return submitCartInquiries(input).then((refs) => {
+              showToast(
+                `Submitted ${refs.length} cart inquir${refs.length === 1 ? "y" : "ies"}`,
+              );
+              return refs;
+            });
           }}
         />
       </AppShell>

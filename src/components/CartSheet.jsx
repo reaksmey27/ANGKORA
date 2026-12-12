@@ -44,6 +44,7 @@ function CartSheet({
   const [phoneStatusNote, setPhoneStatusNote] = useState(null);
   const [fieldErrors, setFieldErrors] = useState({});
   const [submitError, setSubmitError] = useState(null);
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedSummary, setSubmittedSummary] = useState(null);
   useEffect(() => {
     if (isOpen) {
@@ -57,6 +58,7 @@ function CartSheet({
       setPhoneStatusNote(null);
       setFieldErrors({});
       setSubmitError(null);
+      setIsSubmitting(false);
       setSubmittedSummary(null);
     }
   }, [
@@ -93,8 +95,9 @@ function CartSheet({
       setPhoneStatusNote(copy.orderCheckout.telegramContactUnavailable);
     }
   };
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const validation = validateInquiryForm({
       quantity: Math.max(1, Math.min(20, totalUnits)),
       deliveryDistrict,
@@ -119,8 +122,9 @@ function CartSheet({
     });
     setFieldErrors({});
     setSubmitError(null);
+    setIsSubmitting(true);
     try {
-      const refs = onSubmitCartInquiry({
+      const refs = await onSubmitCartInquiry({
         phone,
         deliveryDistrict,
         deliveryLat: addressLat,
@@ -148,6 +152,8 @@ function CartSheet({
           ? err.message
           : "Unable to submit cart inquiry right now.",
       );
+    } finally {
+      setIsSubmitting(false);
     }
   };
   return (
@@ -491,10 +497,12 @@ function CartSheet({
                 )}
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white font-medium text-sm transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(128,20,40,0.2)]"
                 >
-                  Submit Cart Order ({totalUnits}{" "}
-                  {totalUnits === 1 ? "item" : "items"})
+                  {isSubmitting
+                    ? "Submitting..."
+                    : `Submit Cart Order (${totalUnits} ${totalUnits === 1 ? "item" : "items"})`}
                 </button>
               </form>
             </>

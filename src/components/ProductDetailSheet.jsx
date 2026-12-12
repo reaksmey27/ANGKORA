@@ -39,6 +39,7 @@ function ProductDetailSheet({
   const [isRequestingContact, setIsRequestingContact] = useState(false);
   const [phoneStatusNote, setPhoneStatusNote] = useState(null);
   const [errors, setErrors] = useState({});
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedOrder, setSubmittedOrder] = useState(null);
   useEffect(() => {
     if (product) {
@@ -52,6 +53,7 @@ function ProductDetailSheet({
       setIsRequestingContact(false);
       setPhoneStatusNote(null);
       setErrors({});
+      setIsSubmitting(false);
       setSubmittedOrder(null);
     }
   }, [
@@ -86,8 +88,9 @@ function ProductDetailSheet({
       setPhoneStatusNote(copy.orderCheckout.telegramContactUnavailable);
     }
   };
-  const handleSubmit = (e) => {
+  const handleSubmit = async (e) => {
     e.preventDefault();
+    if (isSubmitting) return;
     const validation = validateInquiryForm({
       quantity,
       deliveryDistrict,
@@ -99,8 +102,9 @@ function ProductDetailSheet({
       return;
     }
     setErrors({});
+    setIsSubmitting(true);
     try {
-      const code = onSubmitInquiry({
+      const code = await onSubmitInquiry({
         product,
         quantity,
         phone,
@@ -140,6 +144,8 @@ function ProductDetailSheet({
             ? err.message
             : "Unable to submit inquiry right now.",
       });
+    } finally {
+      setIsSubmitting(false);
     }
   };
   return (
@@ -435,9 +441,10 @@ function ProductDetailSheet({
                 </div>
                 <button
                   type="submit"
+                  disabled={isSubmitting}
                   className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white font-medium text-sm transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(128,20,40,0.2)]"
                 >
-                  Submit Product Order
+                  {isSubmitting ? "Submitting..." : "Submit Product Order"}
                 </button>
               </form>
             )}

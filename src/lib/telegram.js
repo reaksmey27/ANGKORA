@@ -1,4 +1,8 @@
 import WebApp from "@twa-dev/sdk";
+import {
+  callTelegramAppFunction,
+  isSupabaseConfigured,
+} from "../services/supabaseApi";
 function getTelegramBridgeState() {
   const hasTelegramGlobal = typeof window !== "undefined" && Boolean(window.Telegram?.WebApp);
   const initData = hasTelegramGlobal ? WebApp.initData || "" : "";
@@ -93,18 +97,20 @@ function triggerTelegramHaptic(type, enabled) {
   }
 }
 async function validateTelegramInitDataOnServer(initData) {
+  if (!isSupabaseConfigured()) {
+    return {
+      verified: false,
+      mode: "unconfigured-token",
+      reason: "Supabase URL and publishable key are not configured.",
+    };
+  }
   try {
-    const response = await fetch("/api/telegram/validate", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ initData })
-    });
-    if (!response.ok) {
-      return { verified: false, reason: "Validation service unavailable." };
-    }
-    return await response.json();
-  } catch {
-    return { verified: false, reason: "Unable to reach validation endpoint." };
+    return await callTelegramAppFunction("validate", initData);
+  } catch (error) {
+    return {
+      verified: false,
+      reason: error instanceof Error ? error.message : "Unable to verify Telegram session.",
+    };
   }
 }
 function normalizeTelegramPhone(raw) {

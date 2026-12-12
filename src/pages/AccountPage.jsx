@@ -149,7 +149,7 @@ function AccountPage({
     setCopiedId(true);
     window.setTimeout(() => setCopiedId(false), 1800);
   };
-  const handleSaveProfile = (e) => {
+  const handleSaveProfile = async (e) => {
     e.preventDefault();
     const validation = validateProfileForm({
       displayName,
@@ -162,16 +162,23 @@ function AccountPage({
       return;
     }
     setProfileErrors({});
-    onUpdateProfile({
-      displayName: displayName.trim(),
-      username: username.trim().replace(/^@/, ""),
-      phone: phone.trim(),
-      city: city.trim(),
-      hairProfile: hairProfile.trim(),
-    });
-    setProfileSaved(true);
+    try {
+      await onUpdateProfile({
+        displayName: displayName.trim(),
+        username: username.trim().replace(/^@/, ""),
+        phone: phone.trim(),
+        city: city.trim(),
+        hairProfile: hairProfile.trim(),
+      });
+      setProfileSaved(true);
+    } catch (error) {
+      setProfileErrors({
+        form: error instanceof Error ? error.message : "Unable to save profile.",
+      });
+      setProfileSaved(false);
+    }
   };
-  const handleSaveAddress = (e) => {
+  const handleSaveAddress = async (e) => {
     e.preventDefault();
     if (!city.trim()) {
       setProfileErrors({
@@ -181,16 +188,23 @@ function AccountPage({
       return;
     }
     setProfileErrors({});
-    onUpdateProfile({
-      city: city.trim(),
-      addressLat,
-      addressLng,
-      addressPlaceId,
-      addressNote: addressNote.trim(),
-    });
-    setAddressSaved(true);
+    try {
+      await onUpdateProfile({
+        city: city.trim(),
+        addressLat,
+        addressLng,
+        addressPlaceId,
+        addressNote: addressNote.trim(),
+      });
+      setAddressSaved(true);
+    } catch (error) {
+      setProfileErrors({
+        form: error instanceof Error ? error.message : "Unable to save address.",
+      });
+      setAddressSaved(false);
+    }
   };
-  const handleSupportSubmit = (e) => {
+  const handleSupportSubmit = async (e) => {
     e.preventDefault();
     const validation = validateSupportForm({
       subject,
@@ -202,14 +216,21 @@ function AccountPage({
       return;
     }
     setSupportErrors({});
-    onSubmitSupport({
-      subject,
-      topic,
-      message,
-    });
-    setSubject("");
-    setMessage("");
-    setSupportSent(true);
+    try {
+      await onSubmitSupport({
+        subject,
+        topic,
+        message,
+      });
+      setSubject("");
+      setMessage("");
+      setSupportSent(true);
+    } catch (error) {
+      setSupportErrors({
+        form: error instanceof Error ? error.message : "Unable to send support request.",
+      });
+      setSupportSent(false);
+    }
   };
   const renderBackBar = (title) => (
     <div className="flex items-center justify-between gap-3">
@@ -480,6 +501,11 @@ function AccountPage({
                     {supportErrors.message}
                   </p>
                 )}
+                {supportErrors.form && (
+                  <p className="mt-1 text-xs text-red-600 dark:text-red-400">
+                    {supportErrors.form}
+                  </p>
+                )}
               </div>
               <div className="flex items-center gap-3">
                 <button
@@ -638,6 +664,11 @@ function AccountPage({
                   {copy.you.saved}
                 </span>
               )}
+              {profileErrors.form && (
+                <span className="text-xs text-red-600 dark:text-red-400">
+                  {profileErrors.form}
+                </span>
+              )}
             </div>
           </form>
         </section>
@@ -703,14 +734,18 @@ function AccountPage({
               }}
               onConfirmLocation={(selection) => {
                 if (!selection.address.trim()) return;
-                onUpdateProfile({
+                void onUpdateProfile({
                   city: selection.address.trim(),
                   addressLat: selection.lat,
                   addressLng: selection.lng,
                   addressPlaceId: selection.placeId,
                   addressNote: addressNote.trim(),
+                }).then(() => setAddressSaved(true)).catch((error) => {
+                  setProfileErrors({
+                    form: error instanceof Error ? error.message : "Unable to save address.",
+                  });
+                  setAddressSaved(false);
                 });
-                setAddressSaved(true);
               }}
             />
             <div>
@@ -742,6 +777,11 @@ function AccountPage({
               {addressSaved && (
                 <span className="text-xs font-medium text-[#801428] dark:text-[#E598A5]">
                   {copy.you.saved}
+                </span>
+              )}
+              {profileErrors.form && (
+                <span className="text-xs text-red-600 dark:text-red-400">
+                  {profileErrors.form}
                 </span>
               )}
             </div>

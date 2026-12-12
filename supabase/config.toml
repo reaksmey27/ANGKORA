@@ -1,0 +1,4 @@
+project_id = "malis-care"
+
+[functions.telegram-app]
+verify_jwt = false
