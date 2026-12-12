@@ -17,7 +17,11 @@ function useTelegramApp(themePreference, hapticEnabled) {
     setBridge(state);
     if (!state.initData) {
       setValidationStatus("preview");
-      setValidationReason("Running in browser preview mode outside Telegram.");
+      setValidationReason(
+        state.isTelegramEnvironment
+          ? "Telegram did not provide signed login data. Reopen using the bot's menu button or an inline app button."
+          : "Open this page from the Telegram bot to sign in automatically.",
+      );
       return;
     }
     let cancelled = false;

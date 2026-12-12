@@ -281,6 +281,12 @@ function AccountPage({
               </span>
             </p>
           </div>
+          {telegramValidation.status !== "verified" &&
+            telegramValidation.reason && (
+              <p className="text-xs text-stone-500 dark:text-stone-400">
+                {telegramValidation.reason}
+              </p>
+            )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-stone-700 dark:text-stone-300">
