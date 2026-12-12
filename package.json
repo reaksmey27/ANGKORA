@@ -12,6 +12,7 @@
   },
   "dependencies": {
     "@google/genai": "^2.4.0",
+    "@supabase/supabase-js": "^2.120.0",
     "@tailwindcss/vite": "^4.3.3",
     "@twa-dev/sdk": "^8.0.2",
     "@vis.gl/react-google-maps": "^1.10.2",
@@ -23,6 +24,7 @@
     "motion": "^12.23.24",
     "react": "^19.0.1",
     "react-dom": "^19.0.1",
+    "react-router-dom": "^7.18.7",
     "recharts": "^3.11.3",
     "vite": "^8.3.0"
   },
