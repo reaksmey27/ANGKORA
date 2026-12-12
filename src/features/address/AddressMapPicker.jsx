@@ -28,17 +28,17 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { getCopy } from "../utils/i18n";
+import { getCopy } from "../../utils/i18n";
 import {
   isQuotaError,
   useAutocompleteSuggestions,
-} from "../hooks/useAutocompleteSuggestions";
+} from "./useAutocompleteSuggestions";
 import { LeafletMapModalContent } from "./LeafletMapModalContent";
 import {
   CAMBODIA_BOUNDS,
   PHNOM_PENH_CENTER,
   isCoordinateInCambodia,
-} from "../utils/cambodiaGeo";
+} from "./cambodiaGeo";
 const PHNOM_PENH_VIEWPORT_CENTER = PHNOM_PENH_CENTER;
 const CAMBODIA_CENTER = {
   lat: 12.25,

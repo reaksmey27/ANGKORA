@@ -11,6 +11,11 @@ No sample products, members, orders, or activity are bundled. The catalog loads 
 3. Start the Vite development server with `npm run dev`.
 4. Open [http://localhost:5174/](http://localhost:5174/).
 
+## Frontend structure
+
+- `src/features/` contains domain-specific screens and flows; each feature exposes its public components from `index.js`.
+- `src/components/`, `src/hooks/`, `src/layouts/`, `src/lib/`, `src/services/`, and `src/utils/` hold shared UI and app infrastructure.
+
 ## Supabase and Telegram setup
 
 The app uses a Supabase Edge Function as its trusted API; you do not need to host a separate server.

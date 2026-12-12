@@ -4,8 +4,8 @@ import {
   countUnreadNotifications,
   filterNotifications,
   formatRelativeTime,
-} from "../utils/catalogLogic";
-import { getCopy } from "../utils/i18n";
+} from "../../utils/catalogLogic";
+import { getCopy } from "../../utils/i18n";
 function NotificationsPage({
   notifications,
   language = "en",

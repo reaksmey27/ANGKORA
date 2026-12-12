@@ -1,18 +1,15 @@
 import { useEffect, useState } from "react";
-import { Phone, Plus, Send, X } from "lucide-react";
+import { Plus, Send, X } from "lucide-react";
 import {
   formatOrderShareSummary,
   getDiscountInfo,
   validateInquiryForm,
-} from "../utils/catalogLogic";
-import { getCopy } from "../utils/i18n";
-import {
-  buildTelegramShareUrl,
-  openTelegramShare,
-  requestTelegramPhoneContact,
-} from "../lib/telegram";
-import { ToolIllustration } from "./ToolIllustration";
-import { AddressMapPicker } from "./AddressMapPicker";
+} from "../../utils/catalogLogic";
+import { getCopy } from "../../utils/i18n";
+import { buildTelegramShareUrl, openTelegramShare } from "../../lib/telegram";
+import { ToolIllustration } from "../../components/ToolIllustration";
+import { AddressMapPicker } from "../address";
+import { PhoneContactField } from "../checkout";
 function ProductDetailSheet({
   product,
   cartQuantity,
@@ -36,8 +33,6 @@ function ProductDetailSheet({
   const [addressLng, setAddressLng] = useState(defaultLng);
   const [addressPlaceId, setAddressPlaceId] = useState(defaultPlaceId);
   const [note, setNote] = useState(defaultAddressNote || "");
-  const [isRequestingContact, setIsRequestingContact] = useState(false);
-  const [phoneStatusNote, setPhoneStatusNote] = useState(null);
   const [errors, setErrors] = useState({});
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submittedOrder, setSubmittedOrder] = useState(null);
@@ -50,8 +45,6 @@ function ProductDetailSheet({
       setAddressLng(defaultLng);
       setAddressPlaceId(defaultPlaceId);
       setNote(defaultAddressNote || "");
-      setIsRequestingContact(false);
-      setPhoneStatusNote(null);
       setErrors({});
       setIsSubmitting(false);
       setSubmittedOrder(null);
@@ -69,25 +62,6 @@ function ProductDetailSheet({
   const discount = getDiscountInfo(product);
   const shareAppUrl =
     typeof window !== "undefined" ? window.location.origin : void 0;
-  const handleRequestTelegramContact = async () => {
-    if (isRequestingContact) return;
-    setIsRequestingContact(true);
-    setPhoneStatusNote(null);
-    const res = await requestTelegramPhoneContact();
-    setIsRequestingContact(false);
-    if (res.ok) {
-      setPhone(res.phoneNumber);
-      setErrors((prev) => ({
-        ...prev,
-        phone: "",
-      }));
-      setPhoneStatusNote(copy.orderCheckout.telegramContactLoaded);
-    } else if (res.reason === "cancelled") {
-      setPhoneStatusNote(copy.orderCheckout.telegramContactCancelled);
-    } else {
-      setPhoneStatusNote(copy.orderCheckout.telegramContactUnavailable);
-    }
-  };
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -334,73 +308,16 @@ function ProductDetailSheet({
                       </p>
                     )}
                   </div>
-                  <div>
-                    <div className="flex items-center justify-between gap-2 mb-1">
-                      <label
-                        htmlFor="inquiry-phone"
-                        className="block text-xs font-medium text-stone-700 dark:text-stone-300"
-                      >
-                        {copy.orderCheckout.phoneLabel}
-                      </label>
-                      <button
-                        type="button"
-                        onClick={handleRequestTelegramContact}
-                        disabled={isRequestingContact}
-                        className="inline-flex items-center gap-1 text-[11px] font-medium text-[#801428] dark:text-[#E598A5] hover:underline disabled:opacity-60 whitespace-nowrap"
-                      >
-                        <Phone className="w-3 h-3" />
-                        <span>
-                          {isRequestingContact
-                            ? copy.orderCheckout.sharingContact
-                            : copy.orderCheckout.shareFromTelegram}
-                        </span>
-                      </button>
-                    </div>
-                    <div className="relative">
-                      <Phone className="w-4 h-4 text-stone-400 absolute left-3 top-1/2 -translate-y-1/2 pointer-events-none" />
-                      <input
-                        id="inquiry-phone"
-                        type="tel"
-                        inputMode="tel"
-                        autoComplete="tel"
-                        value={phone}
-                        onChange={(e) => {
-                          setPhone(e.target.value);
-                          setPhoneStatusNote(null);
-                          if (errors.phone) {
-                            setErrors((prev) => ({
-                              ...prev,
-                              phone: "",
-                            }));
-                          }
-                        }}
-                        placeholder={copy.orderCheckout.phonePlaceholder}
-                        className="w-full min-h-[44px] pl-9 pr-9 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm font-mono-tabular text-stone-900 dark:text-stone-100 placeholder:font-sans placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
-                      />
-                      {phone && (
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setPhone("");
-                            setPhoneStatusNote(null);
-                          }}
-                          aria-label={copy.orderCheckout.clearPhone}
-                          className="absolute right-2 top-1/2 -translate-y-1/2 w-7 h-7 rounded-lg flex items-center justify-center text-stone-400 hover:text-stone-700 dark:hover:text-stone-200 hover:bg-stone-200/70 dark:hover:bg-stone-800 transition-colors"
-                        >
-                          <X className="w-3.5 h-3.5" />
-                        </button>
-                      )}
-                    </div>
-                    {errors.phone ? (
-                      <p className="mt-1 text-xs text-red-600 dark:text-red-400">
-                        {errors.phone}
-                      </p>
-                    ) : (
-                      <p className="mt-1 text-[11px] text-stone-500 dark:text-stone-400">
-                        {phoneStatusNote || copy.orderCheckout.phoneHint}
-                      </p>
-                    )}
-                  </div>
+                  <PhoneContactField
+                    id="inquiry-phone"
+                    value={phone}
+                    error={errors.phone}
+                    language={language}
+                    onChange={(value) => {
+                      setPhone(value);
+                      setErrors((prev) => ({ ...prev, phone: "" }));
+                    }}
+                  />
                   <AddressMapPicker
                     inputId="inquiry-district"
                     label="Location"

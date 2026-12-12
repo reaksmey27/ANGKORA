@@ -4,9 +4,9 @@ import {
   filterCatalogItems,
   getCartItemQuantity,
   getDiscountInfo,
-} from "../utils/catalogLogic";
-import { getCopy } from "../utils/i18n";
-import { ToolIllustration } from "../components/ToolIllustration";
+} from "../../utils/catalogLogic";
+import { getCopy } from "../../utils/i18n";
+import { ToolIllustration } from "../../components/ToolIllustration";
 function CatalogPage({
   items,
   categories,

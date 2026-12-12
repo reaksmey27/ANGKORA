@@ -13,8 +13,8 @@ import {
   Search,
   X,
 } from "lucide-react";
-import { CAMBODIA_BOUNDS, isCoordinateInCambodia } from "../utils/cambodiaGeo";
-import { getCopy } from "../utils/i18n";
+import { CAMBODIA_BOUNDS, isCoordinateInCambodia } from "./cambodiaGeo";
+import { getCopy } from "../../utils/i18n";
 const CAMBODIA_CENTER = {
   lat: 12.25,
   lng: 104.95,

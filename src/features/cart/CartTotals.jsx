@@ -1,0 +1,28 @@
+function CartTotals({ subtotalUsd, savingsUsd }) {
+  if (subtotalUsd <= 0) return null;
+
+  return (
+    <div className="space-y-1 pt-1">
+      {savingsUsd > 0 && (
+        <div className="flex items-center justify-between text-xs">
+          <span className="text-[#801428] dark:text-[#E598A5] font-medium">
+            Discount Savings
+          </span>
+          <span className="font-mono-tabular font-semibold text-[#801428] dark:text-[#E598A5]">
+            -${savingsUsd}
+          </span>
+        </div>
+      )}
+      <div className="flex items-center justify-between text-sm">
+        <span className="text-stone-600 dark:text-stone-300 font-medium">
+          Estimated Total
+        </span>
+        <span className="font-mono-tabular font-semibold text-stone-900 dark:text-stone-100">
+          ${subtotalUsd}
+        </span>
+      </div>
+    </div>
+  );
+}
+
+export { CartTotals };

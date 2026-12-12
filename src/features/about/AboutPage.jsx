@@ -1,5 +1,5 @@
 import { Clock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
-import { getCopy } from "../utils/i18n";
+import { getCopy } from "../../utils/i18n";
 function AboutPage({
   language = "en",
   conciergeLocation,

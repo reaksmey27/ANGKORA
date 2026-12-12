@@ -14,16 +14,16 @@ import {
   UserCog,
   X,
 } from "lucide-react";
-import { FAQ_ITEMS } from "../services/catalogData";
+import { FAQ_ITEMS } from "../../services/catalogData";
 import {
   formatRelativeTime,
   validateProfileForm,
   validateSupportForm,
-} from "../utils/catalogLogic";
-import { getCopy } from "../utils/i18n";
+} from "../../utils/catalogLogic";
+import { getCopy } from "../../utils/i18n";
 import { NotificationsPage } from "./NotificationsPage";
-import { formatMemberRoleLabel } from "../utils/adminRbac";
-import { AddressMapPicker } from "../components/AddressMapPicker";
+import { formatMemberRoleLabel } from "../../utils/adminRbac";
+import { AddressMapPicker } from "../address";
 function getInitials(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "MC";

@@ -23,10 +23,10 @@ import {
   formatOrderShareSummary,
   formatRelativeTime,
   getDiscountInfo,
-} from "../utils/catalogLogic";
-import { getCopy } from "../utils/i18n";
-import { buildTelegramShareUrl, openTelegramShare } from "../lib/telegram";
-import { ToolIllustration } from "../components/ToolIllustration";
+} from "../../utils/catalogLogic";
+import { getCopy } from "../../utils/i18n";
+import { buildTelegramShareUrl, openTelegramShare } from "../../lib/telegram";
+import { ToolIllustration } from "../../components/ToolIllustration";
 const ORDER_STATUSES = [
   "all",
   "Pending Review",

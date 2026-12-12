@@ -6,9 +6,9 @@ import {
   getCartItemQuantity,
   getDiscountInfo,
   getNextSlideIndex,
-} from "../utils/catalogLogic";
-import { getCopy } from "../utils/i18n";
-import { ToolIllustration } from "../components/ToolIllustration";
+} from "../../utils/catalogLogic";
+import { getCopy } from "../../utils/i18n";
+import { ToolIllustration } from "../../components/ToolIllustration";
 function HomePage({
   featuredItems,
   cart,
