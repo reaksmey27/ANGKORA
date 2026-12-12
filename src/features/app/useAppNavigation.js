@@ -68,18 +68,8 @@ function useAppNavigation(telegram) {
   );
 
   useEffect(
-    () => telegram.syncMainButton({
-      text: activeTab === "products" ? "View Orders" : "Browse Products",
-      visible:
-        !selectedProduct &&
-        !isCartOpen &&
-        ["home", "products", "search"].includes(activeTab),
-      onClick: () => {
-        telegram.haptic("light");
-        setActiveTab(activeTab === "products" ? "orders" : "products");
-      },
-    }),
-    [activeTab, isCartOpen, selectedProduct, telegram],
+    () => telegram.syncMainButton({ visible: false }),
+    [telegram],
   );
 
   return {
