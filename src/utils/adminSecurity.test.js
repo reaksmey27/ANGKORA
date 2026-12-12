@@ -62,7 +62,7 @@ test("canModifyAdminAccount blocks self-deactivation and last admin removal", ()
     targetCurrentRole: "admin",
     nextRole: "admin",
     nextActive: false,
-    activeSuperAdminCount: 2
+    activeAdminCount: 2
   });
   assert.equal(selfAttempt.allowed, false);
   const lastAdminDisable = canModifyAdminAccount({
@@ -72,7 +72,7 @@ test("canModifyAdminAccount blocks self-deactivation and last admin removal", ()
     targetCurrentRole: "admin",
     nextRole: "admin",
     nextActive: false,
-    activeSuperAdminCount: 1
+    activeAdminCount: 1
   });
   assert.equal(lastAdminDisable.allowed, false);
   const allowedEdit = canModifyAdminAccount({
@@ -82,7 +82,7 @@ test("canModifyAdminAccount blocks self-deactivation and last admin removal", ()
     targetCurrentRole: "admin",
     nextRole: "admin",
     nextActive: false,
-    activeSuperAdminCount: 2
+    activeAdminCount: 2
   });
   assert.equal(allowedEdit.allowed, true);
 });

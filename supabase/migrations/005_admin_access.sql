@@ -23,7 +23,7 @@ ALTER TABLE public.admin_users
 
 ALTER TABLE public.admin_users
   ADD CONSTRAINT admin_users_role_check
-  CHECK (role IN ('admin', 'super_admin', 'content_manager', 'support_moderator', 'analyst'));
+  CHECK (role = 'admin');
 
 ALTER TABLE public.catalog_categories
   ADD COLUMN IF NOT EXISTS name_km TEXT NOT NULL DEFAULT '',
@@ -63,7 +63,7 @@ AS $$
     FROM public.admin_users
     WHERE auth_user_id = auth.uid()
       AND is_active = TRUE
-      AND role IN ('admin', 'super_admin')
+      AND role = 'admin'
   );
 $$;
 

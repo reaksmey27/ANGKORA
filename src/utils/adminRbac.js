@@ -34,7 +34,7 @@ function canModifyAdminAccount(params) {
     };
   }
   const removingAdminPrivilege = params.targetCurrentRole === "admin" && (params.nextRole !== "admin" || !params.nextActive);
-  if (removingAdminPrivilege && params.activeSuperAdminCount <= 1) {
+  if (removingAdminPrivilege && params.activeAdminCount <= 1) {
     return {
       allowed: false,
       reason: "At least one active Admin account must remain."
