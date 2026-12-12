@@ -15,7 +15,7 @@ No sample products, members, orders, or activity are bundled. The catalog loads 
 
 The app uses a Supabase Edge Function as its trusted API; you do not need to host a separate server.
 
-1. Apply `supabase/migrations/001_initial_schema.sql` and `supabase/migrations/003_app_runtime.sql` in the Supabase SQL Editor. If the first migration was already applied, run only the third.
+1. Apply `supabase/migrations/001_initial_schema.sql`, `supabase/migrations/003_app_runtime.sql`, and `supabase/migrations/004_runtime_permissions.sql` in the Supabase SQL Editor. If migrations 001 and 003 were already applied, run only 004.
 2. In the Supabase dashboard, add `TELEGRAM_BOT_TOKEN` under **Edge Functions → Secrets**. Do not put the bot token in a `VITE_` variable. Supabase provides the function URL and service-role key to the function runtime.
 3. Install/use the Supabase CLI, log in, and link this folder to your project:
 
