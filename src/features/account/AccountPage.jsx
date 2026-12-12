@@ -5,6 +5,7 @@ import {
   ChevronDown,
   ChevronRight,
   ChevronUp,
+  LayoutDashboard,
   LogOut,
   MapPin,
   QrCode,
@@ -24,6 +25,7 @@ import { getCopy } from "../../utils/i18n";
 import { NotificationsPage } from "./NotificationsPage";
 import { formatMemberRoleLabel } from "../../utils/adminRbac";
 import { AddressMapPicker } from "../address";
+import { useAdminDashboardAccess } from "../admin/useAdminDashboardAccess";
 function getInitials(name) {
   const parts = name.trim().split(/\s+/).filter(Boolean);
   if (parts.length === 0) return "MC";
@@ -138,6 +140,7 @@ function AccountPage({
   const [message, setMessage] = useState("");
   const [supportErrors, setSupportErrors] = useState({});
   const [supportSent, setSupportSent] = useState(false);
+  const { isAdmin, error: adminAccessError } = useAdminDashboardAccess();
   useEffect(() => {
     setDisplayName(profile.displayName);
     setUsername(profile.username);
@@ -1001,6 +1004,37 @@ function AccountPage({
             <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
           </button>
         </div>
+        {adminAccessError && (
+          <p role="status" className="px-1 text-xs text-red-600 dark:text-red-400">
+            {adminAccessError}
+          </p>
+        )}
+        {isAdmin && (
+          <section className="space-y-2.5">
+            <h3 className="px-1 font-display text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400">
+              Administration
+            </h3>
+            <a
+              href="/admin"
+              className="w-full p-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-[#801428]"
+            >
+              <span className="flex items-center gap-3.5 min-w-0">
+                <span className="w-11 h-11 rounded-2xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 text-[#801428] dark:text-[#E598A5] flex items-center justify-center shrink-0">
+                  <LayoutDashboard className="w-5 h-5" />
+                </span>
+                <span className="min-w-0">
+                  <span className="block font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
+                    Admin Dashboard
+                  </span>
+                  <span className="block text-xs text-stone-500 dark:text-stone-400">
+                    Manage the marketplace
+                  </span>
+                </span>
+              </span>
+              <ChevronRight className="w-4 h-4 text-stone-400 shrink-0" />
+            </a>
+          </section>
+        )}
         <button
           type="button"
           onClick={() => setLogoutOpen(true)}

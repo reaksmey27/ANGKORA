@@ -7,6 +7,7 @@ import {
   formatAdminRoleLabel,
   formatMemberRoleLabel,
   hasPermission,
+  isActiveAdminRecord,
   MEMBER_ROLES,
   slugifyCategory
 } from "./adminRbac.js";
@@ -85,6 +86,13 @@ test("canModifyAdminAccount blocks self-deactivation and last admin removal", ()
     activeSuperAdminCount: 2
   });
   assert.equal(allowedEdit.allowed, true);
+});
+test("admin dashboard access requires an active admin or super admin role", () => {
+  assert.equal(isActiveAdminRecord({ role: "admin", is_active: true }), true);
+  assert.equal(isActiveAdminRecord({ role: "super_admin", is_active: true }), true);
+  assert.equal(isActiveAdminRecord({ role: "admin", is_active: false }), false);
+  assert.equal(isActiveAdminRecord({ role: "content_manager", is_active: true }), false);
+  assert.equal(isActiveAdminRecord(null), false);
 });
 test("computeOverviewStats and slugifyCategory compute accurate dashboard aggregates", () => {
   assert.equal(slugifyCategory("Gift Boxes & Sets!"), "gift-boxes-sets");
