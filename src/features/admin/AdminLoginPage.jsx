@@ -73,6 +73,7 @@ function AdminLoginPage() {
             <input
               type="email"
               autoComplete="username"
+              placeholder="Enter your admin email"
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
@@ -84,6 +85,7 @@ function AdminLoginPage() {
             <input
               type="password"
               autoComplete="current-password"
+              placeholder="Enter your password"
               required
               value={password}
               onChange={(event) => setPassword(event.target.value)}
