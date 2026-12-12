@@ -1,0 +1,63 @@
+import { useEffect, useState } from "react";
+import {
+  getTelegramBridgeState,
+  initTelegramWebApp,
+  syncTelegramBackButton,
+  syncTelegramMainButton,
+  triggerTelegramHaptic,
+  validateTelegramInitDataOnServer
+} from "../lib/telegram";
+function useTelegramApp(themePreference, hapticEnabled) {
+  const [bridge, setBridge] = useState(() => getTelegramBridgeState());
+  const [validationStatus, setValidationStatus] = useState("idle");
+  const [validationReason, setValidationReason] = useState("");
+  useEffect(() => {
+    initTelegramWebApp();
+    const state = getTelegramBridgeState();
+    setBridge(state);
+    if (!state.initData) {
+      setValidationStatus("preview");
+      setValidationReason("Running in browser preview mode outside Telegram.");
+      return;
+    }
+    let cancelled = false;
+    setValidationStatus("checking");
+    validateTelegramInitDataOnServer(state.initData).then((res) => {
+      if (cancelled) return;
+      if (res.verified) {
+        setValidationStatus("verified");
+        setValidationReason("Telegram initData signature verified.");
+      } else {
+        setValidationStatus(res.mode === "unconfigured-token" ? "preview" : "error");
+        setValidationReason(res.reason || "Could not verify Telegram session.");
+      }
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, []);
+  const resolvedTheme = themePreference === "telegram" ? bridge.colorScheme : themePreference;
+  useEffect(() => {
+    const root = document.documentElement;
+    if (resolvedTheme === "dark") {
+      root.classList.add("dark");
+    } else {
+      root.classList.remove("dark");
+    }
+  }, [resolvedTheme]);
+  const haptic = (type = "light") => {
+    triggerTelegramHaptic(type, hapticEnabled);
+  };
+  return {
+    bridge,
+    resolvedTheme,
+    validationStatus,
+    validationReason,
+    haptic,
+    syncBackButton: syncTelegramBackButton,
+    syncMainButton: syncTelegramMainButton
+  };
+}
+export {
+  useTelegramApp
+};
