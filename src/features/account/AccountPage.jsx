@@ -281,12 +281,6 @@ function AccountPage({
               </span>
             </p>
           </div>
-          {telegramValidation.status !== "verified" &&
-            telegramValidation.reason && (
-              <p className="text-xs text-stone-500 dark:text-stone-400">
-                {telegramValidation.reason}
-              </p>
-            )}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-1.5">
               <p className="text-xs font-medium text-stone-700 dark:text-stone-300">
@@ -905,6 +899,19 @@ function AccountPage({
           )}
         </div>
       </section>
+      {telegramValidation.status !== "verified" && (
+        <section
+          role="status"
+          className="p-4 rounded-2xl bg-amber-50 dark:bg-amber-950/30 border border-amber-200 dark:border-amber-900/60"
+        >
+          <p className="text-sm font-semibold text-amber-900 dark:text-amber-200">
+            Telegram login is not verified
+          </p>
+          <p className="mt-1 text-xs text-amber-800 dark:text-amber-300">
+            {telegramValidation.reason || "Checking Telegram login data..."}
+          </p>
+        </section>
+      )}
       <section className="space-y-2.5">
         <h3 className="font-display text-xs font-bold uppercase tracking-wider text-stone-500 dark:text-stone-400 px-1">
           {copy.you.yourActivity}
