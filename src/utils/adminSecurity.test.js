@@ -7,6 +7,7 @@ import {
   formatAdminRoleLabel,
   formatMemberRoleLabel,
   hasPermission,
+  isActiveAdminRecord,
   MEMBER_ROLES,
   slugifyCategory
 } from "./adminRbac.js";
@@ -53,6 +54,12 @@ test("RBAC exposes only Admin and Buyer roles with no VIP or extra sub-roles", (
   assert.equal(hasPermission("admin", "settings:write"), true);
   assert.equal(hasPermission("admin", "content:write"), true);
   assert.equal(hasPermission("admin", "users:moderate"), true);
+});
+test("Admin Dashboard visibility requires an active Admin record", () => {
+  assert.equal(isActiveAdminRecord({ role: "admin", is_active: true }), true);
+  assert.equal(isActiveAdminRecord({ role: "admin", is_active: false }), false);
+  assert.equal(isActiveAdminRecord({ role: "buyer", is_active: true }), false);
+  assert.equal(isActiveAdminRecord(null), false);
 });
 test("canModifyAdminAccount blocks self-deactivation and last admin removal", () => {
   const selfAttempt = canModifyAdminAccount({

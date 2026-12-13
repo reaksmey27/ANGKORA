@@ -17,6 +17,9 @@ const ROLE_PERMISSIONS = {
 function hasPermission(role, permission) {
   return ROLE_PERMISSIONS[role]?.includes(permission) ?? false;
 }
+function isActiveAdminRecord(record) {
+  return Boolean(record?.is_active && record.role === "admin");
+}
 function formatAdminRoleLabel(_role) {
   return "Admin";
 }
@@ -92,5 +95,6 @@ export {
   formatAdminRoleLabel,
   formatMemberRoleLabel,
   hasPermission,
+  isActiveAdminRecord,
   slugifyCategory
 };
