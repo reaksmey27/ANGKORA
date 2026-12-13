@@ -1,4 +1,5 @@
 import { useEffect, useMemo, useState } from "react";
+import { useSearchParams } from "react-router-dom";
 import {
   CalendarDays,
   Copy,
@@ -789,6 +790,7 @@ function EventSkeleton() {
 }
 
 function AdminEventsPage() {
+  const [searchParams, setSearchParams] = useSearchParams();
   const [events, setEvents] = useState([]);
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
@@ -826,6 +828,16 @@ function AdminEventsPage() {
       active = false;
     };
   }, [reloadKey]);
+
+  useEffect(() => {
+    const templateKey = searchParams.get("chooseTemplate");
+    if (!templateKey) return;
+    const template = templates.find((item) => item.key === templateKey);
+    if (!template) return;
+    setPreviewTemplate(null);
+    setDialog({ type: "create", event: null, templateKey: template });
+    setSearchParams({}, { replace: true });
+  }, [searchParams, setSearchParams, templates]);
 
   const filteredEvents = useMemo(() => {
     const searched = filterAdminEvents(events, search);
@@ -997,6 +1009,7 @@ function AdminEventsPage() {
     setError("");
     setPreviewTemplate(null);
     setDialog({ type: "create", event: null, templateKey: template });
+    setSearchParams({ chooseTemplate: template.key });
   };
 
   return (
@@ -1278,4 +1291,4 @@ function AdminEventsPage() {
   );
 }
 
-export { AdminEventsPage };
+export { AdminEventsPage, EventFormDialog };
