@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import {
   getTelegramBridgeState,
   initTelegramWebApp,
@@ -49,10 +49,10 @@ function useTelegramApp(themePreference, hapticEnabled) {
       root.classList.remove("dark");
     }
   }, [resolvedTheme]);
-  const haptic = (type = "light") => {
+  const haptic = useCallback((type = "light") => {
     triggerTelegramHaptic(type, hapticEnabled);
-  };
-  return {
+  }, [hapticEnabled]);
+  return useMemo(() => ({
     bridge,
     resolvedTheme,
     validationStatus,
@@ -60,7 +60,7 @@ function useTelegramApp(themePreference, hapticEnabled) {
     haptic,
     syncBackButton: syncTelegramBackButton,
     syncMainButton: syncTelegramMainButton
-  };
+  }), [bridge, haptic, resolvedTheme, validationReason, validationStatus]);
 }
 export {
   useTelegramApp

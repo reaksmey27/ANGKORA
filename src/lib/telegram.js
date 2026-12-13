@@ -7,6 +7,26 @@ function getTelegramWebApp() {
   return typeof window === "undefined" ? null : window.Telegram?.WebApp ?? null;
 }
 
+function supportsTelegramVersion(tg, minimumVersion) {
+  if (!tg) return false;
+  if (typeof tg.isVersionAtLeast === "function") {
+    try {
+      return tg.isVersionAtLeast(minimumVersion);
+    } catch {
+      return false;
+    }
+  }
+  const current = String(tg.version ?? "").split(".").map(Number);
+  const minimum = minimumVersion.split(".").map(Number);
+  if (!current.length || current.some((part) => !Number.isFinite(part))) return false;
+  for (let index = 0; index < minimum.length; index += 1) {
+    const currentPart = current[index] ?? 0;
+    const minimumPart = minimum[index] ?? 0;
+    if (currentPart !== minimumPart) return currentPart > minimumPart;
+  }
+  return true;
+}
+
 function getTelegramBridgeState() {
   const tg = getTelegramWebApp();
   const initData = tg?.initData || "";
@@ -41,7 +61,7 @@ function initTelegramWebApp() {
 function syncTelegramBackButton(visible, onBack) {
   try {
     const tg = getTelegramWebApp();
-    if (!tg?.BackButton) return () => {
+    if (!tg?.BackButton || !supportsTelegramVersion(tg, "6.1")) return () => {
     };
     if (visible) {
       tg.BackButton.onClick(onBack);
@@ -90,7 +110,7 @@ function triggerTelegramHaptic(type, enabled) {
   if (!enabled) return;
   try {
     const tg = getTelegramWebApp();
-    if (!tg?.HapticFeedback) return;
+    if (!tg?.HapticFeedback || !supportsTelegramVersion(tg, "6.1")) return;
     if (type === "success") {
       tg.HapticFeedback.notificationOccurred("success");
     } else {
