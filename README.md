@@ -37,7 +37,7 @@ Telegram identity is verified by the Edge Function on every private operation. T
 
 ## Admin dashboard setup
 
-1. Apply pending admin migrations `005_admin_access.sql` through `014_telegram_bootstrap_service_permissions.sql` in numerical order. Migration 012 adds the admin-only aggregate reports function and indexes used by the Reports page. Migration 013 adds marketplace settings and profile image support. Migration 014 grants the Telegram Edge Function the database permissions needed to read product image metadata and expire scheduled events.
+1. Apply pending admin migrations `005_admin_access.sql` through `015_event_theme_template_library.sql` in numerical order. Migration 012 adds the admin-only aggregate reports function and indexes used by the Reports page. Migration 013 adds marketplace settings and profile image support. Migration 014 grants the Telegram Edge Function the database permissions needed to read product image metadata and expire scheduled events. Migration 015 seeds the reusable event theme library and admin-only template table.
 2. Create the first admin user in **Supabase → Authentication → Users**. Do not create admin users through the app.
 3. Link that Auth user to the protected `admin_users` table in the SQL Editor. Replace the sample email and display name:
 

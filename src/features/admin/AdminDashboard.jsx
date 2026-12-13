@@ -37,7 +37,7 @@ const adminSections = [
   { label: "Products", to: "/admin/products", icon: Package },
   { label: "Categories", to: "/admin/categories", icon: Tags },
   { label: "Banners", to: "/admin/banners", icon: Store },
-  { label: "Events & Themes", to: "/admin/events", icon: CalendarDays },
+  { label: "Event Themes", to: "/admin/events", icon: CalendarDays },
   { label: "Users", to: "/admin/users", icon: Users },
   { label: "Reports", to: "/admin/reports", icon: BarChart3 },
   { label: "Settings", to: "/admin/settings", icon: Settings },

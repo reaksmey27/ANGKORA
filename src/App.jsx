@@ -134,6 +134,8 @@ function App() {
       "data-event-badges",
       "data-event-decoration",
       "data-event-layout",
+      "data-event-animation",
+      "data-event-animation-speed",
     ];
     if (!visibleActiveEvent) {
       themeAttributes.forEach((attribute) => root.removeAttribute(attribute));
@@ -159,6 +161,8 @@ function App() {
     root.dataset.eventBadges = theme.badgeStyle;
     root.dataset.eventDecoration = theme.decoration;
     root.dataset.eventLayout = theme.homepageLayout;
+    root.dataset.eventAnimation = theme.animationEnabled ? theme.decoration : "none";
+    root.dataset.eventAnimationSpeed = theme.animationSpeed;
     root.style.setProperty("--event-primary", theme.primaryColor);
     root.style.setProperty("--event-secondary", theme.secondaryColor);
     root.style.setProperty("--event-background", theme.backgroundColor);

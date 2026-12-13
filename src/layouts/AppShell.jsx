@@ -31,6 +31,11 @@ function AppShell({
   const copy = getCopy(language);
   return (
     <div className="event-marketplace-root min-h-screen bg-[#FAF9F7] text-stone-900 dark:bg-[#11100E] dark:text-stone-100 transition-colors">
+      <div className="event-decoration-overlay" aria-hidden="true">
+        {Array.from({ length: 18 }, (_, index) => (
+          <span key={index} style={{ "--flake-index": index }}>❄</span>
+        ))}
+      </div>
       <TopBar
         activeTab={activeTab}
         activeYouSection={activeYouSection}

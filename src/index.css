@@ -51,6 +51,42 @@
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
 
+.event-decoration-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+html[data-event-theme="active"][data-event-animation="christmas"] .event-decoration-overlay {
+  display: block;
+}
+
+.event-decoration-overlay span {
+  position: absolute;
+  top: -2rem;
+  left: calc((var(--flake-index) * 5.7%) + 1%);
+  color: rgb(255 255 255 / 78%);
+  font-size: clamp(12px, 2vw, 22px);
+  text-shadow: 0 1px 4px rgb(30 64 65 / 28%);
+  animation: event-snowfall calc(9s + var(--flake-index) * 0.55s) linear infinite;
+  animation-delay: calc(var(--flake-index) * -1.3s);
+}
+
+@keyframes event-snowfall {
+  to { transform: translate3d(28px, 110vh, 0) rotate(240deg); }
+}
+
+html[data-event-animation-speed="fast"] .event-decoration-overlay span { animation-duration: 6s; }
+html[data-event-animation-speed="slow"] .event-decoration-overlay span { animation-duration: 16s; }
+html[data-event-animation="none"] .event-decoration-overlay { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .event-decoration-overlay { display: none !important; }
+}
+
 html[data-event-theme="active"] {
   --event-page-background: var(--event-background);
   --event-copy: var(--event-text);
@@ -75,6 +111,23 @@ html[data-event-theme="active"] .event-marketplace-header {
 html[data-event-theme="active"] .event-theme-banner .event-carousel-slide {
   background-color: var(--event-primary);
   background-image: linear-gradient(135deg, var(--event-primary), color-mix(in srgb, var(--event-primary) 48%, #191816)) !important;
+}
+
+html[data-event-theme="active"][data-event-decoration="christmas"] .event-product-card,
+html[data-event-theme="active"][data-event-decoration="christmas"] .event-theme-banner {
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--event-secondary) 34%, transparent), 0 8px 24px rgb(21 128 61 / 10%);
+}
+
+html[data-event-theme="active"][data-event-decoration="christmas"] .event-marketplace-header {
+  border-bottom-color: color-mix(in srgb, var(--event-secondary) 42%, transparent);
+}
+
+html[data-event-theme="active"][data-event-decoration="khmer-pattern"] .event-product-card {
+  border-color: color-mix(in srgb, var(--event-secondary) 55%, white);
+}
+
+html[data-event-theme="active"][data-event-decoration="water"] .event-theme-banner {
+  box-shadow: 0 8px 28px color-mix(in srgb, var(--event-primary) 16%, transparent);
 }
 
 html[data-event-theme="active"] .event-marketplace-root [class~="bg-white"],
@@ -271,6 +324,14 @@ html[data-event-theme="active"][data-event-badges="starburst"] .event-promo-badg
   content: "SALE  ✦  SALE";
   font-size: 0.75rem;
   font-weight: 800;
+}
+
+.event-theme-banner[data-event-decoration="halloween"] .event-carousel-slide::after {
+  content: "✦  🎃  ✦";
+}
+
+.event-theme-banner[data-event-decoration="halloween"] .event-carousel-slide::before {
+  background-image: radial-gradient(ellipse at 12% 25%, rgb(249 115 22 / 30%), transparent 34%), radial-gradient(ellipse at 82% 18%, rgb(124 45 18 / 35%), transparent 30%);
 }
 
 .event-theme-preview {

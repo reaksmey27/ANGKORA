@@ -12,6 +12,8 @@ const DEFAULT_EVENT_THEME = Object.freeze({
   badgeStyle: "pill",
   decoration: "none",
   homepageLayout: "standard",
+  animationEnabled: true,
+  animationSpeed: "normal",
 });
 
 const EVENT_THEME_CHOICES = Object.freeze({
@@ -31,8 +33,10 @@ const EVENT_THEME_CHOICES = Object.freeze({
     "fireworks",
     "hearts",
     "sale",
+    "halloween",
   ],
   homepageLayout: ["standard", "wide", "compact"],
+  animationSpeed: ["slow", "normal", "fast"],
 });
 
 const EVENT_TEMPLATES = Object.freeze([
@@ -108,6 +112,8 @@ const EVENT_TEMPLATES = Object.freeze([
       buttonStyle: "rounded",
       badgeStyle: "starburst",
       decoration: "christmas",
+      animationEnabled: true,
+      animationSpeed: "slow",
     },
   },
   {
@@ -231,6 +237,23 @@ const EVENT_TEMPLATES = Object.freeze([
     },
   },
   {
+    key: "halloween",
+    name: "Halloween",
+    nameKm: "បុណ្យហាឡូវីន",
+    description: "A playful Halloween collection with seasonal colors.",
+    descriptionKm: "ការជ្រើសរើសផលិតផលបែបរីករាយសម្រាប់បុណ្យហាឡូវីន។",
+    theme: {
+      ...DEFAULT_EVENT_THEME,
+      primaryColor: "#7C2D12",
+      secondaryColor: "#F97316",
+      backgroundColor: "#FFF7ED",
+      textColor: "#431407",
+      headerDesign: "festive",
+      badgeStyle: "starburst",
+      decoration: "halloween",
+    },
+  },
+  {
     key: "custom",
     name: "Custom Event",
     nameKm: "ព្រឹត្តិការណ៍ផ្ទាល់ខ្លួន",
@@ -262,6 +285,7 @@ function normalizeEventTheme(value) {
       ? input[key]
       : DEFAULT_EVENT_THEME[key];
   }
+  result.animationEnabled = input.animationEnabled !== false;
   return result;
 }
 

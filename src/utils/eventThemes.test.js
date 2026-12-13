@@ -21,10 +21,15 @@ test("event presets cover the supported Cambodian holidays and promotions", () =
       "back-to-school",
       "summer-sale",
       "independence-day",
+      "halloween",
       "custom",
     ],
   );
   assert.ok(EVENT_TEMPLATES.every((template) => template.theme.primaryColor));
+  const christmas = EVENT_TEMPLATES.find((template) => template.key === "christmas");
+  assert.equal(christmas.theme.decoration, "christmas");
+  assert.equal(christmas.theme.animationEnabled, true);
+  assert.equal(normalizeEventTheme({ animationEnabled: false }).animationEnabled, false);
 });
 
 test("theme settings reject unsafe colors and unsupported design values", () => {
