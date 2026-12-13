@@ -407,7 +407,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
               Events &amp; themes
             </p>
             <h2 id="event-form-title" className="mt-1 font-display text-xl font-bold">
-              {event ? "Edit event" : "Create event"}
+              {event ? "Edit event" : initialTemplate ? `Create event from ${typeof initialTemplate === "string" ? getEventTemplate(initialTemplate).name : initialTemplate.name}` : "Create event"}
             </h2>
           </div>
           <button
@@ -993,6 +993,11 @@ function AdminEventsPage() {
   };
 
   const openEdit = (event) => setDialog({ type: "edit", event });
+  const chooseTemplate = (template) => {
+    setError("");
+    setPreviewTemplate(null);
+    setDialog({ type: "create", event: null, templateKey: template });
+  };
 
   return (
     <div className="space-y-6">
@@ -1061,7 +1066,7 @@ function AdminEventsPage() {
                 </div>
                 <div className="flex flex-wrap gap-2 border-t border-stone-100 pt-3">
                   <button type="button" onClick={() => setPreviewTemplate(template)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Eye className="h-3.5 w-3.5" />Preview</button>
-                  <button type="button" onClick={() => setDialog({ type: "create", event: null, templateKey: template })} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Pencil className="h-3.5 w-3.5" />Edit</button>
+                  <button type="button" onClick={() => chooseTemplate(template)} aria-label={`Choose ${template.name} theme`} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Pencil className="h-3.5 w-3.5" />Choose &amp; customize</button>
                   <button type="button" onClick={() => void duplicateTemplate(template)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Copy className="h-3.5 w-3.5" />Duplicate</button>
                   <button type="button" disabled={Boolean(activatingTemplate)} onClick={() => void activateTemplate(template)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#801428] px-3 text-xs font-semibold text-white disabled:opacity-50"><Power className="h-3.5 w-3.5" />{activatingTemplate === template.key ? "Activating…" : "Activate"}</button>
                 </div>
@@ -1241,7 +1246,7 @@ function AdminEventsPage() {
           <section role="dialog" aria-modal="true" aria-labelledby="library-preview-title" className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
             <header className="mb-4 flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-wider text-[#801428]">Theme template preview</p><h2 id="library-preview-title" className="mt-1 font-display text-xl font-bold">{previewTemplate.name}</h2></div><button type="button" aria-label="Close preview" onClick={() => setPreviewTemplate(null)} className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"><X className="h-5 w-5" /></button></header>
             <EventThemePreview theme={previewTemplate.theme} name={previewTemplate.name} description={previewTemplate.description} />
-            <div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => { setPreviewTemplate(null); setDialog({ type: "create", event: null, templateKey: previewTemplate }); }} className="min-h-10 rounded-xl border border-stone-300 px-4 text-sm font-semibold">Customize</button><button type="button" disabled={Boolean(activatingTemplate)} onClick={() => void activateTemplate(previewTemplate)} className="min-h-10 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white">Activate theme</button></div>
+            <div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => chooseTemplate(previewTemplate)} className="min-h-10 rounded-xl border border-stone-300 px-4 text-sm font-semibold">Choose this template</button><button type="button" disabled={Boolean(activatingTemplate)} onClick={() => void activateTemplate(previewTemplate)} className="min-h-10 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white">Activate theme</button></div>
           </section>
         </div>
       )}
