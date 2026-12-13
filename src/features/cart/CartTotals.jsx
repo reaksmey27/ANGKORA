@@ -1,4 +1,6 @@
-function CartTotals({ subtotalUsd, savingsUsd }) {
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
+
+function CartTotals({ subtotalUsd, savingsUsd, currencySettings, language }) {
   if (subtotalUsd <= 0) return null;
 
   return (
@@ -9,7 +11,11 @@ function CartTotals({ subtotalUsd, savingsUsd }) {
             Discount Savings
           </span>
           <span className="font-mono-tabular font-semibold text-[#801428] dark:text-[#E598A5]">
-            -${savingsUsd}
+            -{formatMarketplaceCurrency(
+              savingsUsd,
+              currencySettings,
+              language === "km" ? "km-KH" : "en-US",
+            )}
           </span>
         </div>
       )}
@@ -18,7 +24,11 @@ function CartTotals({ subtotalUsd, savingsUsd }) {
           Estimated Total
         </span>
         <span className="font-mono-tabular font-semibold text-stone-900 dark:text-stone-100">
-          ${subtotalUsd}
+          {formatMarketplaceCurrency(
+            subtotalUsd,
+            currencySettings,
+            language === "km" ? "km-KH" : "en-US",
+          )}
         </span>
       </div>
     </div>

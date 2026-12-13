@@ -1,8 +1,9 @@
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { ToolIllustration } from "../../components/ToolIllustration";
 import { getDiscountInfo } from "../../utils/catalogLogic";
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
 
-function CartItemsList({ items, onUpdateQuantity }) {
+function CartItemsList({ items, currencySettings, language, onUpdateQuantity }) {
   return (
     <div className="divide-y divide-stone-100 dark:divide-stone-800/80">
       {items.map((item) => {
@@ -42,12 +43,20 @@ function CartItemsList({ items, onUpdateQuantity }) {
                       <span
                         className={`font-semibold font-mono-tabular ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
                       >
-                        ${discount.finalPrice * item.quantity}
+                        {formatMarketplaceCurrency(
+                          discount.finalPrice * item.quantity,
+                          currencySettings,
+                          language === "km" ? "km-KH" : "en-US",
+                        )}
                       </span>
                       {discount.hasDiscount &&
                         typeof discount.originalPrice === "number" && (
                           <span className="ml-1 text-[11px] font-mono-tabular line-through text-stone-400 dark:text-stone-500">
-                            ${discount.originalPrice * item.quantity}
+                            {formatMarketplaceCurrency(
+                              discount.originalPrice * item.quantity,
+                              currencySettings,
+                              language === "km" ? "km-KH" : "en-US",
+                            )}
                           </span>
                         )}
                       <span aria-hidden="true">{" \xB7 "}</span>

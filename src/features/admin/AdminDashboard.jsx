@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   BarChart3,
   CalendarDays,
@@ -23,7 +23,14 @@ import {
   useNavigate,
 } from "react-router-dom";
 import { adminSupabase } from "../../services/adminSupabase";
+import { fetchAdminDashboardData } from "../../services/adminAnalytics";
+import {
+  getSalesDateRange,
+  SALES_DATE_FILTERS,
+} from "../../utils/adminAnalytics";
 import { useAdminAuth } from "./AdminAuthContext";
+
+const RechartsSalesChart = lazy(() => import("./AdminSalesChart.jsx"));
 
 const adminSections = [
   { label: "Overview", to: "/admin", icon: LayoutDashboard, end: true },
@@ -158,7 +165,12 @@ function AdminBreadcrumbs({ currentSection }) {
 }
 
 function AdminDashboardLayout() {
-  const { admin, signOut } = useAdminAuth();
+  const {
+    admin,
+    clearSuccessMessage,
+    signOut,
+    successMessage,
+  } = useAdminAuth();
   const navigate = useNavigate();
   const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
@@ -168,6 +180,11 @@ function AdminDashboardLayout() {
   const currentSection =
     adminSections.find(({ to }) => to === normalizedPath) ?? adminSections[0];
   const adminName = admin?.display_name || "Administrator";
+  const adminAvatarUrl = admin?.avatar_path
+    ? adminSupabase.storage
+        .from("marketplace-assets")
+        .getPublicUrl(admin.avatar_path).data?.publicUrl
+    : null;
   const adminInitials = adminName
     .split(/\s+/)
     .slice(0, 2)
@@ -190,7 +207,7 @@ function AdminDashboardLayout() {
   return (
     <div className="min-h-screen bg-stone-100 text-stone-900">
       <aside
-        className={`fixed inset-y-0 left-0 z-30 hidden bg-[#171923] transition-[width] duration-200 lg:block ${
+        className={`fixed inset-y-0 left-0 z-30 hidden bg-[#171923] transition-[width] duration-200 lg:block print:hidden ${
           sidebarCollapsed ? "w-20" : "w-64"
         }`}
       >
@@ -203,7 +220,7 @@ function AdminDashboardLayout() {
         />
       </aside>
       {menuOpen && (
-        <div className="fixed inset-0 z-40 lg:hidden">
+        <div className="fixed inset-0 z-40 lg:hidden print:hidden">
           <button
             type="button"
             aria-label="Close admin navigation"
@@ -231,9 +248,9 @@ function AdminDashboardLayout() {
       <div
         className={`min-h-screen transition-[padding] duration-200 ${
           sidebarCollapsed ? "lg:pl-20" : "lg:pl-64"
-        }`}
+        } print:pl-0`}
       >
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-stone-200 bg-white/95 px-4 backdrop-blur sm:px-6">
+        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-stone-200 bg-white/95 px-4 backdrop-blur sm:px-6 print:hidden">
           <button
             type="button"
             aria-label="Open admin navigation"
@@ -261,8 +278,17 @@ function AdminDashboardLayout() {
             <p className="truncate text-sm font-semibold">{adminName}</p>
           </div>
           <div className="hidden min-w-0 items-center gap-2 sm:flex">
-            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#801428] text-xs font-semibold text-white">
-              {adminInitials}
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-[#801428] text-xs font-semibold text-white">
+              {adminAvatarUrl ? (
+                <img
+                  src={adminAvatarUrl}
+                  alt=""
+                  referrerPolicy="no-referrer"
+                  className="h-full w-full object-cover"
+                />
+              ) : (
+                adminInitials
+              )}
             </span>
             <span className="hidden min-w-0 md:block">
               <span className="block truncate text-xs font-semibold text-stone-800">
@@ -282,7 +308,23 @@ function AdminDashboardLayout() {
             <span className="hidden sm:inline">View User Website</span>
           </a>
         </header>
-        <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
+        <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8 print:max-w-none print:p-0">
+          {successMessage && (
+            <div
+              role="status"
+              className="mb-5 flex items-center justify-between gap-3 rounded-xl border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"
+            >
+              <span>{successMessage}</span>
+              <button
+                type="button"
+                aria-label="Dismiss success message"
+                onClick={clearSuccessMessage}
+                className="rounded-lg p-1 text-emerald-700 hover:bg-emerald-100"
+              >
+                <X className="h-4 w-4" />
+              </button>
+            </div>
+          )}
           <AdminBreadcrumbs currentSection={currentSection} />
           <div className="mt-5">
             <Outlet />
@@ -293,49 +335,126 @@ function AdminDashboardLayout() {
   );
 }
 
+const currencyFormatter = new Intl.NumberFormat("en-US", {
+  style: "currency",
+  currency: "USD",
+});
+
+function formatActivityDate(value) {
+  const date = new Date(value);
+  return Number.isNaN(date.getTime()) ? "Date unavailable" : date.toLocaleString();
+}
+
+function DashboardSkeleton({ className = "" }) {
+  return (
+    <div
+      aria-hidden="true"
+      className={`animate-pulse rounded-lg bg-stone-200 ${className}`}
+    />
+  );
+}
+
+function OverviewStatCard({ label, value, description, icon: Icon, loading }) {
+  return (
+    <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <p className="text-sm text-stone-500">{label}</p>
+          {loading ? (
+            <DashboardSkeleton className="mt-3 h-9 w-28" />
+          ) : (
+            <p className="mt-3 break-words font-display text-2xl font-bold tabular-nums sm:text-3xl">
+              {value}
+            </p>
+          )}
+          <p className="mt-2 text-xs leading-5 text-stone-500">{description}</p>
+        </div>
+        <span className="shrink-0 rounded-xl bg-rose-50 p-3 text-[#801428]">
+          <Icon className="h-5 w-5" />
+        </span>
+      </div>
+    </article>
+  );
+}
+
+function NoSalesData({ periodLabel }) {
+  return (
+    <div className="flex h-full min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-stone-300 bg-stone-50 px-5 py-7 text-center">
+      <BarChart3 className="h-7 w-7 text-stone-400" />
+      <p className="mt-3 text-sm font-medium text-stone-700">
+        No real order data available
+      </p>
+      <p className="mt-1 max-w-sm text-xs leading-5 text-stone-500">
+        Order and payment tracking is not implemented. No sales or revenue are
+        estimated for {periodLabel}.
+      </p>
+    </div>
+  );
+}
+
+function SalesChart({ type, data, dataKey, periodLabel }) {
+  if (!data?.length) return <NoSalesData periodLabel={periodLabel} />;
+
+  return (
+    <Suspense fallback={<DashboardSkeleton className="h-full w-full" />}>
+      <RechartsSalesChart type={type} data={data} dataKey={dataKey} />
+    </Suspense>
+  );
+}
+
+function SalesChartCard({ title, description, type, data, dataKey, periodLabel }) {
+  return (
+    <section className="min-w-0 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+      <div className="mb-4">
+        <h2 className="font-display text-base font-semibold">{title}</h2>
+        <p className="mt-1 text-xs leading-5 text-stone-500">{description}</p>
+      </div>
+      <div className="h-56 min-w-0">
+        <SalesChart
+          type={type}
+          data={data}
+          dataKey={dataKey}
+          periodLabel={periodLabel}
+        />
+      </div>
+    </section>
+  );
+}
+
+function OverviewListSkeleton() {
+  return (
+    <div className="space-y-4">
+      {Array.from({ length: 4 }, (_, index) => (
+        <div key={index} className="flex items-center gap-3">
+          <DashboardSkeleton className="h-10 w-10 shrink-0 rounded-xl" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <DashboardSkeleton className="h-4 w-2/3" />
+            <DashboardSkeleton className="h-3 w-1/2" />
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
 function AdminOverview() {
-  const [stats, setStats] = useState(null);
+  const [salesFilter, setSalesFilter] = useState("last7");
+  const [customStart, setCustomStart] = useState("");
+  const [customEnd, setCustomEnd] = useState("");
+  const [refreshKey, setRefreshKey] = useState(0);
+  const [dashboardData, setDashboardData] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
-
-  const loadStats = useCallback(async (background = false) => {
-    if (!adminSupabase) {
-      setError("Supabase is not configured.");
-      if (!background) setLoading(false);
-      return;
-    }
-    if (!background) setLoading(true);
-    setError("");
-    try {
-      const results = await Promise.all([
-        adminSupabase.from("profiles").select("id", { count: "exact", head: true }),
-        adminSupabase.from("catalog_items").select("id", { count: "exact", head: true }),
-        adminSupabase.from("catalog_items").select("id", { count: "exact", head: true }).eq("is_published", true),
-        adminSupabase.from("catalog_categories").select("id", { count: "exact", head: true }),
-        adminSupabase.from("inquiries").select("id", { count: "exact", head: true }),
-        adminSupabase.from("inquiries").select("id", { count: "exact", head: true }).in("status", ["Pending Review", "Confirmed"]),
-      ]);
-      const failed = results.find((result) => result.error);
-      if (failed) throw failed.error;
-      setStats({
-        users: results[0].count ?? 0,
-        products: results[1].count ?? 0,
-        publishedProducts: results[2].count ?? 0,
-        categories: results[3].count ?? 0,
-        inquiries: results[4].count ?? 0,
-        openInquiries: results[5].count ?? 0,
-      });
-    } catch (loadError) {
-      setError(loadError.message || "Unable to load dashboard data.");
-    } finally {
-      if (!background) setLoading(false);
-    }
-  }, []);
+  const salesPeriod = useMemo(
+    () => getSalesDateRange(salesFilter, customStart, customEnd),
+    [salesFilter, customStart, customEnd, refreshKey],
+  );
 
   useEffect(() => {
-    void loadStats();
     const refreshVisibleDashboard = () => {
-      if (document.visibilityState === "visible") void loadStats(true);
+      if (document.visibilityState === "visible") {
+        setRefreshKey((key) => key + 1);
+      }
     };
     const refreshInterval = window.setInterval(refreshVisibleDashboard, 30_000);
     window.addEventListener("focus", refreshVisibleDashboard);
@@ -346,81 +465,351 @@ function AdminOverview() {
       window.removeEventListener("focus", refreshVisibleDashboard);
       document.removeEventListener("visibilitychange", refreshVisibleDashboard);
     };
-  }, [loadStats]);
+  }, []);
 
+  useEffect(() => {
+    if (!salesPeriod.valid) {
+      setLoading(false);
+      setError("");
+      return undefined;
+    }
+
+    let active = true;
+    setLoading(true);
+    setError("");
+    fetchAdminDashboardData(adminSupabase)
+      .then((data) => {
+        if (active) setDashboardData(data);
+      })
+      .catch((loadError) => {
+        if (active) {
+          setError(loadError.message || "Unable to load dashboard analytics.");
+        }
+      })
+      .finally(() => {
+        if (active) setLoading(false);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, [salesPeriod, refreshKey]);
+
+  const metrics = dashboardData?.metrics;
   const cards = [
-    { label: "Total users", value: stats?.users, icon: Users },
-    { label: "Total products", value: stats?.products, icon: Package },
-    { label: "Published products", value: stats?.publishedProducts, icon: ShoppingBag },
-    { label: "Categories", value: stats?.categories, icon: Tags },
-    { label: "Total inquiries", value: stats?.inquiries, icon: Store },
-    { label: "Open inquiries", value: stats?.openInquiries, icon: BarChart3 },
+    {
+      label: "Total Users",
+      value: metrics?.totalUsers?.toLocaleString() ?? "Unavailable",
+      description: "Buyer profiles in Supabase",
+      icon: Users,
+    },
+    {
+      label: "Total Products",
+      value: metrics?.totalProducts?.toLocaleString() ?? "Unavailable",
+      description: "All catalog products",
+      icon: Package,
+    },
+    {
+      label: "Published Products",
+      value: metrics?.publishedProducts?.toLocaleString() ?? "Unavailable",
+      description: "Visible in the marketplace",
+      icon: ShoppingBag,
+    },
+    {
+      label: "Draft Products",
+      value: metrics?.draftProducts?.toLocaleString() ?? "Unavailable",
+      description: "Not published",
+      icon: Tags,
+    },
+    {
+      label: "Total Orders",
+      value: metrics?.totalOrders?.toLocaleString() ?? "0",
+      description: "Order tracking not implemented",
+      icon: Store,
+    },
+    {
+      label: "Total Sales",
+      value: metrics?.totalSales?.toLocaleString() ?? "0",
+      description: `Recorded sales · ${salesPeriod.label}`,
+      icon: BarChart3,
+    },
+    {
+      label: "Total Revenue",
+      value: currencyFormatter.format(metrics?.totalRevenue ?? 0),
+      description: `Recorded revenue · ${salesPeriod.label}`,
+      icon: BarChart3,
+    },
+    {
+      label: "Active Events",
+      value: metrics?.activeEvents?.toLocaleString() ?? "Unavailable",
+      description: "Currently scheduled events",
+      icon: CalendarDays,
+      notLoading: true,
+    },
+  ];
+
+  const chartData = dashboardData?.salesCharts;
+  const charts = [
+    {
+      title: "Daily Sales",
+      description: "Recorded sales by day",
+      type: "bar",
+      data: chartData?.daily,
+      dataKey: "sales",
+    },
+    {
+      title: "Weekly Sales",
+      description: "Recorded sales by week",
+      type: "line",
+      data: chartData?.weekly,
+      dataKey: "sales",
+    },
+    {
+      title: "Monthly Sales",
+      description: "Recorded sales by month",
+      type: "bar",
+      data: chartData?.monthly,
+      dataKey: "sales",
+    },
+    {
+      title: "Revenue Comparison",
+      description: "Recorded revenue over the selected period",
+      type: "area",
+      data: chartData?.revenueComparison,
+      dataKey: "revenue",
+    },
+    {
+      title: "Order Statistics",
+      description: "Orders by status",
+      type: "bar",
+      data: chartData?.orders,
+      dataKey: "orders",
+    },
+    {
+      title: "Top-Selling Products",
+      description: "Products ranked by real completed sales",
+      type: "bar",
+      data: chartData?.topProducts,
+      dataKey: "unitsSold",
+    },
   ];
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-3">
+      <div className="flex flex-wrap items-end justify-between gap-4">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
-            Marketplace control
+            Marketplace analytics
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
             Overview
           </h1>
           <p className="mt-2 text-sm text-stone-600">
-            Live counts from the connected Cambodia Deals database. Updates automatically while this page is open.
+            Live user, catalog, and activity data from Supabase.
           </p>
         </div>
-        <button
-          type="button"
-          onClick={() => void loadStats()}
-          disabled={loading}
-          className="min-h-10 rounded-xl border border-stone-300 bg-white px-4 text-sm font-medium hover:bg-stone-50 disabled:opacity-60"
-        >
-          {loading ? "Refreshing…" : "Refresh"}
-        </button>
+        <div className="flex flex-wrap items-end gap-3">
+          <div>
+            <label
+              htmlFor="sales-date-filter"
+              className="mb-1.5 block text-xs font-medium text-stone-600"
+            >
+              Sales date range
+            </label>
+            <select
+              id="sales-date-filter"
+              value={salesFilter}
+              onChange={(event) => setSalesFilter(event.target.value)}
+              className="min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+            >
+              {SALES_DATE_FILTERS.map((filter) => (
+                <option key={filter.value} value={filter.value}>
+                  {filter.label}
+                </option>
+              ))}
+            </select>
+          </div>
+          <button
+            type="button"
+            onClick={() => setRefreshKey((key) => key + 1)}
+            disabled={loading}
+            className="min-h-10 rounded-xl border border-stone-300 bg-white px-4 text-sm font-medium hover:bg-stone-50 disabled:opacity-60"
+          >
+            {loading ? "Refreshing…" : "Refresh"}
+          </button>
+        </div>
       </div>
+
+      {salesFilter === "custom" && (
+        <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-stone-200 bg-white p-4">
+          <label className="block text-xs font-medium text-stone-600">
+            Start date
+            <input
+              type="date"
+              required
+              value={customStart}
+              max={customEnd || undefined}
+              onChange={(event) => setCustomStart(event.target.value)}
+              className="mt-1.5 block min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+            />
+          </label>
+          <label className="block text-xs font-medium text-stone-600">
+            End date
+            <input
+              type="date"
+              required
+              value={customEnd}
+              min={customStart || undefined}
+              onChange={(event) => setCustomEnd(event.target.value)}
+              className="mt-1.5 block min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+            />
+          </label>
+          {!salesPeriod.valid && (
+            <p role="alert" className="pb-2 text-sm text-red-700">
+              {salesPeriod.label}
+            </p>
+          )}
+        </div>
+      )}
+
       {error && (
-        <p role="alert" className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800">
+        <p
+          role="alert"
+          className="rounded-xl border border-red-200 bg-red-50 p-4 text-sm text-red-800"
+        >
           {error}
         </p>
       )}
-      <section aria-label="Marketplace statistics" className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-        {cards.map(({ label, value, icon: Icon }) => (
-          <article key={label} className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-            <div className="flex items-start justify-between gap-3">
-              <div>
-                <p className="text-sm text-stone-500">{label}</p>
-                <p className="mt-3 font-display text-3xl font-bold tabular-nums">
-                  {loading
-                    ? "—"
-                    : stats
-                      ? (value ?? 0).toLocaleString()
-                      : "Unavailable"}
-                </p>
-              </div>
-              <span className="rounded-xl bg-rose-50 p-3 text-[#801428]">
-                <Icon className="h-5 w-5" />
-              </span>
-            </div>
-          </article>
+
+      <p
+        role="note"
+        className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900"
+      >
+        Orders and payments are not implemented in the current database, so
+        order, sales, and revenue values show recorded totals only and charts
+        remain empty until real order data is available. Active events are
+        counted from their current server-side schedule. The selected sales
+        period is <strong>{salesPeriod.label}</strong>.
+      </p>
+
+      <section
+        aria-label="Marketplace summary"
+        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
+      >
+        {cards.map(({ label, value, description, icon, notLoading }) => (
+          <OverviewStatCard
+            key={label}
+            label={label}
+            value={value}
+            description={description}
+            icon={icon}
+            loading={loading && !notLoading}
+          />
         ))}
       </section>
-      <section className="rounded-2xl border border-stone-200 bg-white p-5 sm:p-6">
-        <div className="flex items-start gap-3">
-          <span className="rounded-xl bg-stone-100 p-3 text-stone-600">
-            <BarChart3 className="h-5 w-5" />
-          </span>
-          <div>
-            <h2 className="font-display text-base font-semibold">Sales & revenue</h2>
-            <p className="mt-1 text-sm leading-6 text-stone-600">
-              No order records are available yet. Sales and revenue are not
-              estimated or fabricated; analytics will appear when real orders
-              are implemented.
+
+      <section aria-label="Sales analytics charts" className="grid gap-4 xl:grid-cols-2">
+        {charts.map((chart) => (
+          <SalesChartCard
+            key={chart.title}
+            {...chart}
+            periodLabel={salesPeriod.label}
+          />
+        ))}
+      </section>
+
+      <section className="grid gap-4 xl:grid-cols-2">
+        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="mb-4">
+            <h2 className="font-display text-base font-semibold">Recent Activity</h2>
+            <p className="mt-1 text-xs text-stone-500">
+              Latest activity records from the marketplace.
             </p>
           </div>
-          <ChevronRight className="ml-auto mt-1 h-4 w-4 text-stone-400" />
-        </div>
+          {loading && !dashboardData ? (
+            <OverviewListSkeleton />
+          ) : dashboardData?.recentActivity.length ? (
+            <ul className="divide-y divide-stone-100">
+              {dashboardData.recentActivity.map((activity) => (
+                <li key={activity.id} className="py-3 first:pt-0 last:pb-0">
+                  <p className="text-sm font-medium text-stone-800">
+                    {activity.title}
+                  </p>
+                  <p className="mt-1 text-sm leading-5 text-stone-600">
+                    {activity.detail}
+                  </p>
+                  <p className="mt-1 text-xs text-stone-400">
+                    {formatActivityDate(activity.created_at)}
+                  </p>
+                </li>
+              ))}
+            </ul>
+          ) : dashboardData ? (
+            <p className="rounded-xl bg-stone-50 p-5 text-center text-sm text-stone-500">
+              No activity has been recorded yet.
+            </p>
+          ) : (
+            <p className="rounded-xl bg-stone-50 p-5 text-center text-sm text-stone-500">
+              Activity data is unavailable.
+            </p>
+          )}
+        </article>
+
+        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+          <div className="mb-4">
+            <h2 className="font-display text-base font-semibold">Latest Products</h2>
+            <p className="mt-1 text-xs text-stone-500">
+              Recently added products from the catalog.
+            </p>
+          </div>
+          {loading && !dashboardData ? (
+            <OverviewListSkeleton />
+          ) : dashboardData?.latestProducts.length ? (
+            <ul className="divide-y divide-stone-100">
+              {dashboardData.latestProducts.map((product) => (
+                <li
+                  key={product.id}
+                  className="flex items-center gap-3 py-3 first:pt-0 last:pb-0"
+                >
+                  {product.image_url ? (
+                    <img
+                      src={product.image_url}
+                      alt=""
+                      className="h-11 w-11 shrink-0 rounded-xl object-cover"
+                    />
+                  ) : (
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-[#801428]">
+                      <Package className="h-5 w-5" />
+                    </span>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <p className="truncate text-sm font-medium text-stone-800">
+                      {product.name}
+                    </p>
+                    <p className="mt-1 text-xs text-stone-500">
+                      {product.price_usd == null
+                        ? "Price not set"
+                        : currencyFormatter.format(Number(product.price_usd))}
+                      {" · "}
+                      {product.is_published ? "Published" : "Draft"}
+                    </p>
+                  </div>
+                  <span className="hidden text-right text-xs text-stone-400 sm:block">
+                    {formatActivityDate(product.created_at)}
+                  </span>
+                </li>
+              ))}
+            </ul>
+          ) : dashboardData ? (
+            <p className="rounded-xl bg-stone-50 p-5 text-center text-sm text-stone-500">
+              No products have been added yet.
+            </p>
+          ) : (
+            <p className="rounded-xl bg-stone-50 p-5 text-center text-sm text-stone-500">
+              Product data is unavailable.
+            </p>
+          )}
+        </article>
       </section>
     </div>
   );

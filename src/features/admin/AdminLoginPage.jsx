@@ -1,5 +1,11 @@
 import { useEffect, useState } from "react";
-import { ArrowLeft, LockKeyhole, ShieldCheck } from "lucide-react";
+import {
+  ArrowLeft,
+  Eye,
+  EyeOff,
+  LockKeyhole,
+  ShieldCheck,
+} from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { isAdminSupabaseConfigured } from "../../services/adminSupabase";
 import { useAdminAuth } from "./AdminAuthContext";
@@ -9,6 +15,7 @@ function AdminLoginPage() {
   const navigate = useNavigate();
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
+  const [showPassword, setShowPassword] = useState(false);
   const [error, setError] = useState("");
   const [submitting, setSubmitting] = useState(false);
 
@@ -22,7 +29,7 @@ function AdminLoginPage() {
     setSubmitting(true);
     try {
       await signIn(email.trim(), password);
-      window.location.assign("/admin");
+      navigate("/admin", { replace: true });
     } catch (loginError) {
       setError(loginError.message || "Unable to sign in.");
     } finally {
@@ -73,6 +80,8 @@ function AdminLoginPage() {
             <input
               type="email"
               autoComplete="username"
+              autoCapitalize="none"
+              spellCheck="false"
               placeholder="Enter your admin email"
               required
               value={email}
@@ -80,18 +89,40 @@ function AdminLoginPage() {
               className="w-full min-h-11 rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
             />
           </label>
-          <label className="block space-y-1.5">
-            <span className="text-sm font-medium text-stone-700">Password</span>
-            <input
-              type="password"
-              autoComplete="current-password"
-              placeholder="Enter your password"
-              required
-              value={password}
-              onChange={(event) => setPassword(event.target.value)}
-              className="w-full min-h-11 rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
-            />
-          </label>
+          <div className="block space-y-1.5">
+            <label
+              htmlFor="admin-password"
+              className="block text-sm font-medium text-stone-700"
+            >
+              Password
+            </label>
+            <span className="relative block">
+              <input
+                id="admin-password"
+                type={showPassword ? "text" : "password"}
+                autoComplete="current-password"
+                placeholder="Enter your password"
+                required
+                value={password}
+                onChange={(event) => setPassword(event.target.value)}
+                className="w-full min-h-11 rounded-xl border border-stone-300 px-3 pr-12 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword((visible) => !visible)}
+                aria-label={showPassword ? "Hide password" : "Show password"}
+                aria-pressed={showPassword}
+                aria-controls="admin-password"
+                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-stone-500 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-[#801428]"
+              >
+                {showPassword ? (
+                  <EyeOff className="h-4 w-4" />
+                ) : (
+                  <Eye className="h-4 w-4" />
+                )}
+              </button>
+            </span>
+          </div>
           <button
             type="submit"
             disabled={submitting || !isAdminSupabaseConfigured}

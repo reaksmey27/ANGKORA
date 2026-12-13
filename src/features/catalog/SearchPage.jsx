@@ -1,4 +1,4 @@
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { Plus, Search, X } from "lucide-react";
 import {
   filterCatalogItems,
@@ -6,12 +6,15 @@ import {
   getDiscountInfo,
 } from "../../utils/catalogLogic";
 import { getCopy } from "../../utils/i18n";
+import { getCategoryDisplayName } from "../../utils/categoryDisplay";
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
 import { ToolIllustration } from "../../components/ToolIllustration";
 function SearchPage({
   items,
   categories,
   cart,
   language = "en",
+  currencySettings,
   onSelectProduct,
   onAddToCart,
 }) {
@@ -28,10 +31,22 @@ function SearchPage({
         .filter((c) => c.isActive !== false)
         .map((c) => ({
           id: c.slug,
-          label: c.name,
+          label: getCategoryDisplayName(c, language),
+          imageUrl: c.imageUrl,
         })),
     ];
-  }, [categories, copy.common.all]);
+  }, [categories, copy.common.all, language]);
+  useEffect(() => {
+    if (
+      selectedCategory !== "all" &&
+      !(categories ?? []).some(
+        (category) =>
+          category.slug === selectedCategory && category.isActive !== false,
+      )
+    ) {
+      setSelectedCategory("all");
+    }
+  }, [categories, selectedCategory]);
   const popularTerms = useMemo(
     () =>
       Array.from(
@@ -68,16 +83,24 @@ function SearchPage({
             </button>
           )}
         </div>
-        <div className="flex items-center gap-1.5 overflow-x-auto pb-0.5">
+        <div className="event-category-tabs flex items-center gap-1.5 overflow-x-auto pb-0.5">
           {categoryOptions.map((cat) => {
             const active = selectedCategory === cat.id;
             return (
               <button
                 type="button"
+                aria-pressed={active}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`min-h-[38px] px-3.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${active ? "bg-[#801428] border-[#801428] text-white dark:bg-[#9E1C34] dark:border-[#9E1C34] shadow-xs" : "bg-stone-50 dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
+                className={`inline-flex min-h-[38px] items-center gap-1.5 px-3.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${active ? "bg-[#801428] border-[#801428] text-white dark:bg-[#9E1C34] dark:border-[#9E1C34] shadow-xs" : "bg-stone-50 dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
                 key={cat.id}
               >
+                {cat.imageUrl && (
+                  <img
+                    src={cat.imageUrl}
+                    alt=""
+                    className="h-5 w-5 rounded-full object-cover"
+                  />
+                )}
                 {cat.label}
               </button>
             );
@@ -156,7 +179,7 @@ function SearchPage({
             const discount = getDiscountInfo(item);
             return (
               <article
-                className="group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
+                className="event-product-card group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
                 key={item.id}
               >
                 <button
@@ -178,7 +201,7 @@ function SearchPage({
                       )
                     )}
                     {discount.hasDiscount && (
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
+                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
                         {discount.discountPercent}% OFF
                       </span>
                     )}
@@ -204,12 +227,20 @@ function SearchPage({
                         <span
                           className={`font-semibold ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
                         >
-                          ${discount.finalPrice}
+                          {formatMarketplaceCurrency(
+                            discount.finalPrice,
+                            currencySettings,
+                            language === "km" ? "km-KH" : "en-US",
+                          )}
                         </span>
                         {discount.hasDiscount &&
                           typeof discount.originalPrice === "number" && (
                             <span className="ml-1.5 text-[11px] line-through text-stone-400 dark:text-stone-500">
-                              ${discount.originalPrice}
+                              {formatMarketplaceCurrency(
+                                discount.originalPrice,
+                                currencySettings,
+                                language === "km" ? "km-KH" : "en-US",
+                              )}
                             </span>
                           )}
                       </>

@@ -2,31 +2,112 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Plus } from "lucide-react";
 import {
-  getBannerSlides,
   getCartItemQuantity,
   getDiscountInfo,
+  getHomepageSlides,
   getNextSlideIndex,
 } from "../../utils/catalogLogic";
 import { getCopy } from "../../utils/i18n";
 import { ToolIllustration } from "../../components/ToolIllustration";
+import { normalizeEventTheme } from "../../utils/eventThemes";
+import { getCategoryDisplayName } from "../../utils/categoryDisplay";
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
+
+function getSafeBannerDestination(destination) {
+  const value = destination?.trim();
+  if (!value) return null;
+  if (value.startsWith("/")) {
+    if (value.startsWith("//") || value.includes("\\")) return null;
+    return { href: value, external: false };
+  }
+  try {
+    const url = new URL(value);
+    if (
+      !["http:", "https:"].includes(url.protocol) ||
+      url.username ||
+      url.password
+    ) {
+      return null;
+    }
+    return { href: url.toString(), external: true };
+  } catch {
+    return null;
+  }
+}
+
 function HomePage({
   featuredItems,
+  categories = [],
+  banners = [],
+  activeEvent = null,
   cart,
   language = "en",
   heroNotice,
   maintenanceMode,
+  marketplaceName = "Cambodia Deals",
+  homepageSections = {},
+  showHomepageBanners = true,
+  currencySettings,
   onSelectProduct,
   onAddToCart,
   onNavigate,
 }) {
   const copy = getCopy(language);
-  const slides = getBannerSlides(featuredItems);
+  const managedBanners = Array.isArray(banners) ? banners : [];
+  const eventTheme = activeEvent
+    ? normalizeEventTheme(activeEvent.themeSettings)
+    : null;
+  const eventBanner = activeEvent
+    ? [{
+        id: `event-${activeEvent.id}`,
+        title: activeEvent.name,
+        titleKm: activeEvent.nameKm,
+        description:
+          language === "km"
+            ? activeEvent.descriptionKm || activeEvent.description
+            : activeEvent.description,
+        desktopImageUrl: activeEvent.bannerImageUrl,
+        mobileImageUrl: activeEvent.bannerImageUrl,
+        destinationUrl: null,
+        isEventBanner: true,
+      }]
+    : [];
+  const homepageBanners = showHomepageBanners
+    ? [...eventBanner, ...managedBanners]
+    : [];
+  const showHero =
+    homepageSections.heroBanner !== false && showHomepageBanners !== false;
+  const showCategories = homepageSections.categories !== false;
+  const showFeaturedProducts = homepageSections.featuredProducts !== false;
+  const hasManagedBanners = homepageBanners.length > 0;
+  const slides = getHomepageSlides(homepageBanners, featuredItems);
   const [activeSlideIndex, setActiveSlideIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   const touchStartX = useRef(null);
   const swipedRef = useRef(false);
   const safeIndex = slides.length > 0 ? activeSlideIndex % slides.length : 0;
   const activeSlide = slides[safeIndex] ?? null;
+  const activeBanner = hasManagedBanners ? activeSlide : null;
+  const activeProduct = hasManagedBanners ? null : activeSlide;
+  const bannerDestination = getSafeBannerDestination(
+    activeBanner?.destinationUrl,
+  );
+  const bannerImageUrl =
+    activeBanner?.desktopImageUrl ||
+    activeBanner?.mobileImageUrl ||
+    activeProduct?.imageUrl;
+  const mobileBannerImageUrl =
+    activeBanner?.mobileImageUrl || bannerImageUrl;
+  const activeTitle = activeBanner
+    ? language === "km"
+      ? activeBanner.titleKm || activeBanner.title
+      : activeBanner.title
+    : activeProduct?.name || copy.heroTitle;
+  const activeDescription = activeBanner
+    ? activeBanner.description
+    : activeProduct
+      ? activeProduct.subtitle
+      : copy.heroSubtitle;
   const stepSlide = useCallback(
     (delta) => {
       if (slides.length <= 1) return;
@@ -71,10 +152,107 @@ function HomePage({
       swipedRef.current = false;
       return;
     }
-    if (activeSlide) {
-      onSelectProduct(activeSlide);
+    if (activeProduct) {
+      onSelectProduct(activeProduct);
     }
   };
+  const handleBannerLinkClick = (event) => {
+    if (swipedRef.current) {
+      swipedRef.current = false;
+      event.preventDefault();
+    }
+  };
+  const slideContent = (
+    <>
+      {bannerImageUrl && (
+        <AnimatePresence mode="wait" initial={false}>
+          <motion.div
+            initial={{ opacity: 0.3, scale: 1.015 }}
+            animate={{ opacity: 1, scale: 1 }}
+            exit={{ opacity: 0.3 }}
+            transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
+            className="absolute inset-0 z-0"
+            key={`${bannerImageUrl}-${mobileBannerImageUrl}`}
+          >
+            <picture>
+              {activeBanner && mobileBannerImageUrl && (
+                <source
+                  media="(max-width: 639px)"
+                  srcSet={mobileBannerImageUrl}
+                />
+              )}
+              <img
+                src={bannerImageUrl}
+                alt={activeTitle}
+                referrerPolicy="no-referrer"
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-[1.01]"
+              />
+            </picture>
+          </motion.div>
+        </AnimatePresence>
+      )}
+      <div
+        aria-hidden="true"
+        className="absolute inset-0 z-[1] bg-gradient-to-t from-black/75 via-black/20 to-transparent"
+      />
+      <div className="absolute inset-x-0 bottom-0 z-10 flex items-end justify-between gap-4 p-5 sm:p-7">
+        <div className="min-w-0 space-y-1">
+          <p className="text-xs font-medium text-white/85 tabular-nums">
+            {activeProduct
+              ? (() => {
+                  const discount = getDiscountInfo(activeProduct);
+                  return [
+                    activeProduct.brand,
+                    activeProduct.volume,
+                    typeof discount.finalPrice === "number"
+                      ? formatMarketplaceCurrency(
+                          discount.finalPrice,
+                          currencySettings,
+                          language === "km" ? "km-KH" : "en-US",
+                        )
+                      : null,
+                    discount.hasDiscount
+                      ? `${discount.discountPercent}% OFF`
+                      : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" \xB7 ");
+                })()
+              : activeBanner?.destinationUrl
+                ? "Promotion"
+                : activeBanner
+                  ? ""
+                  : marketplaceName}
+          </p>
+          <h2 className="truncate font-display text-xl font-semibold leading-tight text-white sm:text-2xl lg:text-[28px]">
+            {activeTitle}
+          </h2>
+          {activeDescription && (
+            <p className="line-clamp-2 max-w-xl text-xs text-white/85 sm:text-sm">
+              {activeDescription}
+            </p>
+          )}
+        </div>
+        {slides.length > 1 && (
+          <div
+            aria-hidden="true"
+            className="flex shrink-0 items-center gap-1.5 pb-1"
+          >
+            {slides.map((slide, index) => (
+              <span
+                className={`h-1 rounded-full transition-all duration-300 ${
+                  index === safeIndex ? "w-6 bg-white" : "w-2 bg-white/45"
+                }`}
+                key={slide.id}
+              />
+            ))}
+          </div>
+        )}
+      </div>
+    </>
+  );
+  const carouselClassName =
+    "event-carousel-slide group relative isolate block h-[220px] w-full bg-gradient-to-br from-[#801428] via-[#4a1420] to-[#191816] text-left focus-visible:outline-2 focus-visible:outline-[#801428] sm:h-[300px] lg:h-[360px]";
   return (
     <div className="space-y-8">
       {(maintenanceMode || (heroNotice && heroNotice.trim().length > 0)) && (
@@ -84,96 +262,86 @@ function HomePage({
             : heroNotice}
         </div>
       )}
-      <section
+      {showHero && <section
         aria-roledescription="carousel"
-        aria-label="Featured product banner"
+        aria-label={activeBanner ? "Event and promotional banners" : "Featured product banner"}
+        data-event-decoration={eventTheme?.decoration ?? "none"}
+        data-event-banner={eventTheme?.homepageBanner ?? "overlay"}
         onMouseEnter={() => setIsPaused(true)}
         onMouseLeave={() => setIsPaused(false)}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
-        className="rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_16px_rgba(0,0,0,0.07)]"
+        className="event-theme-banner rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_16px_rgba(0,0,0,0.07)]"
       >
-        <button
-          type="button"
-          onClick={handleBannerClick}
-          aria-label={
-            activeSlide ? `Open ${activeSlide.name}` : "Featured product banner"
-          }
-          className="group relative block w-full h-[220px] sm:h-[300px] lg:h-[360px] text-left bg-gradient-to-br from-[#801428] via-[#4a1420] to-[#191816] focus-visible:outline-2 focus-visible:outline-[#801428]"
-        >
-          {activeSlide?.imageUrl && (
-            <AnimatePresence mode="wait" initial={false}>
-              <motion.img
-                src={activeSlide.imageUrl}
-                alt={`${activeSlide.name} banner`}
-                referrerPolicy="no-referrer"
-                initial={{
-                  opacity: 0.3,
-                  scale: 1.015,
-                }}
-                animate={{
-                  opacity: 1,
-                  scale: 1,
-                }}
-                exit={{
-                  opacity: 0.3,
-                }}
-                transition={{
-                  duration: 0.3,
-                  ease: [0.16, 1, 0.3, 1],
-                }}
-                className="absolute inset-0 w-full h-full object-cover group-hover:scale-[1.01] transition-transform duration-500"
-                key={activeSlide.imageUrl}
-              />
-            </AnimatePresence>
-          )}
+        {bannerDestination ? (
+          <a
+            href={bannerDestination.href}
+            target={bannerDestination.external ? "_blank" : undefined}
+            rel={bannerDestination.external ? "noopener noreferrer" : undefined}
+            onClick={handleBannerLinkClick}
+            aria-label={`Open ${activeTitle}`}
+            className={carouselClassName}
+          >
+            {slideContent}
+          </a>
+        ) : activeProduct ? (
+          <button
+            type="button"
+            onClick={handleBannerClick}
+            aria-label={`Open ${activeTitle}`}
+            className={carouselClassName}
+          >
+            {slideContent}
+          </button>
+        ) : (
           <div
-            aria-hidden="true"
-            className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent"
-          />
-          <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7 flex items-end justify-between gap-4">
-            <div className="space-y-1 min-w-0">
-              <p className="text-xs font-medium text-white/85 tabular-nums">
-                {activeSlide
-                  ? (() => {
-                      const d = getDiscountInfo(activeSlide);
-                      return [
-                        activeSlide.brand,
-                        activeSlide.volume,
-                        typeof d.finalPrice === "number"
-                          ? `$${d.finalPrice}`
-                          : null,
-                        d.hasDiscount ? `${d.discountPercent}% OFF` : null,
-                      ]
-                        .filter(Boolean)
-                        .join(" \xB7 ");
-                    })()
-                  : "Malis Care"}
-              </p>
-              <h2 className="font-display text-xl sm:text-2xl lg:text-[28px] font-semibold text-white leading-tight truncate">
-                {activeSlide ? activeSlide.name : copy.heroTitle}
-              </h2>
-              <p className="text-xs sm:text-sm text-white/85 line-clamp-1 max-w-xl">
-                {activeSlide ? activeSlide.subtitle : copy.heroSubtitle}
-              </p>
-            </div>
-            {slides.length > 1 && (
-              <div
-                aria-hidden="true"
-                className="flex items-center gap-1.5 pb-1 shrink-0"
-              >
-                {slides.map((slide, idx) => (
-                  <span
-                    className={`h-1 rounded-full transition-all duration-300 ${idx === safeIndex ? "w-6 bg-white" : "w-2 bg-white/45"}`}
-                    key={slide.id}
-                  />
-                ))}
-              </div>
-            )}
+            role="group"
+            aria-label={activeTitle}
+            className={carouselClassName}
+          >
+            {slideContent}
           </div>
-        </button>
-      </section>
-      <section className="space-y-3">
+        )}
+      </section>}
+      {showCategories && categories.length > 0 && (
+        <section className="event-category-shortcuts space-y-3">
+          <div className="flex items-center justify-between gap-4">
+            <h3 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100">
+              {language === "km" ? "ទិញតាមប្រភេទ" : "Shop by category"}
+            </h3>
+            <button
+              type="button"
+              onClick={() => onNavigate("products")}
+              className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-xs font-medium text-[#801428] dark:text-[#E598A5]"
+            >
+              {copy.common.viewAll}
+            </button>
+          </div>
+          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
+            {categories.map((category) => (
+              <button
+                type="button"
+                key={category.id}
+                onClick={() => onNavigate("products")}
+                className="event-category-card flex min-h-16 items-center gap-3 overflow-hidden rounded-2xl border border-stone-200/90 bg-white px-3 py-2.5 text-left shadow-[0_3px_12px_rgba(0,0,0,0.04)] transition-colors hover:bg-stone-50 dark:border-stone-800/90 dark:bg-[#191816] dark:hover:bg-stone-800/70"
+              >
+                {category.imageUrl && (
+                  <img
+                    src={category.imageUrl}
+                    alt=""
+                    referrerPolicy="no-referrer"
+                    className="h-10 w-10 shrink-0 rounded-xl object-cover"
+                  />
+                )}
+                <span className="min-w-0 truncate text-xs font-semibold text-stone-800 dark:text-stone-100 sm:text-sm">
+                  {getCategoryDisplayName(category, language)}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      )}
+      {showFeaturedProducts && <section className="space-y-3">
         <div className="flex items-center justify-between gap-4">
           <h3 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100">
             {copy.featuredTitle}
@@ -192,7 +360,7 @@ function HomePage({
             const discount = getDiscountInfo(item);
             return (
               <article
-                className="group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
+                className="event-product-card group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
                 key={item.id}
               >
                 <button
@@ -214,7 +382,7 @@ function HomePage({
                       )
                     )}
                     {discount.hasDiscount && (
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
+                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
                         {discount.discountPercent}% OFF
                       </span>
                     )}
@@ -237,12 +405,20 @@ function HomePage({
                         <span
                           className={`font-semibold ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
                         >
-                          ${discount.finalPrice}
+                          {formatMarketplaceCurrency(
+                            discount.finalPrice,
+                            currencySettings,
+                            language === "km" ? "km-KH" : "en-US",
+                          )}
                         </span>
                         {discount.hasDiscount &&
                           typeof discount.originalPrice === "number" && (
                             <span className="ml-1.5 text-[11px] line-through text-stone-400 dark:text-stone-500">
-                              ${discount.originalPrice}
+                              {formatMarketplaceCurrency(
+                                discount.originalPrice,
+                                currencySettings,
+                                language === "km" ? "km-KH" : "en-US",
+                              )}
                             </span>
                           )}
                         <span className="text-stone-400 dark:text-stone-500">
@@ -273,7 +449,7 @@ function HomePage({
             {copy.common.noProductsFound}
           </p>
         )}
-      </section>
+      </section>}
     </div>
   );
 }

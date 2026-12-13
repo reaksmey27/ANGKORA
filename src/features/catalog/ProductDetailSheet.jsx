@@ -6,6 +6,7 @@ import {
   validateInquiryForm,
 } from "../../utils/catalogLogic";
 import { getCopy } from "../../utils/i18n";
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
 import { buildTelegramShareUrl, openTelegramShare } from "../../lib/telegram";
 import { ToolIllustration } from "../../components/ToolIllustration";
 import { AddressMapPicker } from "../address";
@@ -20,6 +21,7 @@ function ProductDetailSheet({
   defaultPlaceId,
   defaultAddressNote,
   language = "en",
+  currencySettings,
   mapsEnabled = false,
   onClose,
   onAddToCart,
@@ -27,6 +29,7 @@ function ProductDetailSheet({
 }) {
   const copy = getCopy(language);
   const [quantity, setQuantity] = useState(1);
+  const [selectedImageUrl, setSelectedImageUrl] = useState("");
   const [phone, setPhone] = useState(defaultPhone || "");
   const [deliveryDistrict, setDeliveryDistrict] = useState(defaultDistrict);
   const [addressLat, setAddressLat] = useState(defaultLat);
@@ -39,6 +42,7 @@ function ProductDetailSheet({
   useEffect(() => {
     if (product) {
       setQuantity(1);
+      setSelectedImageUrl(product.imageUrls?.[0] || product.imageUrl || "");
       setPhone(defaultPhone || "");
       setDeliveryDistrict(defaultDistrict);
       setAddressLat(defaultLat);
@@ -59,6 +63,15 @@ function ProductDetailSheet({
     defaultAddressNote,
   ]);
   if (!product) return null;
+  const productImageUrls =
+    product.imageUrls?.length > 0
+      ? product.imageUrls
+      : product.imageUrl
+        ? [product.imageUrl]
+        : [];
+  const activeImageUrl = productImageUrls.includes(selectedImageUrl)
+    ? selectedImageUrl
+    : productImageUrls[0];
   const discount = getDiscountInfo(product);
   const shareAppUrl =
     typeof window !== "undefined" ? window.location.origin : void 0;
@@ -105,6 +118,8 @@ function ProductDetailSheet({
         deliveryDistrict,
         note,
         totalUsd: lineTotal,
+        currencySettings,
+        marketplaceName: currencySettings?.marketplaceName,
       });
       setSubmittedOrder({
         refCode: code,
@@ -160,16 +175,24 @@ function ProductDetailSheet({
               {typeof discount.finalPrice === "number" && (
                 <div className="inline-flex items-baseline gap-1.5 shrink-0">
                   <span className="text-base font-mono-tabular font-semibold text-[#801428] dark:text-[#E598A5]">
-                    ${discount.finalPrice}
+                    {formatMarketplaceCurrency(
+                      discount.finalPrice,
+                      currencySettings,
+                      language === "km" ? "km-KH" : "en-US",
+                    )}
                   </span>
                   {discount.hasDiscount &&
                     typeof discount.originalPrice === "number" && (
                       <span className="text-xs font-mono-tabular line-through text-stone-400 dark:text-stone-500">
-                        ${discount.originalPrice}
+                        {formatMarketplaceCurrency(
+                          discount.originalPrice,
+                          currencySettings,
+                          language === "km" ? "km-KH" : "en-US",
+                        )}
                       </span>
                     )}
                   {discount.hasDiscount && (
-                    <span className="px-1.5 py-0.5 rounded-md bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold">
+                    <span className="event-promo-badge px-1.5 py-0.5 rounded-md bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold">
                       {discount.discountPercent}% OFF
                     </span>
                   )}
@@ -188,9 +211,9 @@ function ProductDetailSheet({
         </div>
         <div className="p-5 space-y-5">
           <div className="aspect-[16/10] w-full rounded-xl overflow-hidden bg-stone-100 dark:bg-stone-800/60 border border-stone-200/70 dark:border-stone-800">
-            {product.imageUrl ? (
+            {activeImageUrl ? (
               <img
-                src={product.imageUrl}
+                src={activeImageUrl}
                 alt={product.name}
                 referrerPolicy="no-referrer"
                 className="w-full h-full object-cover"
@@ -201,6 +224,33 @@ function ProductDetailSheet({
               )
             )}
           </div>
+          {productImageUrls.length > 1 && (
+            <div
+              aria-label="Product images"
+              className="flex gap-2 overflow-x-auto"
+            >
+              {productImageUrls.map((imageUrl, index) => (
+                <button
+                  key={imageUrl}
+                  type="button"
+                  aria-label={`View product image ${index + 1}`}
+                  aria-pressed={activeImageUrl === imageUrl}
+                  onClick={() => setSelectedImageUrl(imageUrl)}
+                  className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 ${
+                    activeImageUrl === imageUrl
+                      ? "border-[#801428]"
+                      : "border-stone-200 dark:border-stone-700"
+                  }`}
+                >
+                  <img
+                    src={imageUrl}
+                    alt=""
+                    className="h-full w-full object-cover"
+                  />
+                </button>
+              ))}
+            </div>
+          )}
           <div className="space-y-2">
             <p className="text-xs font-medium text-[#801428] dark:text-[#E598A5]">
               {product.ritualStep}

@@ -50,3 +50,456 @@
 .pb-safe {
   padding-bottom: max(0.5rem, env(safe-area-inset-bottom));
 }
+
+html[data-event-theme="active"] {
+  --event-page-background: var(--event-background);
+  --event-copy: var(--event-text);
+  --event-surface: color-mix(in srgb, var(--event-background) 92%, white 8%);
+}
+
+html[data-event-theme="active"].dark {
+  --event-page-background: color-mix(in srgb, var(--event-background) 22%, #11100e 78%);
+  --event-copy: color-mix(in srgb, var(--event-text) 24%, #f5f5f4 76%);
+  --event-surface: color-mix(in srgb, var(--event-background) 18%, #191816 82%);
+}
+
+html[data-event-theme="active"] .event-marketplace-root {
+  background-color: var(--event-page-background) !important;
+  color: var(--event-copy) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-header {
+  background-color: color-mix(in srgb, var(--event-page-background) 86%, transparent) !important;
+}
+
+html[data-event-theme="active"] .event-theme-banner .event-carousel-slide {
+  background-color: var(--event-primary);
+  background-image: linear-gradient(135deg, var(--event-primary), color-mix(in srgb, var(--event-primary) 48%, #191816)) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="bg-white"],
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:bg-[#191816]"] {
+  background-color: var(--event-surface) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="bg-[#801428]"],
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:bg-[#9E1C34]"] {
+  background-color: var(--event-primary) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="hover:bg-[#6B1021]"]:hover,
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:hover:bg-[#85162B]"]:hover {
+  background-color: color-mix(in srgb, var(--event-primary) 82%, black) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="text-[#801428]"],
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:text-[#9E1C34]"] {
+  color: var(--event-primary) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:text-[#E598A5]"] {
+  color: color-mix(in srgb, var(--event-primary) 68%, white) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="text-stone-900"],
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:text-stone-100"],
+html[data-event-theme="active"] .event-marketplace-root [class~="text-stone-800"],
+html[data-event-theme="active"] .event-marketplace-root [class~="dark:text-stone-200"] {
+  color: var(--event-copy) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="text-[#c29b61]"] {
+  color: var(--event-secondary) !important;
+}
+
+html[data-event-theme="active"] .event-marketplace-root [class~="border-[#c29b61]"] {
+  border-color: var(--event-secondary) !important;
+}
+
+html[data-event-theme="active"][data-event-layout="wide"] .event-marketplace-content {
+  max-width: 90rem;
+}
+
+html[data-event-theme="active"][data-event-layout="compact"] .event-marketplace-content {
+  max-width: 68rem;
+}
+
+html[data-event-theme="active"][data-event-header="festive"] .event-marketplace-header-inner > div {
+  border-color: color-mix(in srgb, var(--event-primary) 28%, transparent);
+}
+
+html[data-event-theme="active"][data-event-header="centered"] .event-marketplace-header-inner > div {
+  border-color: color-mix(in srgb, var(--event-secondary) 42%, transparent);
+  box-shadow: 0 5px 18px color-mix(in srgb, var(--event-primary) 10%, transparent);
+}
+
+html[data-event-theme="active"][data-event-header="centered"] .event-brand-button {
+  transform: scale(1.05);
+}
+
+html[data-event-theme="active"][data-event-buttons="pill"] .event-marketplace-root button {
+  border-radius: 9999px !important;
+}
+
+html[data-event-theme="active"][data-event-buttons="square"] .event-marketplace-root button {
+  border-radius: 0.65rem !important;
+}
+
+html[data-event-theme="active"][data-event-product-cards="outlined"] .event-product-card {
+  border-width: 2px;
+  border-color: color-mix(in srgb, var(--event-primary) 45%, transparent);
+  box-shadow: none;
+}
+
+html[data-event-theme="active"][data-event-product-cards="elevated"] .event-product-card {
+  border-color: transparent;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--event-primary) 14%, transparent);
+}
+
+html[data-event-theme="active"][data-event-category-cards="tiles"] .event-category-tabs button {
+  border-radius: 0.75rem !important;
+  background-color: color-mix(in srgb, var(--event-primary) 8%, var(--event-surface)) !important;
+}
+
+html[data-event-theme="active"][data-event-category-cards="image"] .event-category-tabs button {
+  min-height: 3rem;
+  border-radius: 0.75rem !important;
+  border: 1px solid color-mix(in srgb, var(--event-secondary) 55%, transparent);
+}
+
+html[data-event-theme="active"][data-event-category-cards="tiles"] .event-category-tabs button[aria-selected="true"],
+html[data-event-theme="active"][data-event-category-cards="image"] .event-category-tabs button[aria-selected="true"],
+html[data-event-theme="active"][data-event-category-cards="tiles"] .event-category-tabs button[aria-pressed="true"],
+html[data-event-theme="active"][data-event-category-cards="image"] .event-category-tabs button[aria-pressed="true"] {
+  background-color: var(--event-primary) !important;
+}
+
+html[data-event-theme="active"][data-event-icons="filled"] .event-marketplace-root svg {
+  fill: color-mix(in srgb, var(--event-primary) 12%, transparent);
+  stroke-width: 2.2;
+}
+
+html[data-event-theme="active"][data-event-icons="festive"] .event-marketplace-root svg {
+  color: var(--event-secondary);
+  filter: drop-shadow(0 1px 1px color-mix(in srgb, var(--event-primary) 18%, transparent));
+}
+
+html[data-event-theme="active"][data-event-badges="ribbon"] .event-promo-badge {
+  border-radius: 0 0.6rem 0.6rem 0 !important;
+  background-color: var(--event-secondary) !important;
+  color: var(--event-text) !important;
+}
+
+html[data-event-theme="active"][data-event-badges="starburst"] .event-promo-badge {
+  border-radius: 0.25rem !important;
+  background-color: var(--event-secondary) !important;
+  color: var(--event-text) !important;
+  transform: rotate(-4deg);
+}
+
+.event-theme-banner[data-event-banner="compact"] .event-carousel-slide {
+  height: 11rem;
+}
+
+.event-theme-banner[data-event-banner="framed"] .event-carousel-slide {
+  width: calc(100% - 1rem);
+  margin: 0.5rem;
+  border-radius: 1rem;
+}
+
+@media (min-width: 640px) {
+  .event-theme-banner[data-event-banner="compact"] .event-carousel-slide {
+    height: 14rem;
+  }
+}
+
+@media (min-width: 1024px) {
+  .event-theme-banner[data-event-banner="compact"] .event-carousel-slide {
+    height: 16rem;
+  }
+}
+
+.event-carousel-slide::before,
+.event-carousel-slide::after {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+  content: "";
+}
+
+.event-carousel-slide::after {
+  z-index: 3;
+  inset: auto 1rem 1rem auto;
+  width: auto;
+  height: auto;
+  color: white;
+  font-size: clamp(1.2rem, 3vw, 2rem);
+  letter-spacing: 0.5em;
+  text-shadow: 0 2px 6px rgb(0 0 0 / 35%);
+}
+
+.event-theme-banner[data-event-decoration="khmer-pattern"] .event-carousel-slide::before {
+  background-image: repeating-linear-gradient(45deg, transparent 0 18px, rgb(255 255 255 / 17%) 18px 20px);
+}
+
+.event-theme-banner[data-event-decoration="water"] .event-carousel-slide::before {
+  background-image: radial-gradient(ellipse at 12% 25%, rgb(255 255 255 / 30%), transparent 34%), radial-gradient(ellipse at 82% 18%, rgb(125 211 252 / 30%), transparent 30%);
+}
+
+.event-theme-banner[data-event-decoration="snowflakes"] .event-carousel-slide::after {
+  content: "❄  ❄  ❄";
+}
+
+.event-theme-banner[data-event-decoration="christmas"] .event-carousel-slide::after {
+  content: "✦  🎄  ✦";
+}
+
+.event-theme-banner[data-event-decoration="fireworks"] .event-carousel-slide::before {
+  background-image: radial-gradient(circle at 18% 24%, rgb(250 204 21 / 75%) 0 2px, transparent 3px), radial-gradient(circle at 80% 34%, rgb(248 113 113 / 75%) 0 2px, transparent 3px), radial-gradient(circle at 88% 18%, rgb(147 197 253 / 75%) 0 2px, transparent 3px);
+}
+
+.event-theme-banner[data-event-decoration="fireworks"] .event-carousel-slide::after {
+  content: "✦  ✹  ✦";
+}
+
+.event-theme-banner[data-event-decoration="hearts"] .event-carousel-slide::after {
+  content: "♥  ♥  ♥";
+}
+
+.event-theme-banner[data-event-decoration="sale"] .event-carousel-slide::after {
+  content: "SALE  ✦  SALE";
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+
+.event-theme-preview {
+  --event-page-background: var(--event-background);
+  color: var(--event-text);
+  background-color: var(--event-background);
+}
+
+.event-preview-header {
+  background-color: color-mix(in srgb, var(--event-primary) 8%, var(--event-background));
+}
+
+.event-preview-mark {
+  color: var(--event-primary);
+}
+
+.event-preview-action {
+  color: white;
+  background-color: var(--event-primary);
+}
+
+.event-preview-banner {
+  color: white;
+  background-color: var(--event-primary);
+}
+
+.event-preview-banner-overlay {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--event-primary) 86%, black), transparent);
+}
+
+.event-preview-card {
+  border-color: color-mix(in srgb, var(--event-primary) 22%, transparent);
+  background-color: color-mix(in srgb, var(--event-background) 90%, white);
+}
+
+.event-preview-badge {
+  color: white;
+  background-color: var(--event-primary);
+  border-radius: 9999px;
+}
+
+.event-preview-category {
+  background-color: var(--event-secondary);
+}
+
+.event-theme-preview[data-event-header="centered"] .event-preview-header {
+  justify-content: center;
+  text-align: center;
+}
+
+.event-theme-preview[data-event-header="festive"] .event-preview-header {
+  border-bottom: 2px solid var(--event-secondary);
+}
+
+.event-theme-preview[data-event-banner="compact"] .event-preview-banner {
+  min-height: 7rem;
+}
+
+.event-theme-preview[data-event-banner="framed"] .event-preview-banner {
+  margin: 0.5rem;
+  border-radius: 0.85rem;
+}
+
+.event-theme-preview[data-event-buttons="pill"] .event-preview-action {
+  border-radius: 9999px;
+}
+
+.event-theme-preview[data-event-buttons="square"] .event-preview-action {
+  border-radius: 0.35rem;
+}
+
+.event-theme-preview[data-event-product-cards="outlined"] .event-preview-card {
+  border-width: 2px;
+  box-shadow: none;
+}
+
+.event-theme-preview[data-event-product-cards="elevated"] .event-preview-card {
+  box-shadow: 0 6px 16px color-mix(in srgb, var(--event-primary) 18%, transparent);
+}
+
+.event-theme-preview[data-event-category-cards="tiles"] .event-preview-category {
+  border-radius: 0.35rem !important;
+}
+
+.event-theme-preview[data-event-category-cards="image"] .event-preview-category {
+  border: 2px solid white;
+}
+
+.event-theme-preview[data-event-icons="filled"] .event-preview-mark svg {
+  fill: color-mix(in srgb, var(--event-primary) 18%, transparent);
+  stroke-width: 2.2;
+}
+
+.event-theme-preview[data-event-icons="festive"] .event-preview-mark svg {
+  color: var(--event-secondary);
+}
+
+.event-theme-preview[data-event-badges="ribbon"] .event-preview-badge {
+  border-radius: 0 0.5rem 0.5rem 0;
+  color: var(--event-text);
+  background-color: var(--event-secondary);
+}
+
+.event-theme-preview[data-event-badges="starburst"] .event-preview-badge {
+  border-radius: 0.25rem;
+  color: var(--event-text);
+  background-color: var(--event-secondary);
+  transform: rotate(-4deg);
+}
+
+.event-theme-preview .event-preview-decoration {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background-image: radial-gradient(circle at 85% 22%, rgb(255 255 255 / 40%) 0 2px, transparent 3px), radial-gradient(circle at 72% 45%, rgb(255 255 255 / 28%) 0 1px, transparent 2px);
+}
+
+.event-theme-preview[data-event-decoration="khmer-pattern"] .event-preview-decoration {
+  background-image: repeating-linear-gradient(45deg, transparent 0 12px, rgb(255 255 255 / 16%) 12px 14px);
+}
+
+.event-theme-preview[data-event-decoration="water"] .event-preview-decoration {
+  background-image: radial-gradient(ellipse at 12% 25%, rgb(255 255 255 / 35%), transparent 34%), radial-gradient(ellipse at 82% 18%, rgb(125 211 252 / 35%), transparent 30%);
+}
+
+.event-theme-preview[data-event-decoration="fireworks"] .event-preview-decoration {
+  background-image: radial-gradient(circle at 18% 24%, rgb(250 204 21 / 75%) 0 2px, transparent 3px), radial-gradient(circle at 80% 34%, rgb(248 113 113 / 75%) 0 2px, transparent 3px);
+}
+
+.event-theme-preview[data-event-decoration="hearts"] .event-preview-decoration::after,
+.event-theme-preview[data-event-decoration="christmas"] .event-preview-decoration::after,
+.event-theme-preview[data-event-decoration="snowflakes"] .event-preview-decoration::after,
+.event-theme-preview[data-event-decoration="sale"] .event-preview-decoration::after {
+  position: absolute;
+  right: 0.75rem;
+  top: 0.5rem;
+  color: white;
+  font-size: 1.4rem;
+  text-shadow: 0 2px 5px rgb(0 0 0 / 30%);
+}
+
+.event-theme-preview[data-event-decoration="hearts"] .event-preview-decoration::after {
+  content: "♥  ♥";
+}
+
+.event-theme-preview[data-event-decoration="christmas"] .event-preview-decoration::after {
+  content: "✦ 🎄";
+}
+
+.event-theme-preview[data-event-decoration="snowflakes"] .event-preview-decoration::after {
+  content: "❄  ❄";
+}
+
+.event-theme-preview[data-event-decoration="sale"] .event-preview-decoration::after {
+  content: "SALE";
+  font-size: 0.8rem;
+  font-weight: 800;
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) {
+  --tg-accent: var(--marketplace-primary);
+  --tg-champagne: var(--marketplace-secondary);
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root {
+  background-color: var(--marketplace-background);
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="bg-[#801428]"],
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="dark:bg-[#9E1C34]"] {
+  background-color: var(--marketplace-primary) !important;
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="text-[#801428]"] {
+  color: var(--marketplace-primary) !important;
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="dark:text-[#E598A5]"] {
+  color: color-mix(in srgb, var(--marketplace-primary) 62%, white) !important;
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="border-[#801428]"] {
+  border-color: var(--marketplace-primary) !important;
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="bg-[#c29b61]"] {
+  background-color: var(--marketplace-secondary) !important;
+}
+
+html[data-marketplace-theme="default"]:not([data-event-theme="active"]) .event-marketplace-root [class~="text-[#c29b61]"] {
+  color: var(--marketplace-secondary) !important;
+}
+
+html[data-marketplace-layout="wide"] .event-marketplace-content,
+html[data-marketplace-layout="wide"] .event-marketplace-header-inner {
+  max-width: 90rem;
+}
+
+html[data-marketplace-layout="compact"] .event-marketplace-content,
+html[data-marketplace-layout="compact"] .event-marketplace-header-inner {
+  max-width: 68rem;
+}
+
+html[data-marketplace-buttons="pill"]:not([data-event-theme="active"]) .event-marketplace-root button {
+  border-radius: 9999px !important;
+}
+
+html[data-marketplace-buttons="square"]:not([data-event-theme="active"]) .event-marketplace-root button {
+  border-radius: 0.65rem !important;
+}
+
+html[data-marketplace-product-cards="outlined"]:not([data-event-theme="active"]) .event-product-card {
+  border-width: 2px;
+  border-color: color-mix(in srgb, var(--marketplace-primary) 45%, transparent);
+  box-shadow: none;
+}
+
+html[data-marketplace-product-cards="elevated"]:not([data-event-theme="active"]) .event-product-card {
+  border-color: transparent;
+  box-shadow: 0 10px 24px color-mix(in srgb, var(--marketplace-primary) 14%, transparent);
+}
+
+html[data-marketplace-category-cards="tiles"]:not([data-event-theme="active"]) .event-category-card {
+  border-radius: 0.75rem;
+  background-color: color-mix(in srgb, var(--marketplace-primary) 8%, white);
+}
+
+html[data-marketplace-category-cards="image"]:not([data-event-theme="active"]) .event-category-card {
+  border: 1px solid color-mix(in srgb, var(--marketplace-secondary) 55%, transparent);
+  background-size: cover;
+  background-position: center;
+}

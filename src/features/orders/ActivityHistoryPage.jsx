@@ -25,6 +25,7 @@ import {
   getDiscountInfo,
 } from "../../utils/catalogLogic";
 import { getCopy } from "../../utils/i18n";
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
 import { buildTelegramShareUrl, openTelegramShare } from "../../lib/telegram";
 import { ToolIllustration } from "../../components/ToolIllustration";
 const ORDER_STATUSES = [
@@ -101,6 +102,7 @@ function ActivityHistoryPage({
   activity,
   catalogItems = [],
   language = "en",
+  currencySettings,
   onUpdateInquiryStatus,
   onSelectProduct,
   onBrowseProducts,
@@ -307,6 +309,8 @@ function ActivityHistoryPage({
                   deliveryDistrict: inq.deliveryDistrict,
                   note: inq.note,
                   totalUsd: lineTotal ?? void 0,
+                  currencySettings,
+                  marketplaceName: currencySettings?.marketplaceName,
                 });
                 return (
                   <article
@@ -366,7 +370,11 @@ function ActivityHistoryPage({
                             <div className="text-right shrink-0">
                               {lineTotal !== null && (
                                 <p className="font-display text-sm sm:text-base font-semibold text-stone-900 dark:text-stone-100 tabular-nums">
-                                  ${lineTotal.toLocaleString()}
+                                  {formatMarketplaceCurrency(
+                                    lineTotal,
+                                    currencySettings,
+                                    language === "km" ? "km-KH" : "en-US",
+                                  )}
                                 </p>
                               )}
                               <p className="text-xs text-stone-500 dark:text-stone-400 tabular-nums">

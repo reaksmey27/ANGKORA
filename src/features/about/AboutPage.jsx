@@ -2,6 +2,11 @@ import { Clock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { getCopy } from "../../utils/i18n";
 function AboutPage({
   language = "en",
+  marketplaceName = "Cambodia Deals",
+  marketplaceDescription,
+  contactEmail,
+  contactPhone,
+  contactTelegram,
   conciergeLocation,
   supportHours,
   onBrowseProducts,
@@ -21,13 +26,13 @@ function AboutPage({
               {copy.about.eyebrow}
             </p>
             <h2 className="font-display text-xl sm:text-2xl font-semibold text-white">
-              {copy.about.heading}
+              {marketplaceName || copy.about.heading}
             </h2>
           </div>
         </div>
         <div className="p-5 sm:p-6 space-y-4">
           <p className="text-sm leading-relaxed text-stone-700 dark:text-stone-300">
-            {copy.about.body}
+            {marketplaceDescription?.trim() || copy.about.body}
           </p>
           <div className="flex flex-wrap items-center gap-3 pt-1">
             <button
@@ -82,6 +87,18 @@ function AboutPage({
           )}
         </article>
       </div>
+      {(contactEmail || contactPhone || contactTelegram) && (
+        <section className="rounded-2xl border border-stone-200/90 bg-white p-5 shadow-[0_4px_14px_rgba(0,0,0,0.04)] dark:border-stone-800/90 dark:bg-[#191816]">
+          <h3 className="mb-3 font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
+            {language === "km" ? "ទំនាក់ទំនង" : "Contact"}
+          </h3>
+          <div className="space-y-2 text-sm text-stone-600 dark:text-stone-300">
+            {contactEmail && <p>Email: {contactEmail}</p>}
+            {contactPhone && <p>Phone: {contactPhone}</p>}
+            {contactTelegram && <p>Telegram: {contactTelegram}</p>}
+          </div>
+        </section>
+      )}
     </div>
   );
 }

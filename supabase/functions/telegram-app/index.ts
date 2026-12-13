@@ -8,12 +8,19 @@ const corsHeaders = {
 
 const encoder = new TextEncoder();
 const telegramMaxAgeSeconds = 24 * 60 * 60;
+const productImageBucket = "product-images";
+const productImageUrlTtlSeconds = 60 * 60;
+const categoryImageBucket = "category-images";
+const bannerImageBucket = "banner-images";
+const eventImageBucket = "event-images";
+const marketplaceAssetBucket = "marketplace-assets";
 
 type TelegramUser = {
   id: number;
   first_name?: string;
   last_name?: string;
   username?: string;
+  photo_url?: string;
 };
 
 function jsonResponse(body: unknown, status = 200) {
@@ -105,6 +112,24 @@ function fullName(user: TelegramUser) {
     "Telegram member";
 }
 
+function telegramPhotoUrl(user: TelegramUser) {
+  if (!user.photo_url) return null;
+  try {
+    const url = new URL(user.photo_url);
+    if (
+      url.protocol !== "https:" ||
+      url.username ||
+      url.password ||
+      (url.hostname !== "t.me" && !url.hostname.endsWith(".telegram.org"))
+    ) {
+      return null;
+    }
+    return url.toString();
+  } catch {
+    return null;
+  }
+}
+
 async function ensureProfile(supabase: ReturnType<typeof createServiceClient>, user: TelegramUser) {
   const { data: existing, error: readError } = await supabase
     .from("profiles")
@@ -113,10 +138,15 @@ async function ensureProfile(supabase: ReturnType<typeof createServiceClient>, u
     .maybeSingle();
   if (readError) throw readError;
 
+  const now = new Date().toISOString();
+  const photoUrl = telegramPhotoUrl(user);
   const values = {
     telegram_verified: true,
-    updated_at: new Date().toISOString(),
-    ...(user.username ? { username: user.username } : {}),
+    telegram_full_name: fullName(user),
+    telegram_username: user.username ?? "",
+    photo_url: photoUrl,
+    last_active_at: now,
+    updated_at: now,
   };
   if (existing) {
     const { data, error } = await supabase
@@ -134,6 +164,7 @@ async function ensureProfile(supabase: ReturnType<typeof createServiceClient>, u
     .insert({
       telegram_id: user.id,
       display_name: fullName(user),
+      username: user.username ?? "",
       ...values,
     })
     .select("*")
@@ -160,7 +191,7 @@ function mapProfile(row: Record<string, unknown>) {
   };
 }
 
-function mapItem(row: Record<string, unknown>) {
+function mapItem(row: Record<string, unknown>, imageUrls: string[] = []) {
   return {
     id: row.id,
     sku: row.sku ?? undefined,
@@ -171,7 +202,8 @@ function mapItem(row: Record<string, unknown>) {
     category: row.category_slug ?? "",
     description: row.description ?? "",
     keyIngredients: row.key_ingredients ?? [],
-    imageUrl: row.image_url ?? undefined,
+    imageUrl: imageUrls[0] ?? row.image_url ?? undefined,
+    imageUrls,
     illustrationKey: row.illustration_key ?? undefined,
     priceUsd: row.price_usd == null ? undefined : Number(row.price_usd),
     originalPriceUsd: row.original_price_usd == null
@@ -201,35 +233,205 @@ function mapInquiry(row: Record<string, unknown>) {
 }
 
 async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, profile?: Record<string, unknown>) {
-  const [categoryResult, itemResult, settingsResult] = await Promise.all([
-    supabase.from("catalog_categories").select("*").eq("is_active", true).order("sort_order"),
+  const serverNow = new Date().toISOString();
+  const { error: expirationError } = await supabase.rpc(
+    "expire_scheduled_events",
+  );
+  if (expirationError) throw expirationError;
+
+  const [
+    categoryResult,
+    itemResult,
+    settingsResult,
+    bannerResult,
+    eventResult,
+    nextEventResult,
+  ] = await Promise.all([
+    supabase
+      .from("catalog_categories")
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order")
+      .order("name"),
     supabase.from("catalog_items").select("*").eq("is_published", true).order("sort_order"),
     supabase.from("app_settings").select("*").eq("id", true).maybeSingle(),
+    supabase
+      .from("banners")
+      .select("*")
+      .eq("is_active", true)
+      .order("sort_order")
+      .order("created_at"),
+    supabase
+      .from("events")
+      .select("*")
+      .eq("is_active", true)
+      .lte("starts_at", serverNow)
+      .gt("ends_at", serverNow)
+      .order("starts_at", { ascending: false }),
+    supabase
+      .from("events")
+      .select("starts_at")
+      .eq("is_active", true)
+      .gt("starts_at", serverNow)
+      .order("starts_at", { ascending: true })
+      .limit(1),
   ]);
   if (categoryResult.error) throw categoryResult.error;
   if (itemResult.error) throw itemResult.error;
   if (settingsResult.error) throw settingsResult.error;
+  if (bannerResult.error) throw bannerResult.error;
+  if (eventResult.error) throw eventResult.error;
+  if (nextEventResult.error) throw nextEventResult.error;
+  if ((eventResult.data?.length ?? 0) > 1) {
+    throw new Error("More than one event is active for the current schedule.");
+  }
 
   const categories = categoryResult.data.map((row) => ({
     id: row.id,
     name: row.name,
+    nameKm: row.name_km ?? "",
     slug: row.slug,
     sortOrder: row.sort_order,
     isActive: row.is_active,
+    imageUrl: row.image_path
+      ? supabase.storage
+          .from(categoryImageBucket)
+          .getPublicUrl(String(row.image_path)).data.publicUrl
+      : row.image_url ?? null,
   }));
   const activeSlugs = new Set(categories.map((category) => category.slug));
-  const items = itemResult.data
-    .filter((row) => row.category_slug == null || activeSlugs.has(row.category_slug))
-    .map(mapItem);
+  const visibleRows = itemResult.data.filter(
+    (row) => row.category_slug == null || activeSlugs.has(row.category_slug),
+  );
+  const productIds = visibleRows.map((row) => row.id);
+  let imageRows: Array<Record<string, unknown>> = [];
+  if (productIds.length) {
+    const { data, error } = await supabase
+      .from("product_images")
+      .select("product_id, storage_path, sort_order")
+      .in("product_id", productIds)
+      .order("sort_order", { ascending: true })
+      .order("created_at", { ascending: true });
+    if (error) throw error;
+    imageRows = data ?? [];
+  }
+
+  const signedImages = await Promise.all(
+    imageRows.map(async (image) => {
+      const { data, error } = await supabase.storage
+        .from(productImageBucket)
+        .createSignedUrl(
+          String(image.storage_path),
+          productImageUrlTtlSeconds,
+        );
+      if (error) throw error;
+      if (!data?.signedUrl) {
+        throw new Error("Unable to create a signed URL for a published product image.");
+      }
+      return {
+        productId: String(image.product_id),
+        url: data.signedUrl,
+      };
+    }),
+  );
+  const imageUrlsByProduct = new Map<string, string[]>();
+  for (const image of signedImages) {
+    const urls = imageUrlsByProduct.get(image.productId) ?? [];
+    urls.push(image.url);
+    imageUrlsByProduct.set(image.productId, urls);
+  }
+  const items = visibleRows.map((row) =>
+    mapItem(row, imageUrlsByProduct.get(String(row.id)) ?? [])
+  );
+  const activeEventRow = eventResult.data?.[0] ?? null;
+  const visibleProductIds = new Set(visibleRows.map((row) => String(row.id)));
+  const activeEvent = activeEventRow
+    ? {
+      id: activeEventRow.id,
+      templateKey: activeEventRow.template_key,
+      startsAt: activeEventRow.starts_at,
+      endsAt: activeEventRow.ends_at,
+      name: activeEventRow.name,
+      nameKm: activeEventRow.name_km ?? "",
+      description: activeEventRow.description ?? "",
+      descriptionKm: activeEventRow.description_km ?? "",
+      bannerImageUrl: activeEventRow.banner_image_path
+        ? supabase.storage
+            .from(eventImageBucket)
+            .getPublicUrl(String(activeEventRow.banner_image_path)).data.publicUrl
+        : null,
+      selectedProductIds: Array.isArray(activeEventRow.selected_product_ids)
+        ? activeEventRow.selected_product_ids
+            .map(String)
+            .filter((id) => visibleProductIds.has(id))
+        : [],
+      themeSettings: activeEventRow.theme_settings,
+    }
+    : null;
   const settings = settingsResult.data ? {
     conciergeLocation: settingsResult.data.concierge_location,
     supportHours: settingsResult.data.support_hours,
     heroNotice: settingsResult.data.hero_notice,
     maintenanceMode: settingsResult.data.maintenance_mode,
     allowNewInquiries: settingsResult.data.allow_new_inquiries,
+    marketplaceName: settingsResult.data.marketplace_name,
+    marketplaceLogoUrl: settingsResult.data.marketplace_logo_path
+      ? supabase.storage
+          .from(marketplaceAssetBucket)
+          .getPublicUrl(String(settingsResult.data.marketplace_logo_path)).data.publicUrl
+      : null,
+    marketplaceDescription: settingsResult.data.marketplace_description ?? "",
+    contactEmail: settingsResult.data.contact_email ?? "",
+    contactPhone: settingsResult.data.contact_phone ?? "",
+    contactTelegram: settingsResult.data.contact_telegram ?? "",
+    currency: settingsResult.data.currency ?? "USD",
+    khrPerUsd: settingsResult.data.khr_per_usd == null
+      ? null
+      : Number(settingsResult.data.khr_per_usd),
+    defaultLanguage: settingsResult.data.default_language ?? "en",
+    defaultTheme: settingsResult.data.default_theme ?? "light",
+    primaryColor: settingsResult.data.primary_color ?? "#801428",
+    secondaryColor: settingsResult.data.secondary_color ?? "#C29B61",
+    backgroundColor: settingsResult.data.background_color ?? "#FAF9F7",
+    appearanceSettings: settingsResult.data.appearance_settings ?? {},
+    homepageSections: settingsResult.data.homepage_sections ?? {},
+    showHomepageBanners: settingsResult.data.show_homepage_banners ?? true,
+    featuredProductIds: settingsResult.data.featured_product_ids ?? null,
   } : null;
 
-  if (!profile) return { items, categories, settings, profile: null };
+  const now = Date.now();
+  const banners = bannerResult.data
+    .filter(
+      (row) =>
+        (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
+        (!row.ends_at || new Date(row.ends_at).getTime() > now),
+    )
+    .map((row) => ({
+      id: row.id,
+      title: row.title,
+      titleKm: row.title_km,
+      description: row.description ?? "",
+      destinationUrl: row.destination_url ?? null,
+      desktopImageUrl: supabase.storage
+        .from(bannerImageBucket)
+        .getPublicUrl(String(row.desktop_image_path)).data.publicUrl,
+      mobileImageUrl: supabase.storage
+        .from(bannerImageBucket)
+        .getPublicUrl(String(row.mobile_image_path)).data.publicUrl,
+      sortOrder: row.sort_order,
+    }));
+
+  if (!profile) {
+    return {
+      items,
+      categories,
+      banners,
+      activeEvent,
+      nextEventStartsAt: nextEventResult.data?.[0]?.starts_at ?? null,
+      settings,
+      profile: null,
+    };
+  }
 
   const [userSettings, inquiries, activity, notifications, supportTickets] = await Promise.all([
     supabase.from("user_settings").select("*").eq("profile_id", profile.id).maybeSingle(),
@@ -245,6 +447,9 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
   return {
     items,
     categories,
+    banners,
+    activeEvent,
+    nextEventStartsAt: nextEventResult.data?.[0]?.starts_at ?? null,
     settings,
     profile: mapProfile(profile),
     appState: {
@@ -253,7 +458,12 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
         language: userSettings.data.language,
         campaignAlerts: userSettings.data.campaign_alerts,
         hapticFeedback: userSettings.data.haptic_feedback,
-      } : null,
+      } : {
+        theme: settings?.defaultTheme === "dark" ? "dark" : "light",
+        language: settings?.defaultLanguage === "km" ? "km" : "en",
+        campaignAlerts: true,
+        hapticFeedback: true,
+      },
       inquiries: inquiries.data.map(mapInquiry),
       activity: activity.data.map((row) => ({
         id: row.id,
@@ -324,6 +534,14 @@ Deno.serve(async (request) => {
     if (action === "validate") {
       return jsonResponse({ verified: true, profile: mapProfile(profile) });
     }
+    if (
+      profile.is_banned &&
+      !["bootstrap", "validate"].includes(action)
+    ) {
+      throw new Error(
+        profile.banned_reason || "Account access is suspended.",
+      );
+    }
     if (action === "bootstrap") {
       return jsonResponse(await getBootstrap(supabase, profile));
     }
@@ -379,7 +597,6 @@ Deno.serve(async (request) => {
       if (!Array.isArray(items) || items.length < 1 || items.length > 20) {
         throw new Error("Select between 1 and 20 items.");
       }
-      if (profile.is_banned) throw new Error(profile.banned_reason || "Account access is suspended.");
       const { data: appSettings, error: settingsError } = await supabase
         .from("app_settings")
         .select("allow_new_inquiries")

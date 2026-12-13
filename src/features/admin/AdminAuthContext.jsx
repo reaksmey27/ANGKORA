@@ -10,6 +10,7 @@ import {
   adminSupabase,
   isAdminSupabaseConfigured,
 } from "../../services/adminSupabase";
+import { isActiveAdminRecord } from "../../utils/adminRbac";
 
 const AdminAuthContext = createContext(null);
 
@@ -26,6 +27,7 @@ function AdminAuthProvider({ children }) {
   const [admin, setAdmin] = useState(null);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
+  const [successMessage, setSuccessMessage] = useState("");
 
   useEffect(() => {
     if (!adminSupabase) {
@@ -69,7 +71,7 @@ function AdminAuthProvider({ children }) {
     setLoading(true);
     adminSupabase
       .from("admin_users")
-      .select("id, auth_user_id, email, display_name, role, is_active")
+      .select("id, auth_user_id, email, display_name, role, is_active, avatar_path")
       .eq("auth_user_id", session.user.id)
       .maybeSingle()
       .then(async ({ data, error: adminError }) => {
@@ -80,11 +82,18 @@ function AdminAuthProvider({ children }) {
           setLoading(false);
           return;
         }
-        if (!data || !data.is_active) {
+        if (!isActiveAdminRecord(data)) {
+          const accessError = new Error(
+            "This account is not authorized as an active administrator.",
+          );
+          const { error: signOutError } = await adminSupabase.auth.signOut();
           setAdmin(null);
-          setError("This account is not authorized as an active administrator.");
+          setError(
+            signOutError
+              ? `${accessError.message} Sign-out failed: ${signOutError.message}`
+              : accessError.message,
+          );
           setLoading(false);
-          await adminSupabase.auth.signOut();
           return;
         }
         setAdmin(data);
@@ -108,26 +117,31 @@ function AdminAuthProvider({ children }) {
       throw new Error("Supabase URL and publishable key are not configured.");
     }
     setError("");
+    setSuccessMessage("");
     const { data, error: signInError } =
       await adminSupabase.auth.signInWithPassword({ email, password });
     if (signInError) throw signInError;
 
     const { data: adminRecord, error: adminError } = await adminSupabase
       .from("admin_users")
-      .select("id, auth_user_id, email, display_name, role, is_active")
+      .select("id, auth_user_id, email, display_name, role, is_active, avatar_path")
       .eq("auth_user_id", data.user.id)
       .maybeSingle();
-    if (adminError || !adminRecord?.is_active) {
-      await adminSupabase.auth.signOut();
+    if (adminError || !isActiveAdminRecord(adminRecord)) {
       const accessError = adminError ||
         new Error("This account is not authorized as an active administrator.");
-      setError(accessError.message);
-      throw accessError;
+      const { error: signOutError } = await adminSupabase.auth.signOut();
+      const finalError = signOutError
+        ? new Error(`${accessError.message} Sign-out failed: ${signOutError.message}`)
+        : accessError;
+      setError(finalError.message);
+      throw finalError;
     }
 
     setSession(data.session);
     setAdmin(adminRecord);
     setError("");
+    setSuccessMessage("Signed in successfully.");
     setLoading(false);
     return adminRecord;
   }, []);
@@ -138,16 +152,52 @@ function AdminAuthProvider({ children }) {
     if (signOutError) throw signOutError;
     setSession(null);
     setAdmin(null);
+    setError("");
+    setSuccessMessage("");
+  }, []);
+
+  const refreshAdminProfile = useCallback(async () => {
+    if (!adminSupabase || !session?.user) {
+      throw new Error("An active administrator session is required.");
+    }
+    const { data, error: profileError } = await adminSupabase
+      .from("admin_users")
+      .select("id, auth_user_id, email, display_name, role, is_active, avatar_path")
+      .eq("auth_user_id", session.user.id)
+      .maybeSingle();
+    if (profileError) throw profileError;
+    if (!isActiveAdminRecord(data)) {
+      throw new Error("This account is not authorized as an active administrator.");
+    }
+    setAdmin(data);
+    return data;
+  }, [session]);
+
+  const clearSuccessMessage = useCallback(() => {
+    setSuccessMessage("");
   }, []);
 
   const value = useMemo(() => ({
     admin,
+    clearSuccessMessage,
     error,
     loading,
+    refreshAdminProfile,
     session,
     signIn,
     signOut,
-  }), [admin, error, loading, session, signIn, signOut]);
+    successMessage,
+  }), [
+    admin,
+    clearSuccessMessage,
+    error,
+    loading,
+    refreshAdminProfile,
+    session,
+    signIn,
+    signOut,
+    successMessage,
+  ]);
 
   return (
     <AdminAuthContext.Provider value={value}>

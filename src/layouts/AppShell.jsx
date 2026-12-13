@@ -21,13 +21,16 @@ function AppShell({
   displayName,
   avatarUrl,
   language,
+  marketplaceName,
+  marketplaceLogoUrl,
+  isAdmin,
   toastMessage,
   children,
 }) {
   const showFloatingCart = cartCount > 0 && !hideFloatingCartBar;
   const copy = getCopy(language);
   return (
-    <div className="min-h-screen bg-[#FAF9F7] text-stone-900 dark:bg-[#11100E] dark:text-stone-100 transition-colors">
+    <div className="event-marketplace-root min-h-screen bg-[#FAF9F7] text-stone-900 dark:bg-[#11100E] dark:text-stone-100 transition-colors">
       <TopBar
         activeTab={activeTab}
         activeYouSection={activeYouSection}
@@ -44,9 +47,12 @@ function AppShell({
         displayName={displayName}
         avatarUrl={avatarUrl}
         language={language}
+        marketplaceName={marketplaceName}
+        marketplaceLogoUrl={marketplaceLogoUrl}
+        isAdmin={isAdmin}
       />
       <div
-        className={`max-w-5xl mx-auto px-3 lg:px-6 pt-4 flex flex-col lg:flex-row gap-8 transition-[padding] ${showFloatingCart ? "pb-40 lg:pb-24" : "pb-24 lg:pb-12"}`}
+        className={`event-marketplace-content max-w-5xl mx-auto px-3 lg:px-6 pt-4 flex flex-col lg:flex-row gap-8 transition-[padding] ${showFloatingCart ? "pb-40 lg:pb-24" : "pb-24 lg:pb-12"}`}
       >
         <BottomNav
           activeTab={activeTab}

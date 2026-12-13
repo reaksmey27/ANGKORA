@@ -12,11 +12,33 @@ function AppPageContent({
   unreadCount,
   mapsEnabled,
   onAddToCart,
+  activeEvent = appState.activeEvent,
+  marketplaceSettings,
+  isAdmin = false,
 }) {
-  const { state, catalogItems, categories, globalSettings, userModeration } =
+  const {
+    state,
+    catalogItems,
+    categories,
+    banners,
+    globalSettings,
+    userModeration,
+  } =
     appState;
   const language = state.settings.language;
-  const featuredItems = catalogItems.filter((item) => item.featured);
+  const eventFeaturedItems = activeEvent?.selectedProductIds?.length
+    ? catalogItems.filter((item) =>
+        activeEvent.selectedProductIds.includes(item.id),
+      )
+    : [];
+  const featuredItems =
+    eventFeaturedItems.length > 0
+      ? eventFeaturedItems
+      : Array.isArray(marketplaceSettings?.featuredProductIds)
+        ? catalogItems.filter((item) =>
+            marketplaceSettings.featuredProductIds.includes(item.id),
+          )
+        : catalogItems.filter((item) => item.featured);
   const selectProduct = (item) => {
     telegram.haptic("light");
     navigation.setSelectedProduct(item);
@@ -42,12 +64,19 @@ function AppPageContent({
           <HomePage
             profile={state.profile}
             featuredItems={featuredItems}
+            categories={categories}
+            banners={banners}
+            activeEvent={activeEvent}
             cart={state.cart}
             unreadCount={unreadCount}
             inquiryCount={state.inquiries.length}
             language={language}
             heroNotice={globalSettings?.heroNotice}
             maintenanceMode={globalSettings?.maintenanceMode}
+            marketplaceName={marketplaceSettings?.marketplaceName}
+            homepageSections={marketplaceSettings?.homepageSections}
+            showHomepageBanners={marketplaceSettings?.showHomepageBanners}
+            currencySettings={marketplaceSettings}
             onSelectProduct={selectProduct}
             onAddToCart={onAddToCart}
             onNavigate={navigateTo}
@@ -59,6 +88,7 @@ function AppPageContent({
             categories={categories}
             cart={state.cart}
             language={language}
+            currencySettings={marketplaceSettings}
             onSelectProduct={selectProduct}
             onAddToCart={onAddToCart}
           />
@@ -69,6 +99,7 @@ function AppPageContent({
             categories={categories}
             cart={state.cart}
             language={language}
+            currencySettings={marketplaceSettings}
             onSelectProduct={selectProduct}
             onAddToCart={onAddToCart}
           />
@@ -79,6 +110,7 @@ function AppPageContent({
             activity={state.activity}
             catalogItems={catalogItems}
             language={language}
+            currencySettings={marketplaceSettings}
             onUpdateInquiryStatus={(id, status) => {
               telegram.haptic("success");
               void appState.updateInquiryStatus(id, status)
@@ -96,6 +128,11 @@ function AppPageContent({
             language={language}
             conciergeLocation={globalSettings?.conciergeLocation}
             supportHours={globalSettings?.supportHours}
+            marketplaceName={marketplaceSettings?.marketplaceName}
+            marketplaceDescription={marketplaceSettings?.marketplaceDescription}
+            contactEmail={marketplaceSettings?.contactEmail}
+            contactPhone={marketplaceSettings?.contactPhone}
+            contactTelegram={marketplaceSettings?.contactTelegram}
             onBrowseProducts={() => navigateTo("products")}
             onContactUs={() => {
               navigation.setYouSection("support");
@@ -169,6 +206,7 @@ function AppPageContent({
               showToast("Session cleared");
             }}
             mapsEnabled={mapsEnabled}
+            isAdmin={isAdmin}
           />
         )}
       </motion.div>

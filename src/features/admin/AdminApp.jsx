@@ -1,6 +1,13 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
 import { AdminAuthProvider, useAdminAuth } from "./AdminAuthContext";
 import { AdminLoginPage } from "./AdminLoginPage";
+import { AdminProductsPage } from "./AdminProductsPage";
+import { AdminCategoriesPage } from "./AdminCategoriesPage";
+import { AdminBannersPage } from "./AdminBannersPage";
+import { AdminEventsPage } from "./AdminEventsPage";
+import { AdminUsersPage } from "./AdminUsersPage";
+import { AdminReportsPage } from "./AdminReportsPage";
+import { AdminSettingsPage } from "./AdminSettingsPage";
 import {
   AdminDashboardLayout,
   AdminModulePlaceholder,
@@ -42,13 +49,13 @@ function AdminApp() {
           <Route path="/admin" element={<RequireAdmin />}>
             <Route element={<AdminDashboardLayout />}>
               <Route index element={<AdminOverview />} />
-              <Route path="products" element={<AdminModulePlaceholder title="Products" />} />
-              <Route path="categories" element={<AdminModulePlaceholder title="Categories" />} />
-              <Route path="banners" element={<AdminModulePlaceholder title="Banners" />} />
-              <Route path="events" element={<AdminModulePlaceholder title="Events & Themes" />} />
-              <Route path="users" element={<AdminModulePlaceholder title="Users" />} />
-              <Route path="reports" element={<AdminModulePlaceholder title="Reports" />} />
-              <Route path="settings" element={<AdminModulePlaceholder title="Settings" />} />
+              <Route path="products" element={<AdminProductsPage />} />
+              <Route path="categories" element={<AdminCategoriesPage />} />
+              <Route path="banners" element={<AdminBannersPage />} />
+              <Route path="events" element={<AdminEventsPage />} />
+              <Route path="users" element={<AdminUsersPage />} />
+              <Route path="reports" element={<AdminReportsPage />} />
+              <Route path="settings" element={<AdminSettingsPage />} />
             </Route>
           </Route>
           <Route path="*" element={<Navigate to="/admin" replace />} />

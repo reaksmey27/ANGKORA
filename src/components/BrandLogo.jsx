@@ -1,6 +1,18 @@
 const PETAL_ANGLES = [0, 72, 144, 216, 288];
-function BrandLogo({ className = "w-7 h-7", showWordmark = false }) {
-  const mark = (
+function BrandLogo({
+  className = "w-7 h-7",
+  showWordmark = false,
+  logoUrl = "",
+  marketplaceName = "Cambodia Deals",
+}) {
+  const mark = logoUrl ? (
+    <img
+      src={logoUrl}
+      alt=""
+      referrerPolicy="no-referrer"
+      className={`${className} rounded-md object-contain`}
+    />
+  ) : (
     <svg
       viewBox="0 0 40 40"
       fill="none"
@@ -30,7 +42,7 @@ function BrandLogo({ className = "w-7 h-7", showWordmark = false }) {
         {mark}
       </span>
       <span className="font-display text-[15px] sm:text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100 whitespace-nowrap">
-        Malis Care
+        {marketplaceName}
       </span>
     </span>
   );

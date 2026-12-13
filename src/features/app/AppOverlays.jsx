@@ -7,6 +7,7 @@ function AppOverlays({
   navigation,
   telegram,
   language,
+  marketplaceSettings,
   mapsEnabled,
   onAddToCart,
   showToast,
@@ -30,6 +31,7 @@ function AppOverlays({
         defaultPlaceId={profile.addressPlaceId}
         defaultAddressNote={profile.addressNote}
         language={language}
+        currencySettings={marketplaceSettings}
         mapsEnabled={mapsEnabled}
         onClose={() => navigation.setSelectedProduct(null)}
         onAddToCart={onAddToCart}
@@ -51,6 +53,7 @@ function AppOverlays({
         defaultPlaceId={profile.addressPlaceId}
         defaultAddressNote={profile.addressNote}
         language={language}
+        currencySettings={marketplaceSettings}
         mapsEnabled={mapsEnabled}
         onClose={() => navigation.setIsCartOpen(false)}
         onUpdateQuantity={(productId, delta) => {

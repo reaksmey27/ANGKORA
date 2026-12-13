@@ -14,6 +14,7 @@ import {
   getBannerSlides,
   getCartItemQuantity,
   getDiscountInfo,
+  getHomepageSlides,
   getNextSlideIndex,
   updateCartItemQuantity,
   validateInquiryForm,
@@ -103,6 +104,12 @@ test("getBannerSlides and getNextSlideIndex handle featured slides and wrap-arou
   assert.equal(getNextSlideIndex(3, 4, 1), 0);
   assert.equal(getNextSlideIndex(0, 4, -1), 3);
   assert.equal(getNextSlideIndex(2, 0, 1), 0);
+});
+test("homepage uses managed banners and falls back to featured products", () => {
+  const managed = [{ id: "banner-1", title: "Sale" }];
+  assert.equal(getHomepageSlides(managed, sampleCatalog), managed);
+  assert.deepEqual(getHomepageSlides([], sampleCatalog), getBannerSlides(sampleCatalog));
+  assert.deepEqual(getHomepageSlides(null, sampleCatalog), getBannerSlides(sampleCatalog));
 });
 test("cart helpers add, increment, decrement, remove, count, subtotal, and savings cleanly", () => {
   let cart = addItemToCart([], sampleCatalog[0]);
@@ -220,4 +227,20 @@ test("form validation catches empty and invalid fields", () => {
     validateSupportForm({ subject: "Usage question", message: "How often should I use the sea salt scrub?" }).valid,
     true
   );
+});
+
+test("order share summary uses the configured marketplace currency", () => {
+  const summary = formatOrderShareSummary({
+    referenceCodes: [],
+    items: [{ productName: "Item", quantity: 1, lineTotalUsd: 2 }],
+    deliveryDistrict: "",
+    totalUsd: 2,
+    currencySettings: { currency: "KHR", khrPerUsd: 4000 },
+    marketplaceName: "Cambodia Deals",
+  });
+
+  assert.match(summary, /^Cambodia Deals Order/);
+  assert.match(summary, /Item \(.*8,000\)/);
+  assert.match(summary, /Total: .*8,000/);
+  assert.equal(summary.includes("$"), false);
 });

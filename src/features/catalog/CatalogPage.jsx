@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { Plus, Search } from "lucide-react";
 import {
   filterCatalogItems,
@@ -6,12 +6,15 @@ import {
   getDiscountInfo,
 } from "../../utils/catalogLogic";
 import { getCopy } from "../../utils/i18n";
+import { getCategoryDisplayName } from "../../utils/categoryDisplay";
+import { formatMarketplaceCurrency } from "../../utils/marketplaceSettings";
 import { ToolIllustration } from "../../components/ToolIllustration";
 function CatalogPage({
   items,
   categories,
   cart,
   language = "en",
+  currencySettings,
   onSelectProduct,
   onAddToCart,
 }) {
@@ -28,9 +31,20 @@ function CatalogPage({
       .filter((c) => c.isActive !== false)
       .map((c) => ({
         id: c.slug,
-        label: c.name,
+      label: getCategoryDisplayName(c, language),
+      imageUrl: c.imageUrl,
       })),
   ];
+  useEffect(() => {
+    if (
+    category !== "all" &&
+    !(categories ?? []).some(
+      (item) => item.slug === category && item.isActive !== false,
+    )
+    ) {
+    setCategory("all");
+    }
+  }, [categories, category]);
   const brandNames = Array.from(
     new Set(items.map((item) => item.brand).filter((b) => Boolean(b))),
   );
@@ -43,7 +57,7 @@ function CatalogPage({
         <div
           role="tablist"
           aria-label="Product categories"
-          className="inline-flex items-center gap-1 p-1 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] overflow-x-auto self-start max-w-full"
+          className="event-category-tabs inline-flex items-center gap-1 p-1 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] overflow-x-auto self-start max-w-full"
         >
           {categoryTabs.map((cat) => {
             const active = category === cat.id;
@@ -53,9 +67,16 @@ function CatalogPage({
                 role="tab"
                 aria-selected={active}
                 onClick={() => setCategory(cat.id)}
-                className={`min-h-[38px] px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${active ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 hover:bg-stone-100/70 dark:hover:bg-stone-800/60"}`}
+                className={`inline-flex min-h-[38px] items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${active ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200 hover:bg-stone-100/70 dark:hover:bg-stone-800/60"}`}
                 key={cat.id}
               >
+                {cat.imageUrl && (
+                  <img
+                    src={cat.imageUrl}
+                    alt=""
+                    className="h-5 w-5 rounded-full object-cover"
+                  />
+                )}
                 {cat.label}
               </button>
             );
@@ -124,7 +145,7 @@ function CatalogPage({
             const discount = getDiscountInfo(item);
             return (
               <article
-                className="group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
+                className="event-product-card group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
                 key={item.id}
               >
                 <button
@@ -146,7 +167,7 @@ function CatalogPage({
                       )
                     )}
                     {discount.hasDiscount && (
-                      <span className="absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
+                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
                         {discount.discountPercent}% OFF
                       </span>
                     )}
@@ -172,12 +193,20 @@ function CatalogPage({
                         <span
                           className={`font-semibold ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
                         >
-                          ${discount.finalPrice}
+                          {formatMarketplaceCurrency(
+                            discount.finalPrice,
+                            currencySettings,
+                            language === "km" ? "km-KH" : "en-US",
+                          )}
                         </span>
                         {discount.hasDiscount &&
                           typeof discount.originalPrice === "number" && (
                             <span className="ml-1.5 text-[11px] line-through text-stone-400 dark:text-stone-500">
-                              ${discount.originalPrice}
+                              {formatMarketplaceCurrency(
+                                discount.originalPrice,
+                                currencySettings,
+                                language === "km" ? "km-KH" : "en-US",
+                              )}
                             </span>
                           )}
                       </>

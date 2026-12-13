@@ -24,6 +24,7 @@ function CartSheet({
   defaultPlaceId,
   defaultAddressNote,
   language = "en",
+  currencySettings,
   mapsEnabled = false,
   onClose,
   onUpdateQuantity,
@@ -114,6 +115,8 @@ function CartSheet({
         deliveryDistrict,
         note,
         totalUsd: subtotalUsd,
+        currencySettings,
+        marketplaceName: currencySettings?.marketplaceName,
       });
       setSubmittedSummary({
         refs,
@@ -209,6 +212,8 @@ function CartSheet({
             <>
               <CartItemsList
                 items={items}
+                currencySettings={currencySettings}
+                language={language}
                 onUpdateQuantity={onUpdateQuantity}
               />
               <form
@@ -272,6 +277,8 @@ function CartSheet({
                 <CartTotals
                   subtotalUsd={subtotalUsd}
                   savingsUsd={savingsUsd}
+                  currencySettings={currencySettings}
+                  language={language}
                 />
                 <button
                   type="submit"

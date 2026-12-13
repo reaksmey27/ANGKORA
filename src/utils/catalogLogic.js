@@ -1,3 +1,5 @@
+import { formatMarketplaceCurrency } from "./marketplaceSettings.js";
+
 function filterCatalogItems(items, category, searchQuery) {
   const normalizedQuery = searchQuery.trim().toLowerCase();
   return items.filter((item) => {
@@ -14,6 +16,11 @@ function getBannerSlides(items) {
   if (anyWithMedia.length > 0) return anyWithMedia;
   const featured = items.filter((item) => item.featured);
   return featured.length > 0 ? featured : items;
+}
+function getHomepageSlides(banners, items) {
+  return Array.isArray(banners) && banners.length > 0
+    ? banners
+    : getBannerSlides(items);
 }
 function getNextSlideIndex(currentIndex, total, delta) {
   if (total <= 0) return 0;
@@ -159,16 +166,21 @@ function validateInquiryForm(input) {
   return { valid: Object.keys(errors).length === 0, errors };
 }
 function formatOrderShareSummary(input) {
-  const lines = ["Malis Care Order"];
+  const marketplaceName = input.marketplaceName?.trim();
+  const lines = [marketplaceName ? `${marketplaceName} Order` : "Malis Care Order"];
+  const formatPrice = (amount) =>
+    input.currencySettings
+      ? formatMarketplaceCurrency(amount, input.currencySettings)
+      : `$${amount.toLocaleString()}`;
   if (input.referenceCodes.length > 0) {
     lines.push(`Ref: ${input.referenceCodes.join(", ")}`);
   }
   for (const item of input.items) {
-    const pricePart = typeof item.lineTotalUsd === "number" && Number.isFinite(item.lineTotalUsd) ? ` ($${item.lineTotalUsd.toLocaleString()})` : "";
+    const pricePart = typeof item.lineTotalUsd === "number" && Number.isFinite(item.lineTotalUsd) ? ` (${formatPrice(item.lineTotalUsd)})` : "";
     lines.push(`\u2022 ${item.quantity} \xD7 ${item.productName}${pricePart}`);
   }
   if (typeof input.totalUsd === "number" && input.totalUsd > 0) {
-    lines.push(`Total: $${input.totalUsd.toLocaleString()}`);
+    lines.push(`Total: ${formatPrice(input.totalUsd)}`);
   }
   if (input.phone?.trim()) {
     lines.push(`Phone: ${input.phone.trim()}`);
@@ -222,6 +234,7 @@ export {
   getBannerSlides,
   getCartItemQuantity,
   getDiscountInfo,
+  getHomepageSlides,
   getNextSlideIndex,
   updateCartItemQuantity,
   validateInquiryForm,

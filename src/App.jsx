@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from "react";
+import { useCallback, useEffect, useMemo, useState } from "react";
 import { APIProvider } from "@vis.gl/react-google-maps";
 import { AppShell } from "./layouts/AppShell";
 import {
@@ -12,6 +12,9 @@ import {
   countCartItems,
   countUnreadNotifications,
 } from "./utils/catalogLogic";
+import { normalizeEventTheme } from "./utils/eventThemes";
+import { normalizeMarketplaceSettings } from "./utils/marketplaceSettings";
+import { useAdminDashboardAccess } from "./features/admin/useAdminDashboardAccess";
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "";
 
@@ -39,12 +42,26 @@ function App() {
   const [mapsQuotaExceeded, setMapsQuotaExceeded] = useState(false);
   const [themeHint, setThemeHint] = useState("light");
   const [hapticHint, setHapticHint] = useState(true);
+  const [eventClock, setEventClock] = useState(Date.now);
   const telegram = useTelegramApp(themeHint, hapticHint);
   const appState = useAppState(
     telegram.bridge.user,
     telegram.validationStatus === "verified",
     telegram.bridge.initData,
   );
+  const { isAdmin } = useAdminDashboardAccess();
+  const marketplaceSettings = useMemo(
+    () => normalizeMarketplaceSettings(appState.globalSettings ?? {}),
+    [appState.globalSettings],
+  );
+  const { activeEvent } = appState;
+  const activeEventEnd = activeEvent?.endsAt
+    ? new Date(activeEvent.endsAt).getTime()
+    : null;
+  const visibleActiveEvent =
+    activeEventEnd !== null && activeEventEnd > eventClock
+      ? activeEvent
+      : null;
   const { state, backendError, clearBackendError, addToCart, updateSettings } =
     appState;
   const navigation = useAppNavigation(telegram);
@@ -66,6 +83,89 @@ function App() {
     setHapticHint(state.settings.hapticFeedback);
     document.documentElement.lang = language;
   }, [language, state.settings.hapticFeedback, state.settings.theme]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    root.dataset.marketplaceTheme = "default";
+    root.dataset.marketplaceLayout =
+      marketplaceSettings.appearanceSettings.homepageLayout;
+    root.dataset.marketplaceButtons =
+      marketplaceSettings.appearanceSettings.buttonStyle;
+    root.dataset.marketplaceProductCards =
+      marketplaceSettings.appearanceSettings.productCardStyle;
+    root.dataset.marketplaceCategoryCards =
+      marketplaceSettings.appearanceSettings.categoryCardStyle;
+    root.style.setProperty(
+      "--marketplace-primary",
+      marketplaceSettings.primaryColor,
+    );
+    root.style.setProperty(
+      "--marketplace-secondary",
+      marketplaceSettings.secondaryColor,
+    );
+    root.style.setProperty(
+      "--marketplace-background",
+      marketplaceSettings.backgroundColor,
+    );
+    document.title = marketplaceSettings.marketplaceName;
+  }, [marketplaceSettings]);
+
+  useEffect(() => {
+    if (activeEventEnd === null) return undefined;
+    const remaining = activeEventEnd - Date.now();
+    if (remaining <= 0) return undefined;
+    const timer = window.setTimeout(
+      () => setEventClock(Date.now()),
+      Math.min(remaining, 2_147_000_000),
+    );
+    return () => window.clearTimeout(timer);
+  }, [activeEventEnd, eventClock]);
+
+  useEffect(() => {
+    const root = document.documentElement;
+    const themeAttributes = [
+      "data-event-theme",
+      "data-event-header",
+      "data-event-banner",
+      "data-event-buttons",
+      "data-event-product-cards",
+      "data-event-category-cards",
+      "data-event-icons",
+      "data-event-badges",
+      "data-event-decoration",
+      "data-event-layout",
+    ];
+    if (!visibleActiveEvent) {
+      themeAttributes.forEach((attribute) => root.removeAttribute(attribute));
+      [
+        "--event-primary",
+        "--event-secondary",
+        "--event-background",
+        "--event-text",
+      ].forEach((property) => root.style.removeProperty(property));
+      root.style.setProperty("--tg-accent", marketplaceSettings.primaryColor);
+      root.style.setProperty("--tg-champagne", marketplaceSettings.secondaryColor);
+      return;
+    }
+
+    const theme = normalizeEventTheme(visibleActiveEvent.themeSettings);
+    root.dataset.eventTheme = "active";
+    root.dataset.eventHeader = theme.headerDesign;
+    root.dataset.eventBanner = theme.homepageBanner;
+    root.dataset.eventButtons = theme.buttonStyle;
+    root.dataset.eventProductCards = theme.productCardStyle;
+    root.dataset.eventCategoryCards = theme.categoryCardStyle;
+    root.dataset.eventIcons = theme.iconStyle;
+    root.dataset.eventBadges = theme.badgeStyle;
+    root.dataset.eventDecoration = theme.decoration;
+    root.dataset.eventLayout = theme.homepageLayout;
+    root.style.setProperty("--event-primary", theme.primaryColor);
+    root.style.setProperty("--event-secondary", theme.secondaryColor);
+    root.style.setProperty("--event-background", theme.backgroundColor);
+    root.style.setProperty("--event-text", theme.textColor);
+    root.style.setProperty("--tg-accent", theme.primaryColor);
+    root.style.setProperty("--tg-champagne", theme.secondaryColor);
+  }, [visibleActiveEvent, marketplaceSettings]);
 
   useEffect(() => {
     if (!backendError) return;
@@ -113,10 +213,16 @@ function App() {
         displayName={state.profile.displayName}
         avatarUrl={telegram.bridge.user?.photo_url}
         language={language}
+        marketplaceName={marketplaceSettings.marketplaceName}
+        marketplaceLogoUrl={marketplaceSettings.marketplaceLogoUrl}
+        isAdmin={isAdmin}
         toastMessage={toastMessage}
       >
         <AppPageContent
           appState={appState}
+          activeEvent={visibleActiveEvent}
+          marketplaceSettings={marketplaceSettings}
+          isAdmin={isAdmin}
           navigation={navigation}
           telegram={telegram}
           showToast={showToast}
@@ -129,6 +235,7 @@ function App() {
           navigation={navigation}
           telegram={telegram}
           language={language}
+          marketplaceSettings={marketplaceSettings}
           mapsEnabled={mapsEnabled}
           onAddToCart={handleAddToCart}
           showToast={showToast}

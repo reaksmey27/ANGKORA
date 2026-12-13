@@ -907,7 +907,7 @@ function AccountPage({
           </div>
           {userModeration?.isBanned && (
             <p className="col-span-2 text-xs font-medium text-red-600 dark:text-red-400">
-              {"Account inquiry access suspended: "}
+              {"Account actions are suspended: "}
               {userModeration.bannedReason}
             </p>
           )}
@@ -1022,7 +1022,7 @@ function AccountPage({
                 </span>
                 <span className="min-w-0">
                   <span className="block font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
-                    Admin Dashboard
+                    Switch to Admin
                   </span>
                   <span className="block text-xs text-stone-500 dark:text-stone-400">
                     Manage the marketplace

@@ -1,6 +1,13 @@
 import { useEffect, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowLeft, Menu, Search, ShoppingBag, X } from "lucide-react";
+import {
+  ArrowLeft,
+  LayoutDashboard,
+  Menu,
+  Search,
+  ShoppingBag,
+  X,
+} from "lucide-react";
 import { getCopy } from "../utils/i18n";
 import { BrandLogo } from "./BrandLogo";
 function getInitials(name) {
@@ -25,6 +32,9 @@ function TopBar({
   displayName,
   avatarUrl,
   language = "en",
+  marketplaceName = "Cambodia Deals",
+  marketplaceLogoUrl,
+  isAdmin = false,
 }) {
   const [menuOpen, setMenuOpen] = useState(false);
   const copy = getCopy(language);
@@ -44,8 +54,8 @@ function TopBar({
   };
   return (
     <>
-      <header className="sticky top-0 z-40 pt-2 pb-1 px-3 lg:px-6 bg-[#FAF9F7]/85 dark:bg-[#11100E]/85 backdrop-blur-md">
-        <div className="max-w-5xl mx-auto relative">
+      <header className="event-marketplace-header sticky top-0 z-40 pt-2 pb-1 px-3 lg:px-6 bg-[#FAF9F7]/85 dark:bg-[#11100E]/85 backdrop-blur-md">
+        <div className="event-marketplace-header-inner max-w-5xl mx-auto relative">
           <div className="h-[52px] px-2 sm:px-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] grid grid-cols-[1fr_auto_1fr] items-center gap-1.5 sm:gap-2">
             <div className="flex items-center gap-1 justify-self-start min-w-0">
               <button
@@ -77,10 +87,15 @@ function TopBar({
             <button
               type="button"
               onClick={() => handleMenuNavigate(() => onSelectTab("home"))}
-              aria-label="Malis Care Home"
-              className="h-10 px-1.5 sm:px-2 rounded-xl hover:opacity-85 flex items-center justify-center transition-opacity focus-visible:outline-2 focus-visible:outline-[#801428]"
+              aria-label={`${marketplaceName} Home`}
+              className="event-brand-button h-10 px-1.5 sm:px-2 rounded-xl hover:opacity-85 flex items-center justify-center transition-opacity focus-visible:outline-2 focus-visible:outline-[#801428]"
             >
-              <BrandLogo className="w-6 h-6" showWordmark />
+              <BrandLogo
+                className="w-6 h-6"
+                showWordmark
+                marketplaceName={marketplaceName}
+                logoUrl={marketplaceLogoUrl}
+              />
             </button>
             <div className="flex items-center gap-1 sm:gap-2 justify-self-end">
               <button
@@ -194,6 +209,16 @@ function TopBar({
                   >
                     {copy.menu.contactUs}
                   </button>
+                  {isAdmin && (
+                    <a
+                      href="/admin"
+                      onClick={() => setMenuOpen(false)}
+                      className="mt-2 inline-flex min-h-[46px] w-full items-center gap-3 rounded-2xl border border-[#801428]/15 bg-[#801428]/5 px-3 text-left font-display text-base font-semibold text-[#801428] transition-colors hover:bg-[#801428]/10"
+                    >
+                      <LayoutDashboard className="h-4 w-4 shrink-0" />
+                      <span>Switch to Admin</span>
+                    </a>
+                  )}
                 </div>
               </motion.nav>
             )}
