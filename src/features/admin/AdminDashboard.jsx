@@ -166,13 +166,13 @@ function AdminOverview() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
 
-  const loadStats = useCallback(async () => {
+  const loadStats = useCallback(async (background = false) => {
     if (!adminSupabase) {
       setError("Supabase is not configured.");
-      setLoading(false);
+      if (!background) setLoading(false);
       return;
     }
-    setLoading(true);
+    if (!background) setLoading(true);
     setError("");
     try {
       const results = await Promise.all([
@@ -196,12 +196,24 @@ function AdminOverview() {
     } catch (loadError) {
       setError(loadError.message || "Unable to load dashboard data.");
     } finally {
-      setLoading(false);
+      if (!background) setLoading(false);
     }
   }, []);
 
   useEffect(() => {
     void loadStats();
+    const refreshVisibleDashboard = () => {
+      if (document.visibilityState === "visible") void loadStats(true);
+    };
+    const refreshInterval = window.setInterval(refreshVisibleDashboard, 30_000);
+    window.addEventListener("focus", refreshVisibleDashboard);
+    document.addEventListener("visibilitychange", refreshVisibleDashboard);
+
+    return () => {
+      window.clearInterval(refreshInterval);
+      window.removeEventListener("focus", refreshVisibleDashboard);
+      document.removeEventListener("visibilitychange", refreshVisibleDashboard);
+    };
   }, [loadStats]);
 
   const cards = [
@@ -224,7 +236,7 @@ function AdminOverview() {
             Overview
           </h1>
           <p className="mt-2 text-sm text-stone-600">
-            Live counts from the connected Cambodia Deals database.
+            Live counts from the connected Cambodia Deals database. Updates automatically while this page is open.
           </p>
         </div>
         <button
