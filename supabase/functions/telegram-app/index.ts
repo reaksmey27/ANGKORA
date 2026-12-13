@@ -286,6 +286,28 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
     throw new Error("More than one event is active for the current schedule.");
   }
 
+  const selectedThemeKey = settingsResult.data?.selected_theme_key ?? "default";
+  let marketplaceTheme: Record<string, unknown> = {
+    key: "default",
+    themeSettings: null,
+  };
+  if (selectedThemeKey !== "default") {
+    const { data: themeRow, error: themeError } = await supabase
+      .from("event_theme_templates")
+      .select("template_key, name, name_km, theme_settings")
+      .eq("template_key", selectedThemeKey)
+      .maybeSingle();
+    if (themeError) throw themeError;
+    if (themeRow) {
+      marketplaceTheme = {
+        key: themeRow.template_key,
+        name: themeRow.name,
+        nameKm: themeRow.name_km ?? "",
+        themeSettings: themeRow.theme_settings,
+      };
+    }
+  }
+
   const categories = categoryResult.data.map((row) => ({
     id: row.id,
     name: row.name,
@@ -429,6 +451,7 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
       activeEvent,
       nextEventStartsAt: nextEventResult.data?.[0]?.starts_at ?? null,
       settings,
+      marketplaceTheme,
       profile: null,
     };
   }
@@ -451,6 +474,7 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
     activeEvent,
     nextEventStartsAt: nextEventResult.data?.[0]?.starts_at ?? null,
     settings,
+    marketplaceTheme,
     profile: mapProfile(profile),
     appState: {
       settings: userSettings.data ? {

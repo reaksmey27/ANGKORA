@@ -55,6 +55,7 @@ function App() {
     [appState.globalSettings],
   );
   const { activeEvent } = appState;
+  const { marketplaceTheme } = appState;
   const activeEventEnd = activeEvent?.endsAt
     ? new Date(activeEvent.endsAt).getTime()
     : null;
@@ -137,7 +138,10 @@ function App() {
       "data-event-animation",
       "data-event-animation-speed",
     ];
-    if (!visibleActiveEvent) {
+    const selectedThemeSettings = marketplaceTheme
+      ? marketplaceTheme.themeSettings
+      : visibleActiveEvent?.themeSettings;
+    if (!selectedThemeSettings) {
       themeAttributes.forEach((attribute) => root.removeAttribute(attribute));
       [
         "--event-primary",
@@ -150,7 +154,7 @@ function App() {
       return;
     }
 
-    const theme = normalizeEventTheme(visibleActiveEvent.themeSettings);
+    const theme = normalizeEventTheme(selectedThemeSettings);
     root.dataset.eventTheme = "active";
     root.dataset.eventHeader = theme.headerDesign;
     root.dataset.eventBanner = theme.homepageBanner;
@@ -169,7 +173,7 @@ function App() {
     root.style.setProperty("--event-text", theme.textColor);
     root.style.setProperty("--tg-accent", theme.primaryColor);
     root.style.setProperty("--tg-champagne", theme.secondaryColor);
-  }, [visibleActiveEvent, marketplaceSettings]);
+  }, [visibleActiveEvent, marketplaceSettings, marketplaceTheme]);
 
   useEffect(() => {
     if (!backendError) return;

@@ -11,6 +11,7 @@ function useAppState(telegramUser, telegramVerified, telegramInitData) {
   const [categories, setCategories] = useState([]);
   const [banners, setBanners] = useState([]);
   const [activeEvent, setActiveEvent] = useState(null);
+  const [marketplaceTheme, setMarketplaceTheme] = useState(null);
   const [nextEventStartsAt, setNextEventStartsAt] = useState(null);
   const [globalSettings, setGlobalSettings] = useState(null);
   const [userModeration, setUserModeration] = useState(null);
@@ -30,6 +31,7 @@ function useAppState(telegramUser, telegramVerified, telegramInitData) {
     setCategories(Array.isArray(data.categories) ? data.categories : []);
     setBanners(Array.isArray(data.banners) ? data.banners : []);
     setActiveEvent(data.activeEvent ?? null);
+    setMarketplaceTheme(data.marketplaceTheme ?? null);
     setNextEventStartsAt(data.nextEventStartsAt ?? null);
     setGlobalSettings(data.settings ?? null);
     setUserModeration(data.userStatus ?? null);
@@ -55,7 +57,7 @@ function useAppState(telegramUser, telegramVerified, telegramInitData) {
   useEffect(() => {
     if (!isSupabaseConfigured()) return undefined;
     const refreshSignedCatalogIfNeeded = () => {
-      const catalogRefreshInterval = 5 * 60 * 1000;
+      const catalogRefreshInterval = 30 * 1000;
       if (
         document.visibilityState !== "visible" ||
         Date.now() - lastBootstrapAt.current < catalogRefreshInterval
@@ -70,7 +72,7 @@ function useAppState(telegramUser, telegramVerified, telegramInitData) {
     };
     const refreshInterval = window.setInterval(
       refreshSignedCatalogIfNeeded,
-      60 * 1000,
+      15 * 1000,
     );
     window.addEventListener("focus", refreshSignedCatalogIfNeeded);
     document.addEventListener("visibilitychange", refreshSignedCatalogIfNeeded);
@@ -459,6 +461,7 @@ function useAppState(telegramUser, telegramVerified, telegramInitData) {
     categories,
     banners,
     activeEvent,
+    marketplaceTheme,
     nextEventStartsAt,
     globalSettings,
     userModeration,

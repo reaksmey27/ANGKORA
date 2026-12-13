@@ -49,4 +49,26 @@ async function saveAdminThemeTemplate(client, template, { asNew = false } = {}) 
   return mapTemplate(data);
 }
 
-export { listAdminThemeTemplates, saveAdminThemeTemplate };
+async function getSelectedMarketplaceTheme(client) {
+  assertClient(client);
+  const { data, error } = await client.from("app_settings")
+    .select("selected_theme_key").eq("id", true).single();
+  if (error) throw new Error(`Unable to load selected marketplace theme: ${error.message}`);
+  return data.selected_theme_key ?? "default";
+}
+
+async function selectMarketplaceTheme(client, templateKey) {
+  assertClient(client);
+  const { data, error } = await client.rpc("admin_select_marketplace_theme", {
+    p_template_key: templateKey,
+  });
+  if (error) throw new Error(`Unable to apply marketplace theme: ${error.message}`);
+  return data;
+}
+
+export {
+  getSelectedMarketplaceTheme,
+  listAdminThemeTemplates,
+  saveAdminThemeTemplate,
+  selectMarketplaceTheme,
+};

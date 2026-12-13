@@ -12,6 +12,7 @@ import {
   ShoppingBag,
   Store,
   Tags,
+  Palette,
   Users,
   X,
 } from "lucide-react";
@@ -37,7 +38,8 @@ const adminSections = [
   { label: "Products", to: "/admin/products", icon: Package },
   { label: "Categories", to: "/admin/categories", icon: Tags },
   { label: "Banners", to: "/admin/banners", icon: Store },
-  { label: "Event Themes", to: "/admin/events", icon: CalendarDays },
+  { label: "Events", to: "/admin/events", icon: CalendarDays },
+  { label: "Themes", to: "/admin/themes", icon: Palette },
   { label: "Users", to: "/admin/users", icon: Users },
   { label: "Reports", to: "/admin/reports", icon: BarChart3 },
   { label: "Settings", to: "/admin/settings", icon: Settings },
