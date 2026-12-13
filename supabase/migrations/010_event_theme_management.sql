@@ -45,6 +45,7 @@ ALTER TABLE public.events ENABLE ROW LEVEL SECURITY;
 
 GRANT SELECT ON TABLE public.events TO anon, authenticated;
 GRANT INSERT, UPDATE, DELETE ON TABLE public.events TO authenticated;
+GRANT SELECT, UPDATE ON TABLE public.events TO service_role;
 
 DROP POLICY IF EXISTS events_public_read_active ON public.events;
 CREATE POLICY events_public_read_active

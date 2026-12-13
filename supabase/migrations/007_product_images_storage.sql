@@ -15,6 +15,7 @@ ALTER TABLE public.product_images ENABLE ROW LEVEL SECURITY;
 REVOKE ALL ON TABLE public.product_images FROM anon, authenticated;
 GRANT SELECT ON TABLE public.product_images TO anon, authenticated;
 GRANT INSERT, UPDATE, DELETE ON TABLE public.product_images TO authenticated;
+GRANT SELECT ON TABLE public.product_images TO service_role;
 
 DROP POLICY IF EXISTS product_images_read_published ON public.product_images;
 CREATE POLICY product_images_read_published
