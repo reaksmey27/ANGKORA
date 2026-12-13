@@ -2,6 +2,7 @@ import { useCallback, useEffect, useState } from "react";
 import {
   BarChart3,
   CalendarDays,
+  ChevronLeft,
   ChevronRight,
   LayoutDashboard,
   LogOut,
@@ -14,7 +15,13 @@ import {
   Users,
   X,
 } from "lucide-react";
-import { NavLink, Outlet, useNavigate } from "react-router-dom";
+import {
+  Link,
+  NavLink,
+  Outlet,
+  useLocation,
+  useNavigate,
+} from "react-router-dom";
 import { adminSupabase } from "../../services/adminSupabase";
 import { useAdminAuth } from "./AdminAuthContext";
 
@@ -25,15 +32,148 @@ const adminSections = [
   { label: "Banners", to: "/admin/banners", icon: Store },
   { label: "Events & Themes", to: "/admin/events", icon: CalendarDays },
   { label: "Users", to: "/admin/users", icon: Users },
-  { label: "Sales & Reports", to: "/admin/reports", icon: BarChart3 },
+  { label: "Reports", to: "/admin/reports", icon: BarChart3 },
   { label: "Settings", to: "/admin/settings", icon: Settings },
 ];
+
+function AdminSidebar({
+  admin,
+  collapsed = false,
+  onNavigate,
+  onSignOut,
+  signOutError,
+}) {
+  const initials = (admin?.display_name || admin?.email || "Admin")
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
+
+  return (
+    <div className="flex h-full flex-col">
+      <div
+        className={`flex min-h-[84px] items-center border-b border-white/10 py-5 ${
+          collapsed ? "justify-center px-2" : "gap-3 px-5"
+        }`}
+      >
+        <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#801428] text-white">
+          <Store className="h-5 w-5" />
+        </span>
+        {!collapsed && (
+          <div className="min-w-0">
+            <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-rose-200">
+              Cambodia Deals
+            </p>
+            <p className="mt-1 truncate font-display text-lg font-bold text-white">
+              Admin Console
+            </p>
+          </div>
+        )}
+      </div>
+      <nav aria-label="Admin navigation" className="flex-1 space-y-1 px-3 py-4">
+        {adminSections.map(({ label, to, icon: Icon, end }) => (
+          <NavLink
+            key={to}
+            to={to}
+            end={end}
+            onClick={onNavigate}
+            aria-label={label}
+            title={collapsed ? label : undefined}
+            className={({ isActive }) =>
+              `flex min-h-11 items-center rounded-xl text-sm transition-colors ${
+                collapsed ? "justify-center px-2" : "gap-3 px-3"
+              } ${
+                isActive
+                  ? "bg-white text-[#801428] font-semibold"
+                  : "text-stone-300 hover:bg-white/10 hover:text-white"
+              }`
+            }
+          >
+            <Icon className="h-4 w-4 shrink-0" />
+            {!collapsed && <span>{label}</span>}
+          </NavLink>
+        ))}
+      </nav>
+      <div className="border-t border-white/10 p-3">
+        <a
+          href="/"
+          aria-label="View User Website"
+          title={collapsed ? "View User Website" : undefined}
+          className={`mb-1 flex min-h-11 items-center rounded-xl px-3 text-sm text-stone-300 hover:bg-white/10 hover:text-white ${
+            collapsed ? "justify-center px-2" : "gap-3"
+          }`}
+        >
+          <Store className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>View User Website</span>}
+        </a>
+        <button
+          type="button"
+          onClick={onSignOut}
+          aria-label="Logout"
+          title={collapsed ? "Logout" : undefined}
+          className={`flex min-h-11 w-full items-center rounded-xl px-3 text-sm text-stone-300 hover:bg-white/10 hover:text-white ${
+            collapsed ? "justify-center px-2" : "gap-3"
+          }`}
+        >
+          <LogOut className="h-4 w-4 shrink-0" />
+          {!collapsed && <span>Logout</span>}
+        </button>
+        {signOutError && (
+          <p role="alert" className="px-3 pt-2 text-xs text-rose-200">
+            {signOutError}
+          </p>
+        )}
+        {!collapsed && (
+          <p className="truncate px-3 pt-3 text-xs text-stone-500">
+            {admin?.display_name || admin?.email}
+          </p>
+        )}
+      </div>
+    </div>
+  );
+}
+
+function AdminBreadcrumbs({ currentSection }) {
+  return (
+    <nav aria-label="Breadcrumb">
+      <ol className="flex items-center gap-2 text-sm">
+        <li>
+          <Link
+            to="/admin"
+            className="text-stone-500 hover:text-[#801428]"
+          >
+            Dashboard
+          </Link>
+        </li>
+        <li aria-hidden="true">
+          <ChevronRight className="h-4 w-4 text-stone-400" />
+        </li>
+        <li aria-current="page" className="font-medium text-stone-800">
+          {currentSection.label}
+        </li>
+      </ol>
+    </nav>
+  );
+}
 
 function AdminDashboardLayout() {
   const { admin, signOut } = useAdminAuth();
   const navigate = useNavigate();
+  const location = useLocation();
   const [menuOpen, setMenuOpen] = useState(false);
+  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
   const [signOutError, setSignOutError] = useState("");
+  const normalizedPath = location.pathname.replace(/\/+$/, "") || "/admin";
+  const currentSection =
+    adminSections.find(({ to }) => to === normalizedPath) ?? adminSections[0];
+  const adminName = admin?.display_name || "Administrator";
+  const adminInitials = adminName
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0])
+    .join("")
+    .toUpperCase();
 
   const handleSignOut = async () => {
     setSignOutError("");
@@ -45,68 +185,22 @@ function AdminDashboardLayout() {
     }
   };
 
-  const sidebar = (
-    <div className="flex h-full flex-col">
-      <div className="border-b border-white/10 px-5 py-5">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.2em] text-rose-200">
-          Cambodia Deals
-        </p>
-        <p className="mt-1 font-display text-lg font-bold text-white">
-          Admin Console
-        </p>
-      </div>
-      <nav aria-label="Admin navigation" className="flex-1 space-y-1 px-3 py-4">
-        {adminSections.map(({ label, to, icon: Icon, end }) => (
-          <NavLink
-            key={to}
-            to={to}
-            end={end}
-            onClick={() => setMenuOpen(false)}
-            className={({ isActive }) =>
-              `flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm transition-colors ${
-                isActive
-                  ? "bg-white text-[#801428] font-semibold"
-                  : "text-stone-300 hover:bg-white/10 hover:text-white"
-              }`
-            }
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            {label}
-          </NavLink>
-        ))}
-      </nav>
-      <div className="border-t border-white/10 p-3">
-        <a
-          href="/"
-          className="mb-1 flex min-h-11 items-center gap-3 rounded-xl px-3 text-sm text-stone-300 hover:bg-white/10 hover:text-white"
-        >
-          <Store className="h-4 w-4" />
-          View User Website
-        </a>
-        <button
-          type="button"
-          onClick={handleSignOut}
-          className="flex min-h-11 w-full items-center gap-3 rounded-xl px-3 text-sm text-stone-300 hover:bg-white/10 hover:text-white"
-        >
-          <LogOut className="h-4 w-4" />
-          Logout
-        </button>
-        {signOutError && (
-          <p role="alert" className="px-3 pt-2 text-xs text-rose-200">
-            {signOutError}
-          </p>
-        )}
-        <p className="truncate px-3 pt-3 text-xs text-stone-500">
-          {admin?.display_name || admin?.email}
-        </p>
-      </div>
-    </div>
-  );
+  const handleNavigate = () => setMenuOpen(false);
 
   return (
     <div className="min-h-screen bg-stone-100 text-stone-900">
-      <aside className="fixed inset-y-0 left-0 z-30 hidden w-64 bg-[#171923] lg:block">
-        {sidebar}
+      <aside
+        className={`fixed inset-y-0 left-0 z-30 hidden bg-[#171923] transition-[width] duration-200 lg:block ${
+          sidebarCollapsed ? "w-20" : "w-64"
+        }`}
+      >
+        <AdminSidebar
+          admin={admin}
+          collapsed={sidebarCollapsed}
+          onNavigate={handleNavigate}
+          onSignOut={handleSignOut}
+          signOutError={signOutError}
+        />
       </aside>
       {menuOpen && (
         <div className="fixed inset-0 z-40 lg:hidden">
@@ -125,28 +219,63 @@ function AdminDashboardLayout() {
             >
               <X className="h-5 w-5" />
             </button>
-            {sidebar}
+            <AdminSidebar
+              admin={admin}
+              onNavigate={handleNavigate}
+              onSignOut={handleSignOut}
+              signOutError={signOutError}
+            />
           </aside>
         </div>
       )}
-      <div className="lg:pl-64">
+      <div
+        className={`min-h-screen transition-[padding] duration-200 ${
+          sidebarCollapsed ? "lg:pl-20" : "lg:pl-64"
+        }`}
+      >
         <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-stone-200 bg-white/95 px-4 backdrop-blur sm:px-6">
           <button
             type="button"
             aria-label="Open admin navigation"
+            aria-expanded={menuOpen}
             onClick={() => setMenuOpen(true)}
             className="rounded-lg p-2 text-stone-600 hover:bg-stone-100 lg:hidden"
           >
             <Menu className="h-5 w-5" />
           </button>
+          <button
+            type="button"
+            aria-label={sidebarCollapsed ? "Expand sidebar" : "Collapse sidebar"}
+            aria-pressed={sidebarCollapsed}
+            onClick={() => setSidebarCollapsed((collapsed) => !collapsed)}
+            className="hidden rounded-lg p-2 text-stone-600 hover:bg-stone-100 lg:inline-flex"
+          >
+            {sidebarCollapsed ? (
+              <ChevronRight className="h-5 w-5" />
+            ) : (
+              <ChevronLeft className="h-5 w-5" />
+            )}
+          </button>
           <div className="min-w-0 flex-1">
             <p className="text-xs text-stone-500">Admin Dashboard</p>
-            <p className="truncate text-sm font-semibold">
-              {admin?.display_name || "Administrator"}
-            </p>
+            <p className="truncate text-sm font-semibold">{adminName}</p>
+          </div>
+          <div className="hidden min-w-0 items-center gap-2 sm:flex">
+            <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#801428] text-xs font-semibold text-white">
+              {adminInitials}
+            </span>
+            <span className="hidden min-w-0 md:block">
+              <span className="block truncate text-xs font-semibold text-stone-800">
+                {adminName}
+              </span>
+              <span className="block max-w-40 truncate text-[11px] text-stone-500">
+                {admin?.email}
+              </span>
+            </span>
           </div>
           <a
             href="/"
+            aria-label="View User Website"
             className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-stone-200 px-3 text-xs font-semibold text-stone-700 hover:bg-stone-50"
           >
             <Store className="h-4 w-4" />
@@ -154,7 +283,10 @@ function AdminDashboardLayout() {
           </a>
         </header>
         <main className="mx-auto max-w-7xl p-4 sm:p-6 lg:p-8">
-          <Outlet />
+          <AdminBreadcrumbs currentSection={currentSection} />
+          <div className="mt-5">
+            <Outlet />
+          </div>
         </main>
       </div>
     </div>

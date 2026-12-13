@@ -47,7 +47,7 @@ function AdminApp() {
               <Route path="banners" element={<AdminModulePlaceholder title="Banners" />} />
               <Route path="events" element={<AdminModulePlaceholder title="Events & Themes" />} />
               <Route path="users" element={<AdminModulePlaceholder title="Users" />} />
-              <Route path="reports" element={<AdminModulePlaceholder title="Sales & Reports" />} />
+              <Route path="reports" element={<AdminModulePlaceholder title="Reports" />} />
               <Route path="settings" element={<AdminModulePlaceholder title="Settings" />} />
             </Route>
           </Route>
