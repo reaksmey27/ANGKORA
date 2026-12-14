@@ -16,7 +16,6 @@ import {
   X,
 } from "lucide-react";
 import {
-  Link,
   NavLink,
   Outlet,
   useLocation,
@@ -252,20 +251,9 @@ function AdminDashboardLayout() {
               <ChevronLeft className="h-5 w-5" />
             )}
           </button>
-          <nav aria-label="Admin page navigation" className="flex min-w-0 flex-1 items-center gap-3">
-            <Link
-              to="/admin"
-              aria-label="Dashboard"
-              title="Dashboard"
-              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-white hover:text-emerald-700"
-            >
-              <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-            </Link>
-            <ChevronRight className="h-4 w-4 shrink-0 text-stone-300" aria-hidden="true" />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold text-stone-900">{currentSection.label}</p>
-            </div>
-          </nav>
+          <div className="min-w-0 flex-1">
+            <p className="truncate text-sm font-semibold text-stone-900">{currentSection.label}</p>
+          </div>
           <div className="ml-auto hidden min-w-0 items-center gap-2 sm:flex">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-600 text-xs font-semibold text-white">
               {adminAvatarUrl ? (
