@@ -180,7 +180,8 @@ function AdminDashboardLayout() {
   const normalizedPath = location.pathname.replace(/\/+$/, "") || "/admin";
   const currentSection =
     adminSections.find(({ to }) => to === normalizedPath) ?? adminSections[0];
-  const adminName = admin?.display_name || "Administrator";
+  const adminDisplayName = admin?.display_name?.trim() || "";
+  const adminName = adminDisplayName || admin?.email || "Admin";
   const adminAvatarUrl = admin?.avatar_path
     ? adminSupabase.storage
         .from("marketplace-assets")
@@ -274,11 +275,7 @@ function AdminDashboardLayout() {
               <ChevronLeft className="h-5 w-5" />
             )}
           </button>
-          <div className="min-w-0 flex-1">
-            <p className="text-xs text-stone-500">Admin Dashboard</p>
-            <p className="truncate text-sm font-semibold">{adminName}</p>
-          </div>
-          <div className="hidden min-w-0 items-center gap-2 sm:flex">
+          <div className="ml-auto hidden min-w-0 items-center gap-2 sm:flex">
             <span className="flex h-9 w-9 shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-600 text-xs font-semibold text-white">
               {adminAvatarUrl ? (
                 <img
@@ -292,18 +289,22 @@ function AdminDashboardLayout() {
               )}
             </span>
             <span className="hidden min-w-0 md:block">
-              <span className="block truncate text-xs font-semibold text-stone-800">
-                {adminName}
-              </span>
-              <span className="block max-w-40 truncate text-[11px] text-stone-500">
-                {admin?.email}
-              </span>
+              {adminDisplayName && (
+                <span className="block truncate text-xs font-semibold text-stone-800">
+                  {adminDisplayName}
+                </span>
+              )}
+              {admin?.email && (
+                <span className="block max-w-40 truncate text-[11px] text-stone-500">
+                  {admin.email}
+                </span>
+              )}
             </span>
           </div>
           <a
             href="/"
             aria-label="View User Website"
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl border border-white bg-white/80 px-3 text-xs font-semibold text-stone-700 shadow-sm transition-colors hover:bg-white"
+            className="ml-auto inline-flex min-h-10 items-center gap-2 rounded-xl border border-white bg-white/80 px-3 text-xs font-semibold text-stone-700 shadow-sm transition-colors hover:bg-white sm:ml-0"
           >
             <Store className="h-4 w-4" />
             <span className="hidden sm:inline">View User Website</span>
