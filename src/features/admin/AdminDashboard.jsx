@@ -356,38 +356,37 @@ function DashboardSkeleton({ className = "" }) {
 
 function OverviewStatCard({ label, value, description, icon: Icon, loading }) {
   return (
-    <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm">
-      <div className="flex items-start justify-between gap-3">
-        <div className="min-w-0">
-          <p className="text-sm text-stone-500">{label}</p>
-          {loading ? (
-            <DashboardSkeleton className="mt-3 h-9 w-28" />
-          ) : (
-            <p className="mt-3 break-words font-display text-2xl font-bold tabular-nums sm:text-3xl">
-              {value}
-            </p>
-          )}
-          <p className="mt-2 text-xs leading-5 text-stone-500">{description}</p>
-        </div>
-        <span className="shrink-0 rounded-xl bg-rose-50 p-3 text-[#801428]">
-          <Icon className="h-5 w-5" />
+    <article className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-stone-300 sm:p-5">
+      <div className="flex items-center justify-between gap-3">
+        <p className="truncate text-sm font-medium text-stone-600">{label}</p>
+        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-stone-50 text-[#801428]">
+          <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </span>
       </div>
+      {loading ? (
+        <DashboardSkeleton className="mt-4 h-8 w-28" />
+      ) : (
+        <p className="mt-3 break-words font-display text-2xl font-bold tracking-tight text-stone-900 tabular-nums sm:text-3xl">
+          {value}
+        </p>
+      )}
+      <p className="mt-2 text-xs leading-5 text-stone-500">{description}</p>
     </article>
   );
 }
 
 function NoSalesData({ periodLabel }) {
   return (
-    <div className="flex h-full min-h-44 flex-col items-center justify-center rounded-xl border border-dashed border-stone-300 bg-stone-50 px-5 py-7 text-center">
-      <BarChart3 className="h-7 w-7 text-stone-400" />
-      <p className="mt-3 text-sm font-medium text-stone-700">
-        No real order data available
-      </p>
-      <p className="mt-1 max-w-sm text-xs leading-5 text-stone-500">
-        Order and payment tracking is not implemented. No sales or revenue are
-        estimated for {periodLabel}.
-      </p>
+    <div className="flex min-h-36 items-center gap-4 rounded-2xl border border-dashed border-stone-300 bg-stone-50/70 px-5 py-6">
+      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-stone-500 shadow-sm">
+        <BarChart3 className="h-5 w-5" aria-hidden="true" />
+      </span>
+      <div className="min-w-0">
+        <p className="text-sm font-semibold text-stone-800">Sales analytics will appear here</p>
+        <p className="mt-1 max-w-2xl text-xs leading-5 text-stone-500">
+          Order and payment tracking is not connected yet, so there is no sales data for {periodLabel}.
+        </p>
+      </div>
     </div>
   );
 }
@@ -404,7 +403,7 @@ function SalesChart({ type, data, dataKey, periodLabel }) {
 
 function SalesChartCard({ title, description, type, data, dataKey, periodLabel }) {
   return (
-    <section className="min-w-0 rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+    <section className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
       <div className="mb-4">
         <h2 className="font-display text-base font-semibold">{title}</h2>
         <p className="mt-1 text-xs leading-5 text-stone-500">{description}</p>
@@ -588,32 +587,32 @@ function AdminOverview() {
   ];
 
   return (
-    <div className="space-y-6">
-      <div className="flex flex-wrap items-end justify-between gap-4">
+    <div className="space-y-5">
+      <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
-            Marketplace analytics
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            Admin dashboard
           </p>
-          <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
+          <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
             Overview
           </h1>
-          <p className="mt-2 text-sm text-stone-600">
-            Live user, catalog, and activity data from Supabase.
+          <p className="mt-1.5 text-sm text-stone-500">
+            A quick look at your users and product catalog.
           </p>
         </div>
-        <div className="flex flex-wrap items-end gap-3">
+        <div className="flex flex-wrap items-end gap-2.5">
           <div>
             <label
               htmlFor="sales-date-filter"
-              className="mb-1.5 block text-xs font-medium text-stone-600"
+              className="mb-1 block text-xs font-medium text-stone-500"
             >
-              Sales date range
+              Sales period
             </label>
             <select
               id="sales-date-filter"
               value={salesFilter}
               onChange={(event) => setSalesFilter(event.target.value)}
-              className="min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
             >
               {SALES_DATE_FILTERS.map((filter) => (
                 <option key={filter.value} value={filter.value}>
@@ -626,12 +625,12 @@ function AdminOverview() {
             type="button"
             onClick={() => setRefreshKey((key) => key + 1)}
             disabled={loading}
-            className="min-h-10 rounded-xl border border-stone-300 bg-white px-4 text-sm font-medium hover:bg-stone-50 disabled:opacity-60"
+            className="min-h-10 rounded-xl border border-stone-300 bg-white px-4 text-sm font-medium text-stone-700 transition-colors hover:bg-stone-50 disabled:opacity-60"
           >
             {loading ? "Refreshing…" : "Refresh"}
           </button>
         </div>
-      </div>
+      </header>
 
       {salesFilter === "custom" && (
         <div className="flex flex-wrap items-end gap-3 rounded-2xl border border-stone-200 bg-white p-4">
@@ -674,44 +673,49 @@ function AdminOverview() {
         </p>
       )}
 
-      <p
-        role="note"
-        className="rounded-xl border border-amber-200 bg-amber-50 p-4 text-sm leading-6 text-amber-900"
-      >
-        Orders and payments are not implemented in the current database, so
-        order, sales, and revenue values show recorded totals only and charts
-        remain empty until real order data is available. The selected sales
-        period is <strong>{salesPeriod.label}</strong>.
-      </p>
-
-      <section
-        aria-label="Marketplace summary"
-        className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4"
-      >
-        {cards.map(({ label, value, description, icon, notLoading }) => (
-          <OverviewStatCard
-            key={label}
-            label={label}
-            value={value}
-            description={description}
-            icon={icon}
-            loading={loading && !notLoading}
-          />
-        ))}
+      <section aria-labelledby="overview-stats-title" className="space-y-3">
+        <div className="flex items-center justify-between gap-3">
+          <h2 id="overview-stats-title" className="font-display text-base font-semibold text-stone-900">Marketplace summary</h2>
+          <span className="text-xs text-stone-400">Live data</span>
+        </div>
+        <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
+          {cards.map(({ label, value, description, icon, notLoading }) => (
+            <OverviewStatCard
+              key={label}
+              label={label}
+              value={value}
+              description={description}
+              icon={icon}
+              loading={loading && !notLoading}
+            />
+          ))}
+        </div>
       </section>
 
-      <section aria-label="Sales analytics charts" className="grid gap-4 xl:grid-cols-2">
-        {charts.map((chart) => (
-          <SalesChartCard
-            key={chart.title}
-            {...chart}
-            periodLabel={salesPeriod.label}
-          />
-        ))}
+      <section aria-labelledby="sales-analytics-title" className="space-y-3">
+        <div className="flex flex-wrap items-end justify-between gap-2">
+          <div>
+            <h2 id="sales-analytics-title" className="font-display text-base font-semibold text-stone-900">Sales analytics</h2>
+            <p className="mt-1 text-xs text-stone-500">{salesPeriod.label}</p>
+          </div>
+        </div>
+        {charts.some((chart) => chart.data?.length) ? (
+          <div className="grid gap-3 xl:grid-cols-2">
+            {charts.filter((chart) => chart.data?.length).map((chart) => (
+              <SalesChartCard
+                key={chart.title}
+                {...chart}
+                periodLabel={salesPeriod.label}
+              />
+            ))}
+          </div>
+        ) : (
+          <NoSalesData periodLabel={salesPeriod.label} />
+        )}
       </section>
 
-      <section className="grid gap-4 xl:grid-cols-2">
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+      <section aria-label="Recent marketplace updates" className="grid gap-3 xl:grid-cols-2">
+        <article className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
           <div className="mb-4">
             <h2 className="font-display text-base font-semibold">Recent Activity</h2>
             <p className="mt-1 text-xs text-stone-500">
@@ -747,7 +751,7 @@ function AdminOverview() {
           )}
         </article>
 
-        <article className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
+        <article className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
           <div className="mb-4">
             <h2 className="font-display text-base font-semibold">Latest Products</h2>
             <p className="mt-1 text-xs text-stone-500">
