@@ -4,7 +4,6 @@ import { AdminLoginPage } from "./AdminLoginPage";
 import { AdminProductsPage } from "./AdminProductsPage";
 import { AdminCategoriesPage } from "./AdminCategoriesPage";
 import { AdminBannersPage } from "./AdminBannersPage";
-import { AdminEventsPage } from "./AdminEventsPage";
 import { AdminUsersPage } from "./AdminUsersPage";
 import { AdminReportsPage } from "./AdminReportsPage";
 import { AdminSettingsPage } from "./AdminSettingsPage";
@@ -53,7 +52,6 @@ function AdminApp() {
               <Route path="products" element={<AdminProductsPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />
               <Route path="banners" element={<AdminBannersPage />} />
-              <Route path="events" element={<AdminEventsPage />} />
               <Route path="themes" element={<AdminThemesPage />} />
               <Route path="users" element={<AdminUsersPage />} />
               <Route path="reports" element={<AdminReportsPage />} />

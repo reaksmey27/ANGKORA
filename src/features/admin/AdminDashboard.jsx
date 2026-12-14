@@ -1,7 +1,6 @@
 import { lazy, Suspense, useEffect, useMemo, useState } from "react";
 import {
   BarChart3,
-  CalendarDays,
   ChevronLeft,
   ChevronRight,
   LayoutDashboard,
@@ -38,7 +37,6 @@ const adminSections = [
   { label: "Products", to: "/admin/products", icon: Package },
   { label: "Categories", to: "/admin/categories", icon: Tags },
   { label: "Banners", to: "/admin/banners", icon: Store },
-  { label: "Events", to: "/admin/events", icon: CalendarDays },
   { label: "Themes", to: "/admin/themes", icon: Palette },
   { label: "Users", to: "/admin/users", icon: Users },
   { label: "Reports", to: "/admin/reports", icon: BarChart3 },
@@ -541,13 +539,6 @@ function AdminOverview() {
       description: `Recorded revenue · ${salesPeriod.label}`,
       icon: BarChart3,
     },
-    {
-      label: "Active Events",
-      value: metrics?.activeEvents?.toLocaleString() ?? "Unavailable",
-      description: "Currently scheduled events",
-      icon: CalendarDays,
-      notLoading: true,
-    },
   ];
 
   const chartData = dashboardData?.salesCharts;
@@ -689,8 +680,7 @@ function AdminOverview() {
       >
         Orders and payments are not implemented in the current database, so
         order, sales, and revenue values show recorded totals only and charts
-        remain empty until real order data is available. Active events are
-        counted from their current server-side schedule. The selected sales
+        remain empty until real order data is available. The selected sales
         period is <strong>{salesPeriod.label}</strong>.
       </p>
 
