@@ -87,7 +87,6 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement;
-    root.dataset.marketplaceTheme = "default";
     root.dataset.marketplaceLayout =
       marketplaceSettings.appearanceSettings.homepageLayout;
     root.dataset.marketplaceButtons =
@@ -124,6 +123,8 @@ function App() {
 
   useEffect(() => {
     const root = document.documentElement;
+    const selectedThemeKey = marketplaceTheme?.key ?? "default";
+    root.dataset.marketplaceTheme = selectedThemeKey;
     const themeAttributes = [
       "data-event-theme",
       "data-event-header",
@@ -155,6 +156,21 @@ function App() {
     }
 
     const theme = normalizeEventTheme(selectedThemeSettings);
+    const marketplaceDecorations = {
+      "khmer-new-year": "khmer-pattern",
+      "pchum-ben": "pchum-ben",
+      "water-festival": "water",
+      christmas: "christmas",
+      "new-year": "fireworks",
+      "valentines-day": "hearts",
+      "womens-day": "hearts",
+      "black-friday": "sale",
+      "back-to-school": "sale",
+      "summer-sale": "water",
+      "independence-day": "fireworks",
+      halloween: "halloween",
+    };
+    const decoration = marketplaceDecorations[selectedThemeKey] ?? theme.decoration;
     root.dataset.eventTheme = "active";
     root.dataset.eventHeader = theme.headerDesign;
     root.dataset.eventBanner = theme.homepageBanner;
@@ -163,9 +179,9 @@ function App() {
     root.dataset.eventCategoryCards = theme.categoryCardStyle;
     root.dataset.eventIcons = theme.iconStyle;
     root.dataset.eventBadges = theme.badgeStyle;
-    root.dataset.eventDecoration = theme.decoration;
+    root.dataset.eventDecoration = decoration;
     root.dataset.eventLayout = theme.homepageLayout;
-    root.dataset.eventAnimation = theme.animationEnabled ? theme.decoration : "none";
+    root.dataset.eventAnimation = theme.animationEnabled ? decoration : "none";
     root.dataset.eventAnimationSpeed = theme.animationSpeed;
     root.style.setProperty("--event-primary", theme.primaryColor);
     root.style.setProperty("--event-secondary", theme.secondaryColor);

@@ -27,6 +27,7 @@ const EVENT_THEME_CHOICES = Object.freeze({
   decoration: [
     "none",
     "khmer-pattern",
+    "pchum-ben",
     "water",
     "snowflakes",
     "christmas",
@@ -75,7 +76,7 @@ const EVENT_TEMPLATES = Object.freeze([
       textColor: "#2E1065",
       headerDesign: "centered",
       productCardStyle: "elevated",
-      decoration: "khmer-pattern",
+      decoration: "pchum-ben",
     },
   },
   {

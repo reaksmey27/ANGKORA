@@ -29,6 +29,11 @@ test("event presets cover the supported Cambodian holidays and promotions", () =
   const christmas = EVENT_TEMPLATES.find((template) => template.key === "christmas");
   assert.equal(christmas.theme.decoration, "christmas");
   assert.equal(christmas.theme.animationEnabled, true);
+  const khmerNewYear = EVENT_TEMPLATES.find((template) => template.key === "khmer-new-year");
+  const pchumBen = EVENT_TEMPLATES.find((template) => template.key === "pchum-ben");
+  assert.equal(khmerNewYear.theme.decoration, "khmer-pattern");
+  assert.equal(pchumBen.theme.decoration, "pchum-ben");
+  assert.equal(normalizeEventTheme(pchumBen.theme).decoration, "pchum-ben");
   assert.equal(normalizeEventTheme({ animationEnabled: false }).animationEnabled, false);
 });
 
