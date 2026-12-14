@@ -1,1 +1,1 @@
-export { PhoneContactField } from "./PhoneContactField";
+export { PhoneContactField } from "./components/PhoneContactField";

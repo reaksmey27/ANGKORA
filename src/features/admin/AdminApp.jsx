@@ -1,18 +1,18 @@
 import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom";
-import { AdminAuthProvider, useAdminAuth } from "./AdminAuthContext";
-import { AdminLoginPage } from "./AdminLoginPage";
-import { AdminProductsPage } from "./AdminProductsPage";
-import { AdminCategoriesPage } from "./AdminCategoriesPage";
-import { AdminBannersPage } from "./AdminBannersPage";
-import { AdminUsersPage } from "./AdminUsersPage";
-import { AdminReportsPage } from "./AdminReportsPage";
-import { AdminSettingsPage } from "./AdminSettingsPage";
-import { AdminThemesPage } from "./AdminThemesPage";
+import { AdminAuthProvider, useAdminAuth } from "./hooks/AdminAuthContext";
+import { AdminLoginPage } from "./pages/AdminLoginPage";
+import { AdminProductsPage } from "./pages/AdminProductsPage";
+import { AdminCategoriesPage } from "./pages/AdminCategoriesPage";
+import { AdminBannersPage } from "./pages/AdminBannersPage";
+import { AdminUsersPage } from "./pages/AdminUsersPage";
+import { AdminReportsPage } from "./pages/AdminReportsPage";
+import { AdminSettingsPage } from "./pages/AdminSettingsPage";
+import { AdminThemesPage } from "./pages/AdminThemesPage";
 import {
   AdminDashboardLayout,
   AdminModulePlaceholder,
   AdminOverview,
-} from "./AdminDashboard";
+} from "./components";
 
 function AdminLoading() {
   return (

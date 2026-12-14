@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { isCoordinateInCambodia } from "./cambodiaGeo.js";
+import { isCoordinateInCambodia } from "./utils/cambodiaGeo.js";
 test("isCoordinateInCambodia accepts major Cambodian cities and border towns", () => {
   assert.equal(isCoordinateInCambodia(11.5564, 104.9282), true);
   assert.equal(isCoordinateInCambodia(13.3671, 103.8448), true);

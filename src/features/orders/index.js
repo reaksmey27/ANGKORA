@@ -1,1 +1,1 @@
-export { ActivityHistoryPage } from "./ActivityHistoryPage";
+export { ActivityHistoryPage } from "./pages/ActivityHistoryPage";

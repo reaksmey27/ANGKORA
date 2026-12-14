@@ -8,13 +8,13 @@ import {
 } from "./features/app";
 import { useAppState } from "./hooks/useAppState";
 import { useTelegramApp } from "./hooks/useTelegramApp";
+import { useMarketplaceDocumentTheme } from "./hooks/useMarketplaceDocumentTheme";
 import {
   countCartItems,
   countUnreadNotifications,
 } from "./utils/catalogLogic";
-import { normalizeEventTheme } from "./utils/eventThemes";
 import { normalizeMarketplaceSettings } from "./utils/marketplaceSettings";
-import { useAdminDashboardAccess } from "./features/admin/useAdminDashboardAccess";
+import { useAdminDashboardAccess } from "./features/admin/hooks/useAdminDashboardAccess";
 
 const GOOGLE_MAPS_API_KEY = import.meta.env.VITE_GOOGLE_MAPS_API_KEY || "";
 
@@ -72,6 +72,12 @@ function App() {
   const unreadCount = countUnreadNotifications(state.notifications);
   const cartCount = countCartItems(state.cart);
 
+  useMarketplaceDocumentTheme(
+    marketplaceSettings,
+    marketplaceTheme,
+    visibleActiveEvent,
+  );
+
   useEffect(() => {
     const handleQuotaExceeded = () => setMapsQuotaExceeded(true);
     window.addEventListener("gmp-quota-exceeded", handleQuotaExceeded);
@@ -86,31 +92,6 @@ function App() {
   }, [language, state.settings.hapticFeedback, state.settings.theme]);
 
   useEffect(() => {
-    const root = document.documentElement;
-    root.dataset.marketplaceLayout =
-      marketplaceSettings.appearanceSettings.homepageLayout;
-    root.dataset.marketplaceButtons =
-      marketplaceSettings.appearanceSettings.buttonStyle;
-    root.dataset.marketplaceProductCards =
-      marketplaceSettings.appearanceSettings.productCardStyle;
-    root.dataset.marketplaceCategoryCards =
-      marketplaceSettings.appearanceSettings.categoryCardStyle;
-    root.style.setProperty(
-      "--marketplace-primary",
-      marketplaceSettings.primaryColor,
-    );
-    root.style.setProperty(
-      "--marketplace-secondary",
-      marketplaceSettings.secondaryColor,
-    );
-    root.style.setProperty(
-      "--marketplace-background",
-      marketplaceSettings.backgroundColor,
-    );
-    document.title = marketplaceSettings.marketplaceName;
-  }, [marketplaceSettings]);
-
-  useEffect(() => {
     if (activeEventEnd === null) return undefined;
     const remaining = activeEventEnd - Date.now();
     if (remaining <= 0) return undefined;
@@ -120,76 +101,6 @@ function App() {
     );
     return () => window.clearTimeout(timer);
   }, [activeEventEnd, eventClock]);
-
-  useEffect(() => {
-    const root = document.documentElement;
-    const selectedThemeKey = marketplaceTheme?.key ?? "default";
-    root.dataset.marketplaceTheme = selectedThemeKey;
-    const themeAttributes = [
-      "data-event-theme",
-      "data-event-header",
-      "data-event-banner",
-      "data-event-buttons",
-      "data-event-product-cards",
-      "data-event-category-cards",
-      "data-event-icons",
-      "data-event-badges",
-      "data-event-decoration",
-      "data-event-layout",
-      "data-event-animation",
-      "data-event-animation-speed",
-    ];
-    const selectedThemeSettings = marketplaceTheme
-      ? marketplaceTheme.themeSettings
-      : visibleActiveEvent?.themeSettings;
-    if (!selectedThemeSettings) {
-      themeAttributes.forEach((attribute) => root.removeAttribute(attribute));
-      [
-        "--event-primary",
-        "--event-secondary",
-        "--event-background",
-        "--event-text",
-      ].forEach((property) => root.style.removeProperty(property));
-      root.style.setProperty("--tg-accent", marketplaceSettings.primaryColor);
-      root.style.setProperty("--tg-champagne", marketplaceSettings.secondaryColor);
-      return;
-    }
-
-    const theme = normalizeEventTheme(selectedThemeSettings);
-    const marketplaceDecorations = {
-      "khmer-new-year": "khmer-pattern",
-      "pchum-ben": "pchum-ben",
-      "water-festival": "water",
-      christmas: "christmas",
-      "new-year": "fireworks",
-      "valentines-day": "hearts",
-      "womens-day": "hearts",
-      "black-friday": "sale",
-      "back-to-school": "sale",
-      "summer-sale": "water",
-      "independence-day": "fireworks",
-      halloween: "halloween",
-    };
-    const decoration = marketplaceDecorations[selectedThemeKey] ?? theme.decoration;
-    root.dataset.eventTheme = "active";
-    root.dataset.eventHeader = theme.headerDesign;
-    root.dataset.eventBanner = theme.homepageBanner;
-    root.dataset.eventButtons = theme.buttonStyle;
-    root.dataset.eventProductCards = theme.productCardStyle;
-    root.dataset.eventCategoryCards = theme.categoryCardStyle;
-    root.dataset.eventIcons = theme.iconStyle;
-    root.dataset.eventBadges = theme.badgeStyle;
-    root.dataset.eventDecoration = decoration;
-    root.dataset.eventLayout = theme.homepageLayout;
-    root.dataset.eventAnimation = theme.animationEnabled ? decoration : "none";
-    root.dataset.eventAnimationSpeed = theme.animationSpeed;
-    root.style.setProperty("--event-primary", theme.primaryColor);
-    root.style.setProperty("--event-secondary", theme.secondaryColor);
-    root.style.setProperty("--event-background", theme.backgroundColor);
-    root.style.setProperty("--event-text", theme.textColor);
-    root.style.setProperty("--tg-accent", theme.primaryColor);
-    root.style.setProperty("--tg-champagne", theme.secondaryColor);
-  }, [visibleActiveEvent, marketplaceSettings, marketplaceTheme]);
 
   useEffect(() => {
     if (!backendError) return;

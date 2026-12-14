@@ -1,1 +1,1 @@
-export { AddressMapPicker } from "./AddressMapPicker";
+export { AddressMapPicker } from "./components/AddressMapPicker";
