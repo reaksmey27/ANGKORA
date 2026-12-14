@@ -255,14 +255,14 @@ function AdminDashboardLayout() {
           <nav aria-label="Admin page navigation" className="flex min-w-0 flex-1 items-center gap-3">
             <Link
               to="/admin"
-              className="inline-flex min-h-9 shrink-0 items-center gap-2 rounded-xl px-2.5 text-sm font-medium text-stone-600 transition-colors hover:bg-white hover:text-emerald-700"
+              aria-label="Dashboard"
+              title="Dashboard"
+              className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl text-stone-600 transition-colors hover:bg-white hover:text-emerald-700"
             >
               <LayoutDashboard className="h-4 w-4" aria-hidden="true" />
-              <span>Dashboard</span>
             </Link>
             <ChevronRight className="h-4 w-4 shrink-0 text-stone-300" aria-hidden="true" />
             <div className="min-w-0">
-              <p className="truncate text-[10px] font-semibold uppercase tracking-[0.12em] text-stone-400">Admin dashboard</p>
               <p className="truncate text-sm font-semibold text-stone-900">{currentSection.label}</p>
             </div>
           </nav>
