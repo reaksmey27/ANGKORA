@@ -339,7 +339,7 @@ function OverviewStatCard({ label, value, description, icon: Icon, loading, acce
     <article className={`min-w-0 rounded-2xl border p-4 transition-all sm:p-5 ${accent ? "border-emerald-600 bg-emerald-600 text-white shadow-sm" : "border-white/80 bg-white text-stone-900 shadow-[0_4px_18px_rgba(34,74,104,0.04)] hover:border-sky-100"}`}>
       <div className="flex items-center justify-between gap-3">
         <p className={`truncate text-sm font-medium ${accent ? "text-white/90" : "text-stone-600"}`}>{label}</p>
-        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${accent ? "bg-white/15 text-white" : "bg-sky-50 text-[#801428]"}`}>
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${accent ? "bg-white/15 text-white" : "bg-sky-50 text-[#059669]"}`}>
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </span>
       </div>
@@ -610,7 +610,7 @@ function AdminOverview() {
               id="sales-date-filter"
               value={salesFilter}
               onChange={(event) => setSalesFilter(event.target.value)}
-              className="min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             >
               {SALES_DATE_FILTERS.map((filter) => (
                 <option key={filter.value} value={filter.value}>
@@ -640,7 +640,7 @@ function AdminOverview() {
               value={customStart}
               max={customEnd || undefined}
               onChange={(event) => setCustomStart(event.target.value)}
-              className="mt-1.5 block min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+              className="mt-1.5 block min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669]"
             />
           </label>
           <label className="block text-xs font-medium text-stone-600">
@@ -651,7 +651,7 @@ function AdminOverview() {
               value={customEnd}
               min={customStart || undefined}
               onChange={(event) => setCustomEnd(event.target.value)}
-              className="mt-1.5 block min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+              className="mt-1.5 block min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669]"
             />
           </label>
           {!salesPeriod.valid && (
@@ -780,7 +780,7 @@ function AdminOverview() {
                       className="h-11 w-11 shrink-0 rounded-xl object-cover"
                     />
                   ) : (
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-rose-50 text-[#801428]">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-[#059669]">
                       <Package className="h-5 w-5" />
                     </span>
                   )}
@@ -820,7 +820,7 @@ function AdminOverview() {
 function AdminModulePlaceholder({ title }) {
   return (
     <section className="rounded-2xl border border-stone-200 bg-white p-6 sm:p-8">
-      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
+      <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
         Admin module
       </p>
       <h1 className="mt-2 font-display text-2xl font-bold">{title}</h1>

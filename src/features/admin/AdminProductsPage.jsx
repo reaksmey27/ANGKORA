@@ -186,7 +186,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
       >
         <header className="sticky top-0 z-10 flex items-center justify-between border-b border-stone-200 bg-white px-5 py-4 sm:px-7">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
               Product management
             </p>
             <h2
@@ -226,7 +226,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={160}
                 value={form.name}
                 onChange={setField("name")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -235,7 +235,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={80}
                 value={form.sku}
                 onChange={setField("sku")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -244,7 +244,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={100}
                 value={form.brand}
                 onChange={setField("brand")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -253,7 +253,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={180}
                 value={form.subtitle}
                 onChange={setField("subtitle")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -265,7 +265,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 step="0.01"
                 value={form.price_usd}
                 onChange={setField("price_usd")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -276,7 +276,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 step="0.01"
                 value={form.original_price_usd}
                 onChange={setField("original_price_usd")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -284,7 +284,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
               <select
                 value={form.category_slug}
                 onChange={setField("category_slug")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               >
                 <option value="">Uncategorized</option>
                 {categories.map((category) => (
@@ -305,7 +305,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={80}
                 value={form.volume}
                 onChange={setField("volume")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -317,7 +317,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 step="1"
                 value={form.discount_percent}
                 onChange={setField("discount_percent")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -330,7 +330,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                     is_published: event.target.value === "published",
                   }))
                 }
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               >
                 <option value="draft">Draft</option>
                 <option value="published">Published</option>
@@ -346,7 +346,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
               maxLength={5000}
               value={form.description}
               onChange={setField("description")}
-              className="mt-1.5 w-full resize-y rounded-xl border border-stone-300 px-3 py-2.5 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="mt-1.5 w-full resize-y rounded-xl border border-stone-300 px-3 py-2.5 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             />
           </label>
 
@@ -356,7 +356,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
               value={form.key_ingredients}
               onChange={setField("key_ingredients")}
               placeholder="Separate items with commas"
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             />
           </label>
 
@@ -367,7 +367,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={120}
                 value={form.seller_name}
                 onChange={setField("seller_name")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
             <label className="text-sm font-medium text-stone-700">
@@ -376,7 +376,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                 maxLength={120}
                 value={form.seller_contact}
                 onChange={setField("seller_contact")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>
           </div>
@@ -386,7 +386,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
               type="checkbox"
               checked={form.featured}
               onChange={setField("featured")}
-              className="h-4 w-4 accent-[#801428]"
+              className="h-4 w-4 accent-[#059669]"
             />
             <Star className="h-4 w-4 text-amber-500" />
             Featured product
@@ -515,7 +515,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
             <button
               type="submit"
               disabled={saving}
-              className="min-h-11 rounded-xl bg-[#801428] px-5 text-sm font-semibold text-white hover:bg-[#6B1021] disabled:cursor-wait disabled:opacity-60"
+              className="min-h-11 rounded-xl bg-[#059669] px-5 text-sm font-semibold text-white hover:bg-[#047857] disabled:cursor-wait disabled:opacity-60"
             >
               {saving ? "Saving product…" : product ? "Save changes" : "Create product"}
             </button>
@@ -546,7 +546,7 @@ function ProductDetailsDialog({ product, categories, onEdit, onClose }) {
       >
         <header className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
               Product details
             </p>
             <h2
@@ -630,7 +630,7 @@ function ProductDetailsDialog({ product, categories, onEdit, onClose }) {
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
           >
             <Pencil className="h-4 w-4" />
             Edit product
@@ -870,7 +870,7 @@ function AdminProductsPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
             Catalog management
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
@@ -892,7 +892,7 @@ function AdminProductsPage() {
           <button
             type="button"
             onClick={() => setDialog({ type: "form", product: null })}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
           >
             <Plus className="h-4 w-4" />
             Add product
@@ -934,7 +934,7 @@ function AdminProductsPage() {
             value={searchText}
             onChange={(event) => setSearchText(event.target.value)}
             placeholder="Search product names"
-            className="min-h-11 w-full rounded-xl border border-stone-300 pl-9 pr-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+            className="min-h-11 w-full rounded-xl border border-stone-300 pl-9 pr-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
           />
         </label>
         <label className="block">
@@ -945,7 +945,7 @@ function AdminProductsPage() {
               setCategory(event.target.value);
               setPage(1);
             }}
-            className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+            className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669]"
           >
             <option value="all">All categories</option>
             <option value="uncategorized">Uncategorized</option>
@@ -965,7 +965,7 @@ function AdminProductsPage() {
               setStatus(event.target.value);
               setPage(1);
             }}
-            className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+            className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669]"
           >
             <option value="all">All statuses</option>
             <option value="published">Published</option>
@@ -980,7 +980,7 @@ function AdminProductsPage() {
               setSort(event.target.value);
               setPage(1);
             }}
-            className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428]"
+            className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669]"
           >
             <option value="newest">Newest first</option>
             <option value="oldest">Oldest first</option>
@@ -1048,7 +1048,7 @@ function AdminProductsPage() {
                   </span>
                 </div>
                 <div className="flex items-center justify-between gap-2">
-                  <p className="font-mono text-sm font-semibold text-[#801428]">
+                  <p className="font-mono text-sm font-semibold text-[#059669]">
                     {product.price_usd == null
                       ? "Price not set"
                       : currencyFormatter.format(product.price_usd)}
@@ -1136,7 +1136,7 @@ function AdminProductsPage() {
             <button
               type="button"
               onClick={() => setDialog({ type: "form", product: null })}
-              className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+              className="mt-5 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
             >
               <Plus className="h-4 w-4" />
               Add first product

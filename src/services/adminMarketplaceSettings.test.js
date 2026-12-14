@@ -19,7 +19,7 @@ function validSettings(overrides = {}) {
     khrPerUsd: null,
     defaultLanguage: "en",
     defaultTheme: "light",
-    primaryColor: "#801428",
+    primaryColor: "#059669",
     secondaryColor: "#C29B61",
     backgroundColor: "#FAF9F7",
     appearanceSettings: {

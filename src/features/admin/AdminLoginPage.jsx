@@ -48,11 +48,11 @@ function AdminLoginPage() {
           Marketplace
         </a>
         <div className="mt-8 flex items-center gap-3">
-          <span className="w-12 h-12 rounded-2xl bg-[#801428] text-white flex items-center justify-center">
+          <span className="w-12 h-12 rounded-2xl bg-[#059669] text-white flex items-center justify-center">
             <LockKeyhole className="w-5 h-5" />
           </span>
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
               Cambodia Deals
             </p>
             <h1 className="font-display text-2xl font-bold text-stone-900">
@@ -86,7 +86,7 @@ function AdminLoginPage() {
               required
               value={email}
               onChange={(event) => setEmail(event.target.value)}
-              className="w-full min-h-11 rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="w-full min-h-11 rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             />
           </label>
           <div className="block space-y-1.5">
@@ -105,7 +105,7 @@ function AdminLoginPage() {
                 required
                 value={password}
                 onChange={(event) => setPassword(event.target.value)}
-                className="w-full min-h-11 rounded-xl border border-stone-300 px-3 pr-12 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                className="w-full min-h-11 rounded-xl border border-stone-300 px-3 pr-12 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
               <button
                 type="button"
@@ -113,7 +113,7 @@ function AdminLoginPage() {
                 aria-label={showPassword ? "Hide password" : "Show password"}
                 aria-pressed={showPassword}
                 aria-controls="admin-password"
-                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-stone-500 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-[#801428]"
+                className="absolute inset-y-0 right-0 inline-flex w-11 items-center justify-center rounded-r-xl text-stone-500 hover:text-stone-800 focus-visible:outline-2 focus-visible:outline-[#059669]"
               >
                 {showPassword ? (
                   <EyeOff className="h-4 w-4" />
@@ -126,7 +126,7 @@ function AdminLoginPage() {
           <button
             type="submit"
             disabled={submitting || !isAdminSupabaseConfigured}
-            className="w-full min-h-11 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021] disabled:cursor-not-allowed disabled:opacity-60"
+            className="w-full min-h-11 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857] disabled:cursor-not-allowed disabled:opacity-60"
           >
             {submitting ? "Verifying access…" : "Sign in securely"}
           </button>

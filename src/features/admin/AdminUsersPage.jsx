@@ -58,7 +58,7 @@ function UserAvatar({ user, size = "h-11 w-11" }) {
   const name = getUserName(user);
   const photoUrl = user.photo_url || user.photoUrl;
   return (
-    <span className={`${size} inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-rose-100 text-sm font-bold text-[#801428]`}>
+    <span className={`${size} inline-flex shrink-0 items-center justify-center overflow-hidden rounded-full bg-emerald-100 text-sm font-bold text-[#059669]`}>
       {photoUrl ? (
         <img
           src={photoUrl}
@@ -155,7 +155,7 @@ function UserDetailsDialog({
           <div className="flex min-w-0 items-center gap-3">
             <UserAvatar user={user} size="h-14 w-14" />
             <div className="min-w-0">
-              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+              <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
                 Verified Telegram account
               </p>
               <h2
@@ -437,7 +437,7 @@ function AdminUsersPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
             Account administration
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
@@ -488,7 +488,7 @@ function AdminUsersPage() {
             }}
             aria-label="Search verified users by name, Telegram username, or Telegram ID"
             placeholder="Search name, Telegram username, or Telegram ID"
-            className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+            className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
           />
         </div>
         <label className="flex items-center gap-2 text-sm text-stone-600">
@@ -500,7 +500,7 @@ function AdminUsersPage() {
               setPage(0);
             }}
             aria-label="Filter users by account status"
-            className="min-h-11 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#801428]"
+            className="min-h-11 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#059669]"
           >
             <option value="all">All users</option>
             <option value="active">Active</option>

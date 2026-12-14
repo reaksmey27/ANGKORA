@@ -52,7 +52,7 @@ function BottomNav({
                 onClick={() => onSelectTab(item.id)}
                 aria-current={isActive ? "page" : void 0}
                 aria-label={label}
-                className={`relative min-h-[46px] h-[48px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#801428] ${isActive ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"}`}
+                className={`relative min-h-[46px] h-[48px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#059669] ${isActive ? "text-[#059669] dark:text-[#6EE7B7]" : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"}`}
                 key={item.id}
               >
                 <Icon
@@ -76,7 +76,7 @@ function BottomNav({
                 ? `${copy.nav.you} (${unreadNotifications} unread alerts)`
                 : copy.nav.you
             }
-            className={`relative min-h-[46px] h-[48px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#801428] ${isYouActive ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"}`}
+            className={`relative min-h-[46px] h-[48px] px-1 rounded-xl flex flex-col items-center justify-center gap-0.5 transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#059669] ${isYouActive ? "text-[#059669] dark:text-[#6EE7B7]" : "text-stone-500 dark:text-stone-400 hover:text-stone-800 dark:hover:text-stone-200"}`}
           >
             <span className="relative inline-flex items-center justify-center">
               {avatarUrl ? (
@@ -84,17 +84,17 @@ function BottomNav({
                   src={avatarUrl}
                   alt={displayName}
                   referrerPolicy="no-referrer"
-                  className={`w-[22px] h-[22px] rounded-full object-cover transition-all ${isYouActive ? "ring-2 ring-[#801428] dark:ring-[#E598A5]" : "ring-1 ring-stone-300 dark:ring-stone-700"}`}
+                  className={`w-[22px] h-[22px] rounded-full object-cover transition-all ${isYouActive ? "ring-2 ring-[#059669] dark:ring-[#6EE7B7]" : "ring-1 ring-stone-300 dark:ring-stone-700"}`}
                 />
               ) : (
                 <span
-                  className={`w-[22px] h-[22px] rounded-full text-[9px] font-display font-semibold flex items-center justify-center transition-all ${isYouActive ? "bg-[#801428] text-white dark:bg-[#9E1C34] ring-2 ring-[#801428]/25 dark:ring-[#E598A5]/40" : "bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200"}`}
+                  className={`w-[22px] h-[22px] rounded-full text-[9px] font-display font-semibold flex items-center justify-center transition-all ${isYouActive ? "bg-[#059669] text-white dark:bg-[#047857] ring-2 ring-[#059669]/25 dark:ring-[#6EE7B7]/40" : "bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200"}`}
                 >
                   {initials}
                 </span>
               )}
               {unreadNotifications > 0 && (
-                <span className="absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#801428] dark:bg-[#9E1C34] text-white text-[9px] font-mono-tabular font-semibold leading-[15px] text-center shadow-xs">
+                <span className="absolute -top-1 -right-2 min-w-[15px] h-[15px] px-1 rounded-full bg-[#059669] dark:bg-[#047857] text-white text-[9px] font-mono-tabular font-semibold leading-[15px] text-center shadow-xs">
                   {unreadNotifications > 9 ? "9+" : unreadNotifications}
                 </span>
               )}
@@ -120,7 +120,7 @@ function BottomNav({
               type="button"
               onClick={() => onSelectTab(item.id)}
               aria-current={isActive ? "page" : void 0}
-              className={`min-h-[42px] px-3.5 rounded-xl flex items-center gap-3 text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#801428] ${isActive ? "bg-[#801428] dark:bg-[#9E1C34] text-white font-semibold shadow-sm" : "text-stone-700 font-medium dark:text-stone-300 hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800/70 dark:hover:text-stone-100"}`}
+              className={`min-h-[42px] px-3.5 rounded-xl flex items-center gap-3 text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#059669] ${isActive ? "bg-[#059669] dark:bg-[#047857] text-white font-semibold shadow-sm" : "text-stone-700 font-medium dark:text-stone-300 hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800/70 dark:hover:text-stone-100"}`}
               key={item.id}
             >
               <Icon
@@ -135,7 +135,7 @@ function BottomNav({
           type="button"
           onClick={() => onSelectTab("you")}
           aria-current={isYouActive ? "page" : void 0}
-          className={`min-h-[42px] px-3.5 rounded-xl flex items-center justify-between text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#801428] ${isYouActive ? "bg-[#801428] dark:bg-[#9E1C34] text-white font-semibold shadow-sm" : "text-stone-700 font-medium dark:text-stone-300 hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800/70 dark:hover:text-stone-100"}`}
+          className={`min-h-[42px] px-3.5 rounded-xl flex items-center justify-between text-sm transition-colors whitespace-nowrap shrink-0 focus-visible:outline-2 focus-visible:outline-[#059669] ${isYouActive ? "bg-[#059669] dark:bg-[#047857] text-white font-semibold shadow-sm" : "text-stone-700 font-medium dark:text-stone-300 hover:bg-stone-100 hover:text-stone-900 dark:hover:bg-stone-800/70 dark:hover:text-stone-100"}`}
         >
           <span className="flex items-center gap-3">
             {avatarUrl ? (
@@ -147,7 +147,7 @@ function BottomNav({
               />
             ) : (
               <span
-                className={`w-5 h-5 rounded-full text-[9px] font-display font-semibold flex items-center justify-center shrink-0 ${isYouActive ? "bg-white text-[#801428]" : "bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200"}`}
+                className={`w-5 h-5 rounded-full text-[9px] font-display font-semibold flex items-center justify-center shrink-0 ${isYouActive ? "bg-white text-[#059669]" : "bg-stone-200 dark:bg-stone-700 text-stone-700 dark:text-stone-200"}`}
               >
                 {initials}
               </span>
@@ -156,7 +156,7 @@ function BottomNav({
           </span>
           {unreadNotifications > 0 && (
             <span
-              className={`min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] font-mono-tabular font-semibold inline-flex items-center justify-center ${isYouActive ? "bg-white text-[#801428]" : "bg-[#801428] dark:bg-[#9E1C34] text-white"}`}
+              className={`min-w-[20px] h-[20px] px-1.5 rounded-full text-[11px] font-mono-tabular font-semibold inline-flex items-center justify-center ${isYouActive ? "bg-white text-[#059669]" : "bg-[#059669] dark:bg-[#047857] text-white"}`}
             >
               {unreadNotifications}
             </span>

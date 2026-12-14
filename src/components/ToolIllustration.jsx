@@ -4,7 +4,7 @@ function ToolIllustration({ kind }) {
       {kind === "ysl-libre" && (
         <svg
           viewBox="0 0 120 96"
-          className="w-28 h-24 text-[#801428] dark:text-[#E598A5]"
+          className="w-28 h-24 text-[#059669] dark:text-[#6EE7B7]"
           fill="none"
         >
           <rect
@@ -45,7 +45,7 @@ function ToolIllustration({ kind }) {
       {kind === "jomalone-pear" && (
         <svg
           viewBox="0 0 120 96"
-          className="w-28 h-24 text-[#801428] dark:text-[#E598A5]"
+          className="w-28 h-24 text-[#059669] dark:text-[#6EE7B7]"
           fill="none"
         >
           <rect
@@ -89,7 +89,7 @@ function ToolIllustration({ kind }) {
       {kind === "lancome-cream" && (
         <svg
           viewBox="0 0 120 96"
-          className="w-28 h-24 text-[#801428] dark:text-[#E598A5]"
+          className="w-28 h-24 text-[#059669] dark:text-[#6EE7B7]"
           fill="none"
         >
           <path
@@ -122,7 +122,7 @@ function ToolIllustration({ kind }) {
       {kind === "detangling-brush" && (
         <svg
           viewBox="0 0 120 90"
-          className="w-28 h-24 text-[#801428] dark:text-[#E598A5]"
+          className="w-28 h-24 text-[#059669] dark:text-[#6EE7B7]"
           fill="none"
         >
           <ellipse
@@ -151,7 +151,7 @@ function ToolIllustration({ kind }) {
       {kind === "scalp-brush" && (
         <svg
           viewBox="0 0 120 90"
-          className="w-28 h-24 text-[#801428] dark:text-[#E598A5]"
+          className="w-28 h-24 text-[#059669] dark:text-[#6EE7B7]"
           fill="none"
         >
           <circle
@@ -178,7 +178,7 @@ function ToolIllustration({ kind }) {
       {kind === "hair-towel" && (
         <svg
           viewBox="0 0 120 90"
-          className="w-28 h-24 text-[#801428] dark:text-[#E598A5]"
+          className="w-28 h-24 text-[#059669] dark:text-[#6EE7B7]"
           fill="none"
         >
           <path

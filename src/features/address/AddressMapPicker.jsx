@@ -603,7 +603,7 @@ function GoogleMapModalContent({
                 title={draftAddress || copy.addressMap.selectedPin}
               >
                 <Pin
-                  background="#801428"
+                  background="#059669"
                   borderColor="#FFFFFF"
                   glyphColor="#FFFFFF"
                 />
@@ -646,10 +646,10 @@ function GoogleMapModalContent({
                   }
                 }}
                 placeholder={copy.addressMap.searchPlaceholder}
-                className="w-full min-h-[44px] pl-10 pr-10 rounded-2xl bg-transparent text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                className="w-full min-h-[44px] pl-10 pr-10 rounded-2xl bg-transparent text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
               />
               {isGeocoding || suggestionsLoading ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#801428] dark:text-[#E598A5] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#059669] dark:text-[#6EE7B7] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               ) : searchQuery.length > 0 ? (
                 <button
                   type="button"
@@ -668,7 +668,7 @@ function GoogleMapModalContent({
               <div className="mt-1.5 rounded-2xl bg-white/98 dark:bg-[#191816]/98 backdrop-blur-md border border-stone-200 dark:border-stone-700 shadow-xl overflow-hidden">
                 {suggestionsLoading && suggestions.length === 0 ? (
                   <div className="px-4 py-3 text-xs text-stone-500 dark:text-stone-400 flex items-center gap-2">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#801428] dark:text-[#E598A5]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#059669] dark:text-[#6EE7B7]" />
                     <span>{copy.addressMap.locatingAddress}</span>
                   </div>
                 ) : suggestions.length === 0 ? (
@@ -698,7 +698,7 @@ function GoogleMapModalContent({
                             }
                             className="w-full px-4 py-2.5 text-left hover:bg-stone-50 dark:hover:bg-stone-800/80 flex items-start gap-2.5 transition-colors"
                           >
-                            <MapPin className="w-4 h-4 mt-0.5 text-[#801428] dark:text-[#E598A5] shrink-0" />
+                            <MapPin className="w-4 h-4 mt-0.5 text-[#059669] dark:text-[#6EE7B7] shrink-0" />
                             <div className="min-w-0">
                               <p className="text-xs font-semibold text-stone-900 dark:text-stone-100 truncate">
                                 {mainText}
@@ -726,7 +726,7 @@ function GoogleMapModalContent({
             type="button"
             onClick={() => setMapMode("normal")}
             aria-pressed={mapMode === "normal"}
-            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "normal" ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
+            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "normal" ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
           >
             <MapIcon className="w-3.5 h-3.5 shrink-0" />
             <span>{copy.addressMap.normalMap}</span>
@@ -735,7 +735,7 @@ function GoogleMapModalContent({
             type="button"
             onClick={() => setMapMode("satellite")}
             aria-pressed={mapMode === "satellite"}
-            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "satellite" ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
+            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "satellite" ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
           >
             <Satellite className="w-3.5 h-3.5 shrink-0" />
             <span>{copy.addressMap.satelliteMap}</span>
@@ -792,7 +792,7 @@ function GoogleMapModalContent({
         )}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0 flex-1">
-            <span className="w-9 h-9 rounded-xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 text-[#801428] dark:text-[#E598A5] flex items-center justify-center shrink-0 mt-0.5">
+            <span className="w-9 h-9 rounded-xl bg-[#059669]/10 dark:bg-[#047857]/20 text-[#059669] dark:text-[#6EE7B7] flex items-center justify-center shrink-0 mt-0.5">
               {isGeocoding ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
@@ -844,7 +844,7 @@ function GoogleMapModalContent({
               type="button"
               onClick={handleConfirm}
               disabled={!canConfirm || isGeocoding}
-              className="min-h-[44px] flex-1 sm:flex-none px-5 rounded-xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-semibold transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(128,20,40,0.22)] disabled:opacity-50"
+              className="min-h-[44px] flex-1 sm:flex-none px-5 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-semibold transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(5,150,105,0.22)] disabled:opacity-50"
             >
               {copy.addressMap.confirmLocation}
             </button>
@@ -909,7 +909,7 @@ function AddressMapPicker({
               })
             }
             placeholder={copy.addressMap.placeholder}
-            className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+            className="w-full min-h-[44px] pl-3.5 pr-9 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
           />
           {value.length > 0 && (
             <button
@@ -934,7 +934,7 @@ function AddressMapPicker({
           onClick={() => setIsMapModalOpen(true)}
           className="min-h-[44px] px-4 rounded-xl bg-white dark:bg-[#191816] border border-stone-300 dark:border-stone-700 text-xs font-medium text-stone-800 dark:text-stone-100 hover:bg-stone-50 dark:hover:bg-stone-800 inline-flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap shrink-0"
         >
-          <MapPin className="w-4 h-4 text-[#801428] dark:text-[#E598A5] shrink-0" />
+          <MapPin className="w-4 h-4 text-[#059669] dark:text-[#6EE7B7] shrink-0" />
           <span>{copy.addressMap.chooseOnMap}</span>
         </button>
       </div>

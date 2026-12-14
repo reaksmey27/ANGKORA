@@ -203,7 +203,7 @@ function CartSheet({
                   onClose();
                   onBrowseCatalog();
                 }}
-                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-medium transition-colors whitespace-nowrap"
+                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium transition-colors whitespace-nowrap"
               >
                 Browse Catalog
               </button>
@@ -266,7 +266,7 @@ function CartSheet({
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={copy.orderCheckout.notePlaceholder}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                   />
                 </div>
                 {submitError && (
@@ -283,7 +283,7 @@ function CartSheet({
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white font-medium text-sm transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(128,20,40,0.2)]"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white font-medium text-sm transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(5,150,105,0.2)]"
                 >
                   {isSubmitting
                     ? "Submitting..."

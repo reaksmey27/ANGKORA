@@ -1,5 +1,5 @@
 const DEFAULT_EVENT_THEME = Object.freeze({
-  primaryColor: "#801428",
+  primaryColor: "#059669",
   secondaryColor: "#c29b61",
   backgroundColor: "#FAF9F7",
   textColor: "#292524",

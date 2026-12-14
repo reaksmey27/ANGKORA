@@ -289,7 +289,7 @@ function ThemeSettingsEditor({ theme, onChange, disabled }) {
               value={theme[key]}
               disabled={disabled}
               onChange={(event) => updateTheme(key, event.target.value)}
-              className="mt-1.5 min-h-10 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15 disabled:opacity-60"
+              className="mt-1.5 min-h-10 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15 disabled:opacity-60"
             >
               {values.map((value) => (
                 <option key={value} value={value}>
@@ -302,7 +302,7 @@ function ThemeSettingsEditor({ theme, onChange, disabled }) {
       </div>
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-stone-200 bg-stone-50 p-3">
         <label className="flex items-center gap-2 text-xs font-medium text-stone-700">
-          <input type="checkbox" checked={theme.animationEnabled} disabled={disabled} onChange={(event) => updateTheme("animationEnabled", event.target.checked)} className="h-4 w-4 accent-[#801428]" />
+          <input type="checkbox" checked={theme.animationEnabled} disabled={disabled} onChange={(event) => updateTheme("animationEnabled", event.target.checked)} className="h-4 w-4 accent-[#059669]" />
           Enable lightweight theme animations
         </label>
         <label className="text-xs font-medium text-stone-700">
@@ -403,7 +403,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
       >
         <header className="sticky top-0 z-10 flex items-start justify-between gap-4 border-b border-stone-200 bg-white/95 p-4 backdrop-blur sm:p-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
               Events &amp; themes
             </p>
             <h2 id="event-form-title" className="mt-1 font-display text-xl font-bold">
@@ -430,7 +430,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                   value={form.template_key}
                   onChange={(eventObject) => handleTemplateChange(eventObject.target.value)}
                   disabled={saving}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                 >
                   {templates.map((template) => (
                     <option key={template.key} value={template.key}>
@@ -447,7 +447,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                   value={form.name}
                   disabled={saving}
                   onChange={(eventObject) => updateField("name", eventObject.target.value)}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                 />
               </label>
               <label className="text-sm font-medium text-stone-700">
@@ -459,7 +459,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                   value={form.name_km}
                   disabled={saving}
                   onChange={(eventObject) => updateField("name_km", eventObject.target.value)}
-                  className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                  className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                 />
               </label>
               <label className="text-sm font-medium text-stone-700">
@@ -470,7 +470,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                   value={form.description}
                   disabled={saving}
                   onChange={(eventObject) => updateField("description", eventObject.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-stone-300 p-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                  className="mt-1.5 w-full rounded-xl border border-stone-300 p-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                 />
               </label>
               <label className="text-sm font-medium text-stone-700">
@@ -482,7 +482,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                   value={form.description_km}
                   disabled={saving}
                   onChange={(eventObject) => updateField("description_km", eventObject.target.value)}
-                  className="mt-1.5 w-full rounded-xl border border-stone-300 p-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                  className="mt-1.5 w-full rounded-xl border border-stone-300 p-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                 />
               </label>
             </section>
@@ -503,7 +503,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                     value={form.starts_at}
                     disabled={saving}
                     onChange={(eventObject) => updateField("starts_at", eventObject.target.value)}
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                   />
                 </label>
                 <label className="text-sm font-medium text-stone-700">
@@ -514,7 +514,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                     value={form.ends_at}
                     disabled={saving}
                     onChange={(eventObject) => updateField("ends_at", eventObject.target.value)}
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                   />
                 </label>
               </div>
@@ -532,7 +532,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                   checked={form.is_active}
                   disabled={saving}
                   onChange={(eventObject) => updateField("is_active", eventObject.target.checked)}
-                  className="h-4 w-4 accent-[#801428]"
+                  className="h-4 w-4 accent-[#059669]"
                 />
               </label>
               <p className="rounded-xl bg-blue-50 p-3 text-xs leading-5 text-blue-900">
@@ -599,7 +599,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                       onChange={(eventObject) => setProductSearch(eventObject.target.value)}
                       placeholder="Search published products"
                       disabled={saving}
-                      className="min-h-10 w-full rounded-xl border border-stone-300 pl-9 pr-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+                      className="min-h-10 w-full rounded-xl border border-stone-300 pl-9 pr-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
                     />
                   </div>
                   <div className="max-h-52 space-y-1 overflow-y-auto rounded-xl border border-stone-200 p-2">
@@ -626,7 +626,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
                                   ),
                             )
                           }
-                          className="h-4 w-4 accent-[#801428]"
+                          className="h-4 w-4 accent-[#059669]"
                         />
                         <span className="truncate text-sm text-stone-700">
                           {product.name}
@@ -677,7 +677,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
             )}
             <footer className="flex flex-wrap justify-end gap-3 border-t border-stone-200 pt-4">
               {onSaveTemplate && (
-                <button type="button" disabled={saving} onClick={() => onSaveTemplate(form)} className="mr-auto min-h-11 rounded-xl border border-[#801428]/30 px-4 text-sm font-semibold text-[#801428] hover:bg-[#801428]/5 disabled:opacity-50">Save as new template</button>
+                <button type="button" disabled={saving} onClick={() => onSaveTemplate(form)} className="mr-auto min-h-11 rounded-xl border border-[#059669]/30 px-4 text-sm font-semibold text-[#059669] hover:bg-[#059669]/5 disabled:opacity-50">Save as new template</button>
               )}
               <button
                 type="button"
@@ -690,7 +690,7 @@ function EventFormDialog({ event, initialTemplate = null, templates = EVENT_TEMP
               <button
                 type="submit"
                 disabled={saving}
-                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#801428] px-5 text-sm font-semibold text-white hover:bg-[#6B1021] disabled:cursor-wait disabled:opacity-60"
+                className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#059669] px-5 text-sm font-semibold text-white hover:bg-[#047857] disabled:cursor-wait disabled:opacity-60"
               >
                 {saving ? "Saving…" : event ? "Save changes" : "Create event"}
               </button>
@@ -713,7 +713,7 @@ function EventPreviewDialog({ event, onClose, onEdit }) {
       >
         <header className="mb-4 flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
               Event preview · {event.template_key}
             </p>
             <h2 id="event-preview-title" className="mt-1 font-display text-xl font-bold">
@@ -738,7 +738,7 @@ function EventPreviewDialog({ event, onClose, onEdit }) {
           <button type="button" onClick={onClose} className="min-h-10 rounded-xl border border-stone-300 px-4 text-sm font-medium text-stone-700">
             Close
           </button>
-          <button type="button" onClick={onEdit} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white">
+          <button type="button" onClick={onEdit} className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white">
             <Pencil className="h-4 w-4" />
             Edit event
           </button>
@@ -955,7 +955,7 @@ function AdminEventsPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
             Marketplace content
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
@@ -968,7 +968,7 @@ function AdminEventsPage() {
         <button
           type="button"
           onClick={() => setDialog({ type: "create", event: null })}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
         >
           <Plus className="h-4 w-4" />
           Create event
@@ -1024,14 +1024,14 @@ function AdminEventsPage() {
             onChange={(event) => setSearch(event.target.value)}
             aria-label="Search events"
             placeholder="Search events in English or Khmer"
-            className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+            className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
           />
         </div>
         <select
           value={statusFilter}
           onChange={(event) => setStatusFilter(event.target.value)}
           aria-label="Filter event status"
-          className="min-h-11 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#801428]"
+          className="min-h-11 rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-700 outline-none focus:border-[#059669]"
         >
           <option value="all">All statuses</option>
           <option value="live">Live</option>
@@ -1057,7 +1057,7 @@ function AdminEventsPage() {
           <button
             type="button"
             onClick={() => setDialog({ type: "create", event: null })}
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white"
           >
             <Plus className="h-4 w-4" />
             Create your first event
@@ -1127,7 +1127,7 @@ function AdminEventsPage() {
                           type="button"
                           disabled={busy}
                           onClick={() => void handleActivateNow(event)}
-                          className="min-h-9 rounded-lg border border-[#801428]/30 px-3 text-xs font-semibold text-[#801428] hover:bg-[#801428]/5 disabled:opacity-50"
+                          className="min-h-9 rounded-lg border border-[#059669]/30 px-3 text-xs font-semibold text-[#059669] hover:bg-[#059669]/5 disabled:opacity-50"
                         >
                           Activate now
                         </button>

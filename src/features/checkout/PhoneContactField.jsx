@@ -46,7 +46,7 @@ function PhoneContactField({ id, value, error, language = "en", onChange }) {
           type="button"
           onClick={handleRequestContact}
           disabled={isRequestingContact}
-          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#801428] dark:text-[#E598A5] hover:underline disabled:opacity-60 whitespace-nowrap"
+          className="inline-flex items-center gap-1 text-[11px] font-medium text-[#059669] dark:text-[#6EE7B7] hover:underline disabled:opacity-60 whitespace-nowrap"
         >
           <Phone className="w-3 h-3" />
           <span>
@@ -66,7 +66,7 @@ function PhoneContactField({ id, value, error, language = "en", onChange }) {
           value={value}
           onChange={(event) => handleChange(event.target.value)}
           placeholder={copy.orderCheckout.phonePlaceholder}
-          className="w-full min-h-[44px] pl-9 pr-9 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm font-mono-tabular text-stone-900 dark:text-stone-100 placeholder:font-sans placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+          className="w-full min-h-[44px] pl-9 pr-9 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm font-mono-tabular text-stone-900 dark:text-stone-100 placeholder:font-sans placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
         />
         {value && (
           <button

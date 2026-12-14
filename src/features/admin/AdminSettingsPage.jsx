@@ -28,7 +28,7 @@ function SettingsCard({ icon: Icon, title, description, children }) {
   return (
     <section className="rounded-2xl border border-stone-200 bg-white p-5 shadow-sm sm:p-6">
       <header className="mb-5 flex items-start gap-3">
-        <span className="rounded-xl bg-rose-50 p-2.5 text-[#801428]">
+        <span className="rounded-xl bg-emerald-50 p-2.5 text-[#059669]">
           <Icon className="h-5 w-5" />
         </span>
         <div>
@@ -66,7 +66,7 @@ function TextField({
         required={required}
         disabled={disabled}
         autoComplete={autoComplete}
-        className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100 disabled:bg-stone-100"
+        className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100 disabled:bg-stone-100"
       />
     </label>
   );
@@ -79,7 +79,7 @@ function SelectField({ label, value, onChange, options }) {
       <select
         value={value}
         onChange={(event) => onChange(event.target.value)}
-        className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+        className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
       >
         {options.map(({ value: optionValue, label: optionLabel }) => (
           <option value={optionValue} key={optionValue}>
@@ -104,7 +104,7 @@ function ToggleField({ label, description, checked, onChange }) {
         type="checkbox"
         checked={checked}
         onChange={(event) => onChange(event.target.checked)}
-        className="h-5 w-5 shrink-0 accent-[#801428]"
+        className="h-5 w-5 shrink-0 accent-[#059669]"
       />
     </label>
   );
@@ -448,7 +448,7 @@ function AdminSettingsPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+        <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
           Store configuration
         </p>
         <h1 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">
@@ -505,7 +505,7 @@ function AdminSettingsPage() {
                 }
                 maxLength={2000}
                 rows={3}
-                className="mt-1.5 w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm font-normal outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+                className="mt-1.5 w-full rounded-xl border border-stone-300 px-3 py-2.5 text-sm font-normal outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
               />
             </label>
             <TextField
@@ -710,7 +710,7 @@ function AdminSettingsPage() {
                 onChange={(event) => setProductSearch(event.target.value)}
                 placeholder="Search published products"
                 aria-label="Search published products"
-                className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-10 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+                className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-10 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
               />
               {productSearch && (
                 <button
@@ -739,7 +739,7 @@ function AdminSettingsPage() {
                       type="checkbox"
                       checked={selectedProductIds.includes(product.id)}
                       onChange={() => toggleFeaturedProduct(product.id)}
-                      className="h-4 w-4 accent-[#801428]"
+                      className="h-4 w-4 accent-[#059669]"
                     />
                     <span className="min-w-0 flex-1 truncate text-sm text-stone-800">
                       {product.name}
@@ -840,7 +840,7 @@ function AdminSettingsPage() {
           <button
             type="submit"
             disabled={settingsSaving}
-            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#801428] px-5 text-sm font-semibold text-white hover:bg-[#6B1021] disabled:opacity-50"
+            className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#059669] px-5 text-sm font-semibold text-white hover:bg-[#047857] disabled:opacity-50"
           >
             <Save className="h-4 w-4" />
             {settingsSaving ? "Saving settings…" : "Save marketplace settings"}
@@ -903,7 +903,7 @@ function AdminSettingsPage() {
 
           <form onSubmit={handlePasswordSave} className="space-y-4">
             <div className="flex items-center gap-2 text-sm font-semibold text-stone-800">
-              <KeyRound className="h-4 w-4 text-[#801428]" />
+              <KeyRound className="h-4 w-4 text-[#059669]" />
               Change password
             </div>
             <p className="text-xs leading-5 text-stone-500">

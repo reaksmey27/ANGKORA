@@ -30,7 +30,7 @@ function CartItemsList({ items, currencySettings, language, onUpdateQuantity }) 
               </div>
               <div className="min-w-0">
                 {item.brand && (
-                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#801428] dark:text-[#E598A5] truncate">
+                  <p className="text-[10px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7] truncate">
                     {item.brand}
                   </p>
                 )}
@@ -41,7 +41,7 @@ function CartItemsList({ items, currencySettings, language, onUpdateQuantity }) 
                   {typeof discount.finalPrice === "number" && (
                     <>
                       <span
-                        className={`font-semibold font-mono-tabular ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
+                        className={`font-semibold font-mono-tabular ${discount.hasDiscount ? "text-[#059669] dark:text-[#6EE7B7]" : "text-stone-900 dark:text-stone-100"}`}
                       >
                         {formatMarketplaceCurrency(
                           discount.finalPrice * item.quantity,

@@ -37,7 +37,7 @@ function createSelectedPinIcon() {
     iconAnchor: [18, 42],
     html: `<svg width="36" height="44" viewBox="0 0 36 44" fill="none" xmlns="http://www.w3.org/2000/svg" style="filter:drop-shadow(0 4px 8px rgba(0,0,0,0.3));cursor:grab;">
       <ellipse cx="18" cy="41.5" rx="6" ry="2.2" fill="rgba(0,0,0,0.22)"/>
-      <path d="M18 2C9.71573 2 3 8.71573 3 17C3 27.5 18 41 18 41C18 41 33 27.5 33 17C33 8.71573 26.2843 2 18 2Z" fill="#801428" stroke="#FFFFFF" stroke-width="2.5"/>
+      <path d="M18 2C9.71573 2 3 8.71573 3 17C3 27.5 18 41 18 41C18 41 33 27.5 33 17C33 8.71573 26.2843 2 18 2Z" fill="#059669" stroke="#FFFFFF" stroke-width="2.5"/>
       <circle cx="18" cy="17" r="5.5" fill="#FFFFFF"/>
     </svg>`,
   });
@@ -633,10 +633,10 @@ function LeafletMapModalContent({
                   }
                 }}
                 placeholder={copy.addressMap.searchPlaceholder}
-                className="w-full min-h-[44px] pl-10 pr-10 rounded-2xl bg-transparent text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                className="w-full min-h-[44px] pl-10 pr-10 rounded-2xl bg-transparent text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
               />
               {isSearching ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#801428] dark:text-[#E598A5] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                <Loader2 className="w-4 h-4 animate-spin text-[#059669] dark:text-[#6EE7B7] absolute right-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               ) : searchQuery.length > 0 ? (
                 <button
                   type="button"
@@ -657,7 +657,7 @@ function LeafletMapModalContent({
               <div className="mt-1.5 rounded-2xl bg-white/98 dark:bg-[#191816]/98 backdrop-blur-md border border-stone-200 dark:border-stone-700 shadow-xl overflow-hidden">
                 {isSearching && searchResults.length === 0 ? (
                   <div className="px-4 py-3 text-xs text-stone-500 dark:text-stone-400 flex items-center gap-2">
-                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#801428] dark:text-[#E598A5]" />
+                    <Loader2 className="w-3.5 h-3.5 animate-spin text-[#059669] dark:text-[#6EE7B7]" />
                     <span>{copy.addressMap.locatingAddress}</span>
                   </div>
                 ) : searchResults.length === 0 ? (
@@ -677,7 +677,7 @@ function LeafletMapModalContent({
                           onClick={() => handleSelectSearchResult(result)}
                           className="w-full px-4 py-2.5 text-left hover:bg-stone-50 dark:hover:bg-stone-800/80 flex items-start gap-2.5 transition-colors"
                         >
-                          <MapPin className="w-4 h-4 mt-0.5 text-[#801428] dark:text-[#E598A5] shrink-0" />
+                          <MapPin className="w-4 h-4 mt-0.5 text-[#059669] dark:text-[#6EE7B7] shrink-0" />
                           <div className="min-w-0">
                             <p className="text-xs font-semibold text-stone-900 dark:text-stone-100 truncate">
                               {result.title}
@@ -704,7 +704,7 @@ function LeafletMapModalContent({
             type="button"
             onClick={() => setMapMode("normal")}
             aria-pressed={mapMode === "normal"}
-            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "normal" ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
+            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "normal" ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
           >
             <MapIcon className="w-3.5 h-3.5 shrink-0" />
             <span>{copy.addressMap.normalMap}</span>
@@ -713,7 +713,7 @@ function LeafletMapModalContent({
             type="button"
             onClick={() => setMapMode("satellite")}
             aria-pressed={mapMode === "satellite"}
-            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "satellite" ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
+            className={`min-h-[36px] px-2.5 sm:px-3 rounded-lg text-xs font-medium inline-flex items-center gap-1.5 transition-colors whitespace-nowrap shrink-0 ${mapMode === "satellite" ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-700 dark:text-stone-200 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
           >
             <Satellite className="w-3.5 h-3.5 shrink-0" />
             <span>{copy.addressMap.satelliteMap}</span>
@@ -770,7 +770,7 @@ function LeafletMapModalContent({
         )}
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-start gap-3 min-w-0 flex-1">
-            <span className="w-9 h-9 rounded-xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 text-[#801428] dark:text-[#E598A5] flex items-center justify-center shrink-0 mt-0.5">
+            <span className="w-9 h-9 rounded-xl bg-[#059669]/10 dark:bg-[#047857]/20 text-[#059669] dark:text-[#6EE7B7] flex items-center justify-center shrink-0 mt-0.5">
               {isReverseGeocoding ? (
                 <Loader2 className="w-4 h-4 animate-spin" />
               ) : (
@@ -822,7 +822,7 @@ function LeafletMapModalContent({
               type="button"
               onClick={handleConfirm}
               disabled={!canConfirm || isReverseGeocoding}
-              className="min-h-[44px] flex-1 sm:flex-none px-5 rounded-xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-semibold transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(128,20,40,0.22)] disabled:opacity-50"
+              className="min-h-[44px] flex-1 sm:flex-none px-5 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-semibold transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(5,150,105,0.22)] disabled:opacity-50"
             >
               {copy.addressMap.confirmLocation}
             </button>

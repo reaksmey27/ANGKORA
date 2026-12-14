@@ -7,10 +7,10 @@ function CartTotals({ subtotalUsd, savingsUsd, currencySettings, language }) {
     <div className="space-y-1 pt-1">
       {savingsUsd > 0 && (
         <div className="flex items-center justify-between text-xs">
-          <span className="text-[#801428] dark:text-[#E598A5] font-medium">
+          <span className="text-[#059669] dark:text-[#6EE7B7] font-medium">
             Discount Savings
           </span>
-          <span className="font-mono-tabular font-semibold text-[#801428] dark:text-[#E598A5]">
+          <span className="font-mono-tabular font-semibold text-[#059669] dark:text-[#6EE7B7]">
             -{formatMarketplaceCurrency(
               savingsUsd,
               currencySettings,

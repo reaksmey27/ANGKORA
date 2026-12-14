@@ -65,7 +65,7 @@ function ReportStat({ label, value, detail, icon: Icon }) {
           </p>
           <p className="mt-2 text-xs leading-5 text-stone-500">{detail}</p>
         </div>
-        <span className="rounded-xl bg-rose-50 p-3 text-[#801428] print:hidden">
+        <span className="rounded-xl bg-emerald-50 p-3 text-[#059669] print:hidden">
           <Icon className="h-5 w-5" />
         </span>
       </div>
@@ -242,7 +242,7 @@ function AdminReportsPage() {
     <div className="space-y-6 print:space-y-4">
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
             Cambodia Deals analytics
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">
@@ -267,7 +267,7 @@ function AdminReportsPage() {
             type="button"
             onClick={handleExport}
             disabled={!reportData}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-3 text-sm font-semibold text-white hover:bg-[#6B1021] disabled:opacity-50"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-3 text-sm font-semibold text-white hover:bg-[#047857] disabled:opacity-50"
           >
             <Download className="h-4 w-4" />
             Export CSV
@@ -288,7 +288,7 @@ function AdminReportsPage() {
               id="admin-report-period"
               value={dateFilter}
               onChange={(event) => setDateFilter(event.target.value)}
-              className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-800 outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+                className="min-h-11 w-full rounded-xl border border-stone-300 bg-white px-3 text-sm text-stone-800 outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
             >
               {SALES_DATE_FILTERS.map((option) => (
                 <option key={option.value} value={option.value}>
@@ -305,7 +305,7 @@ function AdminReportsPage() {
                     value={customStart}
                     max={today}
                     onChange={(event) => setCustomStart(event.target.value)}
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
                   />
                 </label>
                 <label className="text-xs font-semibold text-stone-600">
@@ -315,7 +315,7 @@ function AdminReportsPage() {
                     value={customEnd}
                     max={today}
                     onChange={(event) => setCustomEnd(event.target.value)}
-                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+                    className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm font-normal text-stone-800 outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
                   />
                 </label>
               </div>
@@ -336,7 +336,7 @@ function AdminReportsPage() {
                 value={search}
                 onChange={(event) => setSearch(event.target.value)}
                 placeholder="Search products or categories"
-                className="min-h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-10 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-rose-100"
+                className="min-h-11 w-full rounded-xl border border-stone-300 bg-white pl-10 pr-10 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-emerald-100"
               />
               {search && (
                 <button

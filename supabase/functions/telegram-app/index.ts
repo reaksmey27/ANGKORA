@@ -412,7 +412,7 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
       : Number(settingsResult.data.khr_per_usd),
     defaultLanguage: settingsResult.data.default_language ?? "en",
     defaultTheme: settingsResult.data.default_theme ?? "light",
-    primaryColor: settingsResult.data.primary_color ?? "#801428",
+    primaryColor: settingsResult.data.primary_color ?? "#059669",
     secondaryColor: settingsResult.data.secondary_color ?? "#C29B61",
     backgroundColor: settingsResult.data.background_color ?? "#FAF9F7",
     appearanceSettings: settingsResult.data.appearance_settings ?? {},

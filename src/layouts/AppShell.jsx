@@ -103,7 +103,7 @@ function AppShell({
                 <button
                   type="button"
                   onClick={onQuickCheckout}
-                  className="flex-1 h-[52px] px-6 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white font-display text-sm sm:text-base font-semibold shadow-[0_6px_18px_rgba(128,20,40,0.24)] transition-colors whitespace-nowrap"
+                  className="flex-1 h-[52px] px-6 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white font-display text-sm sm:text-base font-semibold shadow-[0_6px_18px_rgba(5,150,105,0.24)] transition-colors whitespace-nowrap"
                 >
                   {copy.common.quickCheckout}
                 </button>
@@ -114,7 +114,7 @@ function AppShell({
                   className="relative w-[52px] h-[52px] rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-700/80 text-stone-900 dark:text-stone-100 hover:bg-stone-50 dark:hover:bg-stone-800 flex items-center justify-center shadow-[0_4px_14px_rgba(0,0,0,0.08)] transition-colors shrink-0"
                 >
                   <ShoppingCart className="w-5 h-5" />
-                  <span className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#801428] dark:bg-[#9E1C34] text-white text-xs font-mono-tabular font-semibold inline-flex items-center justify-center shadow-sm">
+                  <span className="absolute -top-1.5 -right-1.5 min-w-[22px] h-[22px] px-1.5 rounded-full bg-[#059669] dark:bg-[#047857] text-white text-xs font-mono-tabular font-semibold inline-flex items-center justify-center shadow-sm">
                     {cartCount}
                   </span>
                 </button>

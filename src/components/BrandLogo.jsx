@@ -38,7 +38,7 @@ function BrandLogo({
   }
   return (
     <span className="inline-flex items-center gap-2">
-      <span className="text-[#801428] dark:text-[#E598A5] inline-flex items-center justify-center">
+      <span className="text-[#059669] dark:text-[#6EE7B7] inline-flex items-center justify-center">
         {mark}
       </span>
       <span className="font-display text-[15px] sm:text-base font-semibold tracking-tight text-stone-900 dark:text-stone-100 whitespace-nowrap">

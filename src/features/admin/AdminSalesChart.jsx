@@ -30,7 +30,7 @@ function AdminSalesChart({ type, data, dataKey }) {
           <Line
             type="monotone"
             dataKey={dataKey}
-            stroke="#801428"
+            stroke="#059669"
             strokeWidth={2}
             dot={false}
           />
@@ -47,7 +47,7 @@ function AdminSalesChart({ type, data, dataKey }) {
           <Area
             type="monotone"
             dataKey={dataKey}
-            stroke="#801428"
+            stroke="#059669"
             fill="#fce7eb"
           />
         </AreaChart>
@@ -59,7 +59,7 @@ function AdminSalesChart({ type, data, dataKey }) {
     <ResponsiveContainer width="100%" height="100%">
       <BarChart data={data}>
         {axes}
-        <Bar dataKey={dataKey} fill="#801428" radius={[5, 5, 0, 0]} />
+        <Bar dataKey={dataKey} fill="#059669" radius={[5, 5, 0, 0]} />
       </BarChart>
     </ResponsiveContainer>
   );

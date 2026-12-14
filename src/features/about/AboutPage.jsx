@@ -16,7 +16,7 @@ function AboutPage({
   return (
     <div className="space-y-5">
       <section className="rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)]">
-        <div className="relative h-[190px] sm:h-[240px] w-full overflow-hidden bg-gradient-to-br from-[#801428] via-[#4a1420] to-[#191816]">
+        <div className="relative h-[190px] sm:h-[240px] w-full overflow-hidden bg-gradient-to-br from-[#059669] via-[#064e3b] to-[#191816]">
           <div
             aria-hidden="true"
             className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/25 to-transparent"
@@ -38,7 +38,7 @@ function AboutPage({
             <button
               type="button"
               onClick={onBrowseProducts}
-              className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-sm font-medium shadow-[0_6px_18px_rgba(128,20,40,0.22)] transition-colors whitespace-nowrap"
+              className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-sm font-medium shadow-[0_6px_18px_rgba(5,150,105,0.22)] transition-colors whitespace-nowrap"
             >
               {copy.about.browseProducts}
             </button>
@@ -54,7 +54,7 @@ function AboutPage({
       </section>
       <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <article className="p-5 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] space-y-2">
-          <Sparkles className="w-5 h-5 text-[#801428] dark:text-[#E598A5]" />
+          <Sparkles className="w-5 h-5 text-[#059669] dark:text-[#6EE7B7]" />
           <h3 className="font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
             {copy.about.ingredientsTitle}
           </h3>
@@ -63,7 +63,7 @@ function AboutPage({
           </p>
         </article>
         <article className="p-5 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] space-y-2">
-          <ShieldCheck className="w-5 h-5 text-[#801428] dark:text-[#E598A5]" />
+          <ShieldCheck className="w-5 h-5 text-[#059669] dark:text-[#6EE7B7]" />
           <h3 className="font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
             {copy.about.conciergeTitle}
           </h3>
@@ -72,7 +72,7 @@ function AboutPage({
           </p>
         </article>
         <article className="p-5 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] space-y-2">
-          <MapPin className="w-5 h-5 text-[#801428] dark:text-[#E598A5]" />
+          <MapPin className="w-5 h-5 text-[#059669] dark:text-[#6EE7B7]" />
           <h3 className="font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
             {copy.about.locationTitle}
           </h3>

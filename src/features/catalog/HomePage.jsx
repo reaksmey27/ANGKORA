@@ -252,11 +252,11 @@ function HomePage({
     </>
   );
   const carouselClassName =
-    "event-carousel-slide group relative isolate block h-[220px] w-full bg-gradient-to-br from-[#801428] via-[#4a1420] to-[#191816] text-left focus-visible:outline-2 focus-visible:outline-[#801428] sm:h-[300px] lg:h-[360px]";
+    "event-carousel-slide group relative isolate block h-[220px] w-full bg-gradient-to-br from-[#059669] via-[#064e3b] to-[#191816] text-left focus-visible:outline-2 focus-visible:outline-[#059669] sm:h-[300px] lg:h-[360px]";
   return (
     <div className="space-y-8">
       {(maintenanceMode || (heroNotice && heroNotice.trim().length > 0)) && (
-        <div className="px-4 py-3 rounded-2xl bg-white dark:bg-[#191816] border border-[#801428]/25 dark:border-[#9E1C34]/40 shadow-[0_4px_14px_rgba(0,0,0,0.05)] text-xs text-stone-800 dark:text-stone-200">
+        <div className="px-4 py-3 rounded-2xl bg-white dark:bg-[#191816] border border-[#059669]/25 dark:border-[#047857]/40 shadow-[0_4px_14px_rgba(0,0,0,0.05)] text-xs text-stone-800 dark:text-stone-200">
           {maintenanceMode
             ? "Concierge maintenance notice: browsing remains active while new inquiry reviews may take longer."
             : heroNotice}
@@ -312,7 +312,7 @@ function HomePage({
             <button
               type="button"
               onClick={() => onNavigate("products")}
-              className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-xs font-medium text-[#801428] dark:text-[#E598A5]"
+              className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-xs font-medium text-[#059669] dark:text-[#6EE7B7]"
             >
               {copy.common.viewAll}
             </button>
@@ -349,7 +349,7 @@ function HomePage({
           <button
             type="button"
             onClick={() => onNavigate("products")}
-            className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_2px_10px_rgba(0,0,0,0.05)] text-xs font-medium text-[#801428] dark:text-[#E598A5] hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors whitespace-nowrap shrink-0"
+            className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_2px_10px_rgba(0,0,0,0.05)] text-xs font-medium text-[#059669] dark:text-[#6EE7B7] hover:bg-stone-50 dark:hover:bg-stone-800 transition-colors whitespace-nowrap shrink-0"
           >
             {copy.common.viewAll}
           </button>
@@ -366,7 +366,7 @@ function HomePage({
                 <button
                   type="button"
                   onClick={() => onSelectProduct(item)}
-                  className="text-left flex-1 flex flex-col focus-visible:outline-2 focus-visible:outline-[#801428]"
+                  className="text-left flex-1 flex flex-col focus-visible:outline-2 focus-visible:outline-[#059669]"
                 >
                   <div className="relative aspect-[4/3] w-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
                     {item.imageUrl ? (
@@ -382,14 +382,14 @@ function HomePage({
                       )
                     )}
                     {discount.hasDiscount && (
-                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
+                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#059669] dark:bg-[#047857] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
                         {discount.discountPercent}% OFF
                       </span>
                     )}
                   </div>
                   <div className="px-3.5 pt-3 pb-1 w-full space-y-0.5">
                     {item.brand && (
-                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#801428] dark:text-[#E598A5] truncate">
+                      <p className="text-[10px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7] truncate">
                         {item.brand}
                       </p>
                     )}
@@ -403,7 +403,7 @@ function HomePage({
                     {typeof discount.finalPrice === "number" ? (
                       <>
                         <span
-                          className={`font-semibold ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
+                          className={`font-semibold ${discount.hasDiscount ? "text-[#059669] dark:text-[#6EE7B7]" : "text-stone-900 dark:text-stone-100"}`}
                         >
                           {formatMarketplaceCurrency(
                             discount.finalPrice,
@@ -434,7 +434,7 @@ function HomePage({
                     type="button"
                     onClick={() => onAddToCart(item)}
                     aria-label={`Add ${item.name} to cart`}
-                    className={`h-9 min-w-[38px] px-2.5 rounded-xl inline-flex items-center justify-center gap-1 text-xs font-mono-tabular font-semibold transition-all shrink-0 ${qty > 0 ? "bg-[#801428] text-white dark:bg-[#9E1C34] shadow-[0_4px_12px_rgba(128,20,40,0.22)]" : "bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-700/80 text-stone-800 dark:text-stone-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:bg-[#801428] hover:text-white hover:border-[#801428] dark:hover:bg-[#9E1C34] dark:hover:text-white dark:hover:border-[#9E1C34]"}`}
+                    className={`h-9 min-w-[38px] px-2.5 rounded-xl inline-flex items-center justify-center gap-1 text-xs font-mono-tabular font-semibold transition-all shrink-0 ${qty > 0 ? "bg-[#059669] text-white dark:bg-[#047857] shadow-[0_4px_12px_rgba(5,150,105,0.22)]" : "bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-700/80 text-stone-800 dark:text-stone-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:bg-[#059669] hover:text-white hover:border-[#059669] dark:hover:bg-[#047857] dark:hover:text-white dark:hover:border-[#047857]"}`}
                   >
                     {qty > 0 && <span>{qty}</span>}
                     <Plus className="w-4 h-4" />

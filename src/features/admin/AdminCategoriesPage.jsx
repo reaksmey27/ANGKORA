@@ -107,7 +107,7 @@ function CategoryFormDialog({ category, onClose, onSave }) {
       >
         <header className="sticky top-0 z-10 flex items-center justify-between border-b border-stone-200 bg-white px-5 py-4 sm:px-7">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
               Category management
             </p>
             <h2
@@ -149,7 +149,7 @@ function CategoryFormDialog({ category, onClose, onSave }) {
                 setForm((current) => ({ ...current, name: event.target.value }))
               }
               placeholder="e.g. Electronics"
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             />
           </label>
 
@@ -168,7 +168,7 @@ function CategoryFormDialog({ category, onClose, onSave }) {
                 }))
               }
               placeholder="ឈ្មោះប្រភេទជាភាសាខ្មែរ"
-              className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+              className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             />
           </label>
 
@@ -235,7 +235,7 @@ function CategoryFormDialog({ category, onClose, onSave }) {
                   }))
                 }
                 disabled={saving}
-                className="h-4 w-4 accent-[#801428]"
+                className="h-4 w-4 accent-[#059669]"
               />
             </label>
           )}
@@ -259,7 +259,7 @@ function CategoryFormDialog({ category, onClose, onSave }) {
             <button
               type="submit"
               disabled={saving}
-              className="min-h-11 rounded-xl bg-[#801428] px-5 text-sm font-semibold text-white hover:bg-[#6B1021] disabled:cursor-wait disabled:opacity-60"
+              className="min-h-11 rounded-xl bg-[#059669] px-5 text-sm font-semibold text-white hover:bg-[#047857] disabled:cursor-wait disabled:opacity-60"
             >
               {saving ? "Saving…" : category ? "Save changes" : "Create category"}
             </button>
@@ -281,7 +281,7 @@ function CategoryPreviewDialog({ category, onEdit, onClose }) {
       >
         <header className="flex items-start justify-between gap-4 p-5">
           <div>
-            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+            <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
               Marketplace preview
             </p>
             <h2
@@ -323,7 +323,7 @@ function CategoryPreviewDialog({ category, onEdit, onClose }) {
           <button
             type="button"
             onClick={onEdit}
-            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+            className="inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
           >
             <Pencil className="h-4 w-4" />
             Edit category
@@ -537,7 +537,7 @@ function AdminCategoriesPage() {
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">
+          <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
             Catalog management
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
@@ -550,7 +550,7 @@ function AdminCategoriesPage() {
         <button
           type="button"
           onClick={() => setDialog({ type: "create", category: null })}
-          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+          className="inline-flex min-h-11 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
         >
           <Plus className="h-4 w-4" />
           Add category
@@ -597,7 +597,7 @@ function AdminCategoriesPage() {
             onChange={(event) => setSearch(event.target.value)}
             aria-label="Search categories in English or Khmer"
             placeholder="Search English, Khmer, or URL"
-            className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-3 text-sm outline-none focus:border-[#801428] focus:ring-2 focus:ring-[#801428]/15"
+            className="min-h-11 w-full rounded-xl border border-stone-300 pl-10 pr-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
           />
         </div>
         <p className="text-sm text-stone-500">
@@ -609,7 +609,7 @@ function AdminCategoriesPage() {
           <button
             type="button"
             onClick={() => setSearch("")}
-            className="min-h-10 text-left text-sm font-medium text-[#801428] hover:underline sm:ml-auto"
+            className="min-h-10 text-left text-sm font-medium text-[#059669] hover:underline sm:ml-auto"
           >
             Clear search
           </button>
@@ -630,7 +630,7 @@ function AdminCategoriesPage() {
           <button
             type="button"
             onClick={() => setDialog({ type: "create", category: null })}
-            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white hover:bg-[#6B1021]"
+            className="mt-4 inline-flex min-h-10 items-center gap-2 rounded-xl bg-[#059669] px-4 text-sm font-semibold text-white hover:bg-[#047857]"
           >
             <Plus className="h-4 w-4" />
             Add first category
@@ -737,7 +737,7 @@ function AdminCategoriesPage() {
                         type="button"
                         onClick={() => setDialog({ type: "preview", category })}
                         aria-label={`Preview ${category.name}`}
-                        className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-[#801428]"
+                        className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-[#059669]"
                       >
                         <Eye className="h-4 w-4" />
                       </button>
@@ -745,7 +745,7 @@ function AdminCategoriesPage() {
                         type="button"
                         onClick={() => openEditDialog(category)}
                         aria-label={`Edit ${category.name}`}
-                        className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-[#801428]"
+                        className="rounded-lg p-2 text-stone-500 hover:bg-stone-100 hover:text-[#059669]"
                       >
                         <Pencil className="h-4 w-4" />
                       </button>

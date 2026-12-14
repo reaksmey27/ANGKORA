@@ -9,7 +9,7 @@ const DEFAULT_MARKETPLACE_SETTINGS = Object.freeze({
   khrPerUsd: null,
   defaultLanguage: "en",
   defaultTheme: "light",
-  primaryColor: "#801428",
+  primaryColor: "#059669",
   secondaryColor: "#C29B61",
   backgroundColor: "#FAF9F7",
   appearanceSettings: {
@@ -34,6 +34,12 @@ function normalizeMarketplaceSettings(settings = {}) {
     settings.homepageSections ?? settings.homepage_sections ?? {};
   const rawRate = settings.khrPerUsd ?? settings.khr_per_usd;
   const rate = rawRate == null ? null : Number(rawRate);
+  const savedPrimaryColor = settings.primaryColor ?? settings.primary_color;
+  const primaryColor =
+    typeof savedPrimaryColor === "string" &&
+    savedPrimaryColor.toUpperCase() === "#801428"
+      ? DEFAULT_MARKETPLACE_SETTINGS.primaryColor
+      : savedPrimaryColor ?? DEFAULT_MARKETPLACE_SETTINGS.primaryColor;
 
   return {
     ...DEFAULT_MARKETPLACE_SETTINGS,
@@ -67,10 +73,7 @@ function normalizeMarketplaceSettings(settings = {}) {
       settings.default_theme === "dark"
         ? "dark"
         : "light",
-    primaryColor:
-      settings.primaryColor ??
-      settings.primary_color ??
-      DEFAULT_MARKETPLACE_SETTINGS.primaryColor,
+    primaryColor,
     secondaryColor:
       settings.secondaryColor ??
       settings.secondary_color ??

@@ -285,7 +285,7 @@ function AccountPage({
               {copy.you.preferences}
             </h3>
             <p className="text-xs text-stone-500 dark:text-stone-400 inline-flex items-center gap-1.5">
-              <ShieldCheck className="w-3.5 h-3.5 text-[#801428] dark:text-[#E598A5]" />
+              <ShieldCheck className="w-3.5 h-3.5 text-[#059669] dark:text-[#6EE7B7]" />
               <span>
                 {telegramValidation.status === "verified"
                   ? "Telegram Verified"
@@ -309,7 +309,7 @@ function AccountPage({
                         theme: mode,
                       })
                     }
-                    className={`min-h-[40px] rounded-xl text-xs font-medium capitalize transition-colors whitespace-nowrap ${settings.theme === mode ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
+                    className={`min-h-[40px] rounded-xl text-xs font-medium capitalize transition-colors whitespace-nowrap ${settings.theme === mode ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
                     key={mode}
                   >
                     {mode}
@@ -329,7 +329,7 @@ function AccountPage({
                       language: "en",
                     })
                   }
-                  className={`min-h-[40px] rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${settings.language === "en" ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
+                  className={`min-h-[40px] rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${settings.language === "en" ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
                 >
                   English
                 </button>
@@ -340,7 +340,7 @@ function AccountPage({
                       language: "km",
                     })
                   }
-                  className={`min-h-[40px] rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${settings.language === "km" ? "bg-[#801428] dark:bg-[#9E1C34] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
+                  className={`min-h-[40px] rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${settings.language === "km" ? "bg-[#059669] dark:bg-[#047857] text-white shadow-xs" : "text-stone-600 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
                 >
                   ខ្មែរ (Khmer)
                 </button>
@@ -375,7 +375,7 @@ function AccountPage({
                       [toggle.key]: e.target.checked,
                     })
                   }
-                  className="w-5 h-5 accent-[#801428] dark:accent-[#9E1C34] rounded"
+                  className="w-5 h-5 accent-[#059669] dark:accent-[#047857] rounded"
                 />
               </label>
             ))}
@@ -458,7 +458,7 @@ function AccountPage({
                   id="support-topic"
                   value={topic}
                   onChange={(e) => setTopic(e.target.value)}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 >
                   <option value="Product Advice">Product Advice</option>
                   <option value="Order Inquiry">Order Inquiry</option>
@@ -484,7 +484,7 @@ function AccountPage({
                     setSupportSent(false);
                   }}
                   placeholder="Brief summary"
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 />
                 {supportErrors.subject && (
                   <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -508,7 +508,7 @@ function AccountPage({
                     setSupportSent(false);
                   }}
                   placeholder="How can we help?"
-                  className="w-full p-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full p-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 />
                 {supportErrors.message && (
                   <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -524,12 +524,12 @@ function AccountPage({
               <div className="flex items-center gap-3">
                 <button
                   type="submit"
-                  className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-sm font-medium transition-colors whitespace-nowrap shadow-[0_6px_18px_rgba(128,20,40,0.2)]"
+                  className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-sm font-medium transition-colors whitespace-nowrap shadow-[0_6px_18px_rgba(5,150,105,0.2)]"
                 >
                   {copy.you.sendMessage}
                 </button>
                 {supportSent && (
-                  <span className="text-xs font-medium text-[#801428] dark:text-[#E598A5]">
+                  <span className="text-xs font-medium text-[#059669] dark:text-[#6EE7B7]">
                     {copy.you.requestSent}
                   </span>
                 )}
@@ -596,7 +596,7 @@ function AccountPage({
                     setDisplayName(e.target.value);
                     setProfileSaved(false);
                   }}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 />
                 {profileErrors.displayName && (
                   <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -619,7 +619,7 @@ function AccountPage({
                     setUsername(e.target.value);
                     setProfileSaved(false);
                   }}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 />
               </div>
             </div>
@@ -639,7 +639,7 @@ function AccountPage({
                     setPhone(e.target.value);
                     setProfileSaved(false);
                   }}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 font-mono-tabular focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 font-mono-tabular focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 />
                 {profileErrors.phone && (
                   <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -662,19 +662,19 @@ function AccountPage({
                     setHairProfile(e.target.value);
                     setProfileSaved(false);
                   }}
-                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                  className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                 />
               </div>
             </div>
             <div className="pt-1 flex items-center gap-3">
               <button
                 type="submit"
-                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-sm font-medium transition-colors whitespace-nowrap shadow-[0_6px_18px_rgba(128,20,40,0.2)]"
+                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-sm font-medium transition-colors whitespace-nowrap shadow-[0_6px_18px_rgba(5,150,105,0.2)]"
               >
                 {copy.you.saveChanges}
               </button>
               {profileSaved && (
-                <span className="text-xs font-medium text-[#801428] dark:text-[#E598A5]">
+                <span className="text-xs font-medium text-[#059669] dark:text-[#6EE7B7]">
                   {copy.you.saved}
                 </span>
               )}
@@ -705,12 +705,12 @@ function AccountPage({
           <div className="p-3.5 rounded-xl bg-stone-50 dark:bg-stone-900/70 border border-stone-200/80 dark:border-stone-800 space-y-1">
             <div className="flex items-center justify-between gap-2">
               <span className="inline-flex items-center gap-1.5 text-[11px] font-semibold uppercase tracking-wider text-stone-500 dark:text-stone-400">
-                <MapPin className="w-3.5 h-3.5 text-[#801428] dark:text-[#E598A5]" />
+                <MapPin className="w-3.5 h-3.5 text-[#059669] dark:text-[#6EE7B7]" />
                 <span>{copy.you.currentAddress}</span>
               </span>
               {typeof profile.addressLat === "number" &&
                 typeof profile.addressLng === "number" && (
-                  <span className="text-[11px] font-medium text-[#801428] dark:text-[#E598A5]">
+                  <span className="text-[11px] font-medium text-[#059669] dark:text-[#6EE7B7]">
                     {copy.addressMap.selectedPin}
                   </span>
                 )}
@@ -778,18 +778,18 @@ function AccountPage({
                   setAddressSaved(false);
                 }}
                 placeholder={copy.addressMap.deliveryNotePlaceholder}
-                className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
               />
             </div>
             <div className="flex items-center gap-3">
               <button
                 type="submit"
-                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-sm font-medium transition-colors whitespace-nowrap shadow-[0_6px_18px_rgba(128,20,40,0.2)]"
+                className="min-h-[44px] px-5 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-sm font-medium transition-colors whitespace-nowrap shadow-[0_6px_18px_rgba(5,150,105,0.2)]"
               >
                 {copy.you.saveChanges}
               </button>
               {addressSaved && (
-                <span className="text-xs font-medium text-[#801428] dark:text-[#E598A5]">
+                <span className="text-xs font-medium text-[#059669] dark:text-[#6EE7B7]">
                   {copy.you.saved}
                 </span>
               )}
@@ -807,7 +807,7 @@ function AccountPage({
   return (
     <div className="space-y-6">
       <section className="rounded-3xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_8px_24px_rgba(0,0,0,0.06)] overflow-hidden">
-        <div className="p-5 sm:p-6 bg-gradient-to-br from-[#801428] via-[#6B1021] to-[#460915] text-white space-y-4">
+        <div className="p-5 sm:p-6 bg-gradient-to-br from-[#059669] via-[#047857] to-[#460915] text-white space-y-4">
           <div className="flex items-start justify-between gap-3">
             <button
               type="button"
@@ -889,11 +889,11 @@ function AccountPage({
               type="button"
               onClick={handleCopyId}
               disabled={!customerId}
-              className="mt-0.5 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-medium text-stone-900 dark:text-stone-100 hover:text-[#801428] dark:hover:text-[#E598A5] transition-colors"
+              className="mt-0.5 inline-flex items-center gap-1.5 font-mono-tabular text-xs font-medium text-stone-900 dark:text-stone-100 hover:text-[#059669] dark:hover:text-[#6EE7B7] transition-colors"
             >
               <span>{customerId || "—"}</span>
               {copiedId && (
-                <Check className="w-3.5 h-3.5 text-[#801428] dark:text-[#E598A5]" />
+                <Check className="w-3.5 h-3.5 text-[#059669] dark:text-[#6EE7B7]" />
               )}
             </button>
           </div>
@@ -933,10 +933,10 @@ function AccountPage({
         <button
           type="button"
           onClick={() => onOpenOrders?.()}
-          className="w-full p-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-[#801428]"
+          className="w-full p-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-[#059669]"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <span className="w-11 h-11 rounded-2xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 text-[#801428] dark:text-[#E598A5] flex items-center justify-center shrink-0">
+            <span className="w-11 h-11 rounded-2xl bg-[#059669]/10 dark:bg-[#047857]/20 text-[#059669] dark:text-[#6EE7B7] flex items-center justify-center shrink-0">
               <ShoppingBag className="w-5 h-5" />
             </span>
             <div className="min-w-0">
@@ -1014,10 +1014,10 @@ function AccountPage({
             </h3>
             <a
               href="/admin"
-              className="w-full p-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-[#801428]"
+              className="w-full p-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.05)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.08)] flex items-center justify-between gap-3 text-left transition-all focus-visible:outline-2 focus-visible:outline-[#059669]"
             >
               <span className="flex items-center gap-3.5 min-w-0">
-                <span className="w-11 h-11 rounded-2xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 text-[#801428] dark:text-[#E598A5] flex items-center justify-center shrink-0">
+                <span className="w-11 h-11 rounded-2xl bg-[#059669]/10 dark:bg-[#047857]/20 text-[#059669] dark:text-[#6EE7B7] flex items-center justify-center shrink-0">
                   <LayoutDashboard className="w-5 h-5" />
                 </span>
                 <span className="min-w-0">
@@ -1041,13 +1041,13 @@ function AccountPage({
         <button
           type="button"
           onClick={() => setLogoutOpen(true)}
-          className="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.04)] flex items-center justify-between gap-3 text-left hover:bg-rose-50/50 dark:hover:bg-[#9E1C34]/10 transition-colors"
+          className="w-full px-4 py-3.5 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.04)] flex items-center justify-between gap-3 text-left hover:bg-emerald-50/50 dark:hover:bg-[#047857]/10 transition-colors"
         >
           <div className="flex items-center gap-3.5 min-w-0">
-            <span className="w-10 h-10 rounded-xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 text-[#801428] dark:text-[#E598A5] flex items-center justify-center shrink-0">
+            <span className="w-10 h-10 rounded-xl bg-[#059669]/10 dark:bg-[#047857]/20 text-[#059669] dark:text-[#6EE7B7] flex items-center justify-center shrink-0">
               <LogOut className="w-[18px] h-[18px]" />
             </span>
-            <span className="font-display text-sm font-semibold text-[#801428] dark:text-[#E598A5]">
+            <span className="font-display text-sm font-semibold text-[#059669] dark:text-[#6EE7B7]">
               {copy.you.logout}
             </span>
           </div>
@@ -1125,7 +1125,7 @@ function AccountPage({
                   setLogoutOpen(false);
                   onLogout?.();
                 }}
-                className="min-h-[40px] px-4 rounded-xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-medium"
+                className="min-h-[40px] px-4 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium"
               >
                 {copy.you.logout}
               </button>

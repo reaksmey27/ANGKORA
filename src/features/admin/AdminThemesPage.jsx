@@ -66,7 +66,7 @@ function AdminThemesPage() {
   return (
     <div className="space-y-6">
       <header>
-        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#801428]">Customer storefront</p>
+        <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">Customer storefront</p>
         <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">Themes</h1>
         <p className="mt-2 text-sm leading-6 text-stone-600">Click a theme to instantly change the entire marketplace. Your choice is saved automatically.</p>
       </header>

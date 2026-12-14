@@ -153,7 +153,7 @@ function ProductDetailSheet({
             <p className="text-xs text-stone-500 dark:text-stone-400 font-mono-tabular">
               {product.brand && (
                 <>
-                  <span className="font-semibold uppercase tracking-wider text-[#801428] dark:text-[#E598A5] font-sans">
+                  <span className="font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7] font-sans">
                     {product.brand}
                   </span>
                   <span aria-hidden="true">{" \xB7 "}</span>
@@ -174,7 +174,7 @@ function ProductDetailSheet({
               </h2>
               {typeof discount.finalPrice === "number" && (
                 <div className="inline-flex items-baseline gap-1.5 shrink-0">
-                  <span className="text-base font-mono-tabular font-semibold text-[#801428] dark:text-[#E598A5]">
+                  <span className="text-base font-mono-tabular font-semibold text-[#059669] dark:text-[#6EE7B7]">
                     {formatMarketplaceCurrency(
                       discount.finalPrice,
                       currencySettings,
@@ -192,7 +192,7 @@ function ProductDetailSheet({
                       </span>
                     )}
                   {discount.hasDiscount && (
-                    <span className="event-promo-badge px-1.5 py-0.5 rounded-md bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold">
+                    <span className="event-promo-badge px-1.5 py-0.5 rounded-md bg-[#059669] dark:bg-[#047857] text-white text-[10px] font-mono-tabular font-semibold">
                       {discount.discountPercent}% OFF
                     </span>
                   )}
@@ -238,7 +238,7 @@ function ProductDetailSheet({
                   onClick={() => setSelectedImageUrl(imageUrl)}
                   className={`h-16 w-16 shrink-0 overflow-hidden rounded-xl border-2 ${
                     activeImageUrl === imageUrl
-                      ? "border-[#801428]"
+                      ? "border-[#059669]"
                       : "border-stone-200 dark:border-stone-700"
                   }`}
                 >
@@ -252,7 +252,7 @@ function ProductDetailSheet({
             </div>
           )}
           <div className="space-y-2">
-            <p className="text-xs font-medium text-[#801428] dark:text-[#E598A5]">
+            <p className="text-xs font-medium text-[#059669] dark:text-[#6EE7B7]">
               {product.ritualStep}
             </p>
             <p className="text-sm leading-relaxed text-stone-700 dark:text-stone-300">
@@ -268,7 +268,7 @@ function ProductDetailSheet({
             onClick={() => onAddToCart(product)}
             className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-white dark:bg-[#191816] hover:bg-stone-50 dark:hover:bg-stone-800 border border-stone-200/90 dark:border-stone-700/80 shadow-[0_4px_14px_rgba(0,0,0,0.06)] text-stone-900 dark:text-stone-100 text-sm font-medium inline-flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
           >
-            <Plus className="w-4 h-4 text-[#801428] dark:text-[#E598A5]" />
+            <Plus className="w-4 h-4 text-[#059669] dark:text-[#6EE7B7]" />
             <span>
               {cartQuantity > 0
                 ? `Add Another to Cart (${cartQuantity} in cart)`
@@ -284,9 +284,9 @@ function ProductDetailSheet({
               courier confirmation in Telegram.
             </p>
             {submittedOrder ? (
-              <div className="mt-4 p-4 rounded-xl bg-[#801428]/10 dark:bg-[#9E1C34]/20 border border-[#801428]/25 dark:border-[#9E1C34]/40 space-y-3">
+              <div className="mt-4 p-4 rounded-xl bg-[#059669]/10 dark:bg-[#047857]/20 border border-[#059669]/25 dark:border-[#047857]/40 space-y-3">
                 <div className="space-y-1">
-                  <p className="text-sm font-semibold text-[#801428] dark:text-[#F2B5C0]">
+                  <p className="text-sm font-semibold text-[#059669] dark:text-[#A7F3D0]">
                     {"Order "}
                     {submittedOrder.refCode}
                     {" logged"}
@@ -315,7 +315,7 @@ function ProductDetailSheet({
                         e.preventDefault();
                       }
                     }}
-                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{copy.orderCheckout.shareWithTelegram}</span>
@@ -350,7 +350,7 @@ function ProductDetailSheet({
                       max={20}
                       value={quantity}
                       onChange={(e) => setQuantity(Number(e.target.value))}
-                      className="w-28 min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 font-mono-tabular focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                      className="w-28 min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 font-mono-tabular focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                     />
                     {errors.quantity && (
                       <p className="mt-1 text-xs text-red-600 dark:text-red-400">
@@ -403,13 +403,13 @@ function ProductDetailSheet({
                     value={note}
                     onChange={(e) => setNote(e.target.value)}
                     placeholder={copy.orderCheckout.notePlaceholder}
-                    className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                    className="w-full min-h-[44px] px-3 rounded-xl bg-stone-50 dark:bg-stone-900 border border-stone-300 dark:border-stone-700 text-sm text-stone-900 dark:text-stone-100 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
                   />
                 </div>
                 <button
                   type="submit"
                   disabled={isSubmitting}
-                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white font-medium text-sm transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(128,20,40,0.2)]"
+                  className="w-full min-h-[46px] px-4 py-2.5 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white font-medium text-sm transition-colors whitespace-nowrap shadow-[0_4px_14px_rgba(5,150,105,0.2)]"
                 >
                   {isSubmitting ? "Submitting..." : "Submit Product Order"}
                 </button>

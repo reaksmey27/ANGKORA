@@ -67,7 +67,7 @@ function getStatusPresentation(status) {
     case "Confirmed":
       return {
         Icon: PackageCheck,
-        textClass: "text-[#801428] dark:text-[#E598A5]",
+        textClass: "text-[#059669] dark:text-[#6EE7B7]",
       };
     case "Completed":
       return {
@@ -85,7 +85,7 @@ function ActivityCategoryIcon({ category }) {
   switch (category) {
     case "inquiry":
       return (
-        <ShoppingBag className="w-4 h-4 text-[#801428] dark:text-[#E598A5]" />
+        <ShoppingBag className="w-4 h-4 text-[#059669] dark:text-[#6EE7B7]" />
       );
     case "profile":
       return <User className="w-4 h-4 text-stone-600 dark:text-stone-300" />;
@@ -193,7 +193,7 @@ function ActivityHistoryPage({
                 onChange={(e) => setSearchQuery(e.target.value)}
                 aria-label="Search inquiry history"
                 placeholder={copy.orders.searchPlaceholder}
-                className="w-full min-h-[44px] pl-10 pr-10 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+                className="w-full min-h-[44px] pl-10 pr-10 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
               />
               {searchQuery && (
                 <button
@@ -224,7 +224,7 @@ function ActivityHistoryPage({
                     role="tab"
                     aria-selected={active}
                     onClick={() => setStatusFilter(st)}
-                    className={`min-h-[42px] pb-2.5 border-b-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${active ? "border-[#801428] text-[#801428] dark:border-[#E598A5] dark:text-[#E598A5]" : "border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
+                    className={`min-h-[42px] pb-2.5 border-b-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 inline-flex items-center gap-1.5 ${active ? "border-[#059669] text-[#059669] dark:border-[#6EE7B7] dark:text-[#6EE7B7]" : "border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
                     key={st}
                   >
                     <span>{label}</span>
@@ -267,7 +267,7 @@ function ActivityHistoryPage({
                   <button
                     type="button"
                     onClick={onBrowseProducts}
-                    className="min-h-[40px] px-5 py-2 rounded-xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-medium transition-colors whitespace-nowrap"
+                    className="min-h-[40px] px-5 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium transition-colors whitespace-nowrap"
                   >
                     {copy.orders.browseProducts}
                   </button>
@@ -357,7 +357,7 @@ function ActivityHistoryPage({
                                   onClick={() =>
                                     onSelectProduct(matchedProduct)
                                   }
-                                  className="mt-0.5 text-left font-display text-sm sm:text-base font-semibold text-stone-900 dark:text-stone-100 hover:text-[#801428] dark:hover:text-[#E598A5] transition-colors line-clamp-2"
+                                  className="mt-0.5 text-left font-display text-sm sm:text-base font-semibold text-stone-900 dark:text-stone-100 hover:text-[#059669] dark:hover:text-[#6EE7B7] transition-colors line-clamp-2"
                                 >
                                   {inq.productName}
                                 </button>
@@ -412,7 +412,7 @@ function ActivityHistoryPage({
                                 onClick={() =>
                                   onUpdateInquiryStatus(inq.id, "Completed")
                                 }
-                                className="min-h-[40px] px-4 py-1.5 rounded-xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                                className="min-h-[40px] px-4 py-1.5 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                               >
                                 <Check className="w-3.5 h-3.5" />
                                 <span>{copy.orders.markReceived}</span>
@@ -440,7 +440,7 @@ function ActivityHistoryPage({
                                 e.preventDefault();
                               }
                             }}
-                            className="min-h-[36px] px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-[#801428]/50 hover:text-[#801428] dark:hover:text-[#E598A5] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
+                            className="min-h-[36px] px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-[#059669]/50 hover:text-[#059669] dark:hover:text-[#6EE7B7] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
                           >
                             <Send className="w-3.5 h-3.5" />
                             <span>{copy.orderCheckout.shareWithTelegram}</span>
@@ -449,7 +449,7 @@ function ActivityHistoryPage({
                             <button
                               type="button"
                               onClick={() => onSelectProduct(matchedProduct)}
-                              className="min-h-[36px] px-2.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-[#801428] dark:hover:text-[#E598A5] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
+                              className="min-h-[36px] px-2.5 rounded-lg text-xs font-medium text-stone-600 dark:text-stone-300 hover:text-[#059669] dark:hover:text-[#6EE7B7] inline-flex items-center gap-1 whitespace-nowrap transition-colors"
                             >
                               <span>{copy.orders.viewItem}</span>
                               <ArrowUpRight className="w-3.5 h-3.5" />
@@ -496,7 +496,7 @@ function ActivityHistoryPage({
                   role="tab"
                   aria-selected={active}
                   onClick={() => setActivityFilter(cat.id)}
-                  className={`min-h-[42px] pb-2.5 border-b-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${active ? "border-[#801428] text-[#801428] dark:border-[#E598A5] dark:text-[#E598A5]" : "border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
+                  className={`min-h-[42px] pb-2.5 border-b-2 text-xs font-medium transition-colors whitespace-nowrap shrink-0 ${active ? "border-[#059669] text-[#059669] dark:border-[#6EE7B7] dark:text-[#6EE7B7]" : "border-transparent text-stone-500 dark:text-stone-400 hover:text-stone-900 dark:hover:text-stone-200"}`}
                   key={cat.id}
                 >
                   {cat.label}

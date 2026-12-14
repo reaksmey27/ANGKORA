@@ -70,7 +70,7 @@ function SearchPage({
             onChange={(e) => setQuery(e.target.value)}
             aria-label="Search Malis products and ingredients"
             placeholder={copy.search.placeholder}
-            className="w-full min-h-[46px] pl-10 pr-10 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#801428] dark:focus:ring-[#9E1C34]"
+            className="w-full min-h-[46px] pl-10 pr-10 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
           />
           {query && (
             <button
@@ -91,7 +91,7 @@ function SearchPage({
                 type="button"
                 aria-pressed={active}
                 onClick={() => setSelectedCategory(cat.id)}
-                className={`inline-flex min-h-[38px] items-center gap-1.5 px-3.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${active ? "bg-[#801428] border-[#801428] text-white dark:bg-[#9E1C34] dark:border-[#9E1C34] shadow-xs" : "bg-stone-50 dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
+                className={`inline-flex min-h-[38px] items-center gap-1.5 px-3.5 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${active ? "bg-[#059669] border-[#059669] text-white dark:bg-[#047857] dark:border-[#047857] shadow-xs" : "bg-stone-50 dark:bg-stone-900 border-stone-200/80 dark:border-stone-800 text-stone-600 dark:text-stone-300 hover:bg-stone-100 dark:hover:bg-stone-800"}`}
                 key={cat.id}
               >
                 {cat.imageUrl && (
@@ -118,7 +118,7 @@ function SearchPage({
                 <button
                   type="button"
                   onClick={() => setQuery(isSelected ? "" : term)}
-                  className={`min-h-[32px] px-3 rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${isSelected ? "bg-[#801428] text-white dark:bg-[#9E1C34]" : "bg-stone-100/80 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:bg-stone-200/80 dark:hover:bg-stone-700/80"}`}
+                  className={`min-h-[32px] px-3 rounded-xl text-xs font-medium transition-colors whitespace-nowrap ${isSelected ? "bg-[#059669] text-white dark:bg-[#047857]" : "bg-stone-100/80 dark:bg-stone-800/80 text-stone-700 dark:text-stone-300 hover:bg-stone-200/80 dark:hover:bg-stone-700/80"}`}
                   key={term}
                 >
                   {term}
@@ -141,7 +141,7 @@ function SearchPage({
               setQuery("");
               setSelectedCategory("all");
             }}
-            className="text-xs font-medium text-[#801428] dark:text-[#E598A5] hover:underline"
+            className="text-xs font-medium text-[#059669] dark:text-[#6EE7B7] hover:underline"
           >
             {copy.common.resetFilters}
           </button>
@@ -166,7 +166,7 @@ function SearchPage({
                 setQuery("");
                 setSelectedCategory("all");
               }}
-              className="min-h-[44px] px-5 py-2 rounded-2xl bg-[#801428] hover:bg-[#6B1021] dark:bg-[#9E1C34] dark:hover:bg-[#85162B] text-white text-xs font-medium shadow-[0_4px_14px_rgba(128,20,40,0.2)] transition-colors"
+              className="min-h-[44px] px-5 py-2 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium shadow-[0_4px_14px_rgba(5,150,105,0.2)] transition-colors"
             >
               {copy.common.showAllProducts}
             </button>
@@ -185,7 +185,7 @@ function SearchPage({
                 <button
                   type="button"
                   onClick={() => onSelectProduct(item)}
-                  className="text-left flex-1 flex flex-col focus-visible:outline-2 focus-visible:outline-[#801428]"
+                  className="text-left flex-1 flex flex-col focus-visible:outline-2 focus-visible:outline-[#059669]"
                 >
                   <div className="relative aspect-[4/3] w-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
                     {item.imageUrl ? (
@@ -201,14 +201,14 @@ function SearchPage({
                       )
                     )}
                     {discount.hasDiscount && (
-                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#801428] dark:bg-[#9E1C34] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
+                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#059669] dark:bg-[#047857] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
                         {discount.discountPercent}% OFF
                       </span>
                     )}
                   </div>
                   <div className="px-4 pt-3.5 pb-1 space-y-1 w-full">
                     {item.brand && (
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#801428] dark:text-[#E598A5]">
+                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7]">
                         {item.brand}
                       </p>
                     )}
@@ -225,7 +225,7 @@ function SearchPage({
                     {typeof discount.finalPrice === "number" && (
                       <>
                         <span
-                          className={`font-semibold ${discount.hasDiscount ? "text-[#801428] dark:text-[#E598A5]" : "text-stone-900 dark:text-stone-100"}`}
+                          className={`font-semibold ${discount.hasDiscount ? "text-[#059669] dark:text-[#6EE7B7]" : "text-stone-900 dark:text-stone-100"}`}
                         >
                           {formatMarketplaceCurrency(
                             discount.finalPrice,
@@ -256,7 +256,7 @@ function SearchPage({
                     type="button"
                     onClick={() => onAddToCart(item)}
                     aria-label={`Add ${item.name} to cart`}
-                    className={`h-9 min-w-[38px] px-2.5 rounded-xl inline-flex items-center justify-center gap-1 text-xs font-mono-tabular font-semibold transition-all shrink-0 ${qty > 0 ? "bg-[#801428] text-white dark:bg-[#9E1C34] shadow-[0_4px_12px_rgba(128,20,40,0.22)]" : "bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-700/80 text-stone-800 dark:text-stone-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:bg-[#801428] hover:text-white hover:border-[#801428] dark:hover:bg-[#9E1C34] dark:hover:text-white dark:hover:border-[#9E1C34]"}`}
+                    className={`h-9 min-w-[38px] px-2.5 rounded-xl inline-flex items-center justify-center gap-1 text-xs font-mono-tabular font-semibold transition-all shrink-0 ${qty > 0 ? "bg-[#059669] text-white dark:bg-[#047857] shadow-[0_4px_12px_rgba(5,150,105,0.22)]" : "bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-700/80 text-stone-800 dark:text-stone-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:bg-[#059669] hover:text-white hover:border-[#059669] dark:hover:bg-[#047857] dark:hover:text-white dark:hover:border-[#047857]"}`}
                   >
                     {qty > 0 && <span>{qty}</span>}
                     <Plus className="w-4 h-4" />

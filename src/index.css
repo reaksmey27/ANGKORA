@@ -3,7 +3,7 @@
 
 @layer base {
   :root {
-    --tg-accent: #801428;
+    --tg-accent: #059669;
     --tg-champagne: #c29b61;
     font-family:
       "Inter",
@@ -265,19 +265,19 @@ html[data-event-theme="active"]
   background-color: var(--event-surface) !important;
 }
 
-html[data-event-theme="active"] .event-marketplace-root [class~="bg-[#801428]"],
+html[data-event-theme="active"] .event-marketplace-root [class~="bg-[#059669]"],
 html[data-event-theme="active"]
   .event-marketplace-root
-  [class~="dark:bg-[#9E1C34]"] {
+  [class~="dark:bg-[#047857]"] {
   background-color: var(--event-primary) !important;
 }
 
 html[data-event-theme="active"]
   .event-marketplace-root
-  [class~="hover:bg-[#6B1021]"]:hover,
+  [class~="hover:bg-[#047857]"]:hover,
 html[data-event-theme="active"]
   .event-marketplace-root
-  [class~="dark:hover:bg-[#85162B]"]:hover {
+  [class~="dark:hover:bg-[#065f46]"]:hover {
   background-color: color-mix(
     in srgb,
     var(--event-primary) 82%,
@@ -287,16 +287,16 @@ html[data-event-theme="active"]
 
 html[data-event-theme="active"]
   .event-marketplace-root
-  [class~="text-[#801428]"],
+  [class~="text-[#059669]"],
 html[data-event-theme="active"]
   .event-marketplace-root
-  [class~="dark:text-[#9E1C34]"] {
+  [class~="dark:text-[#047857]"] {
   color: var(--event-primary) !important;
 }
 
 html[data-event-theme="active"]
   .event-marketplace-root
-  [class~="dark:text-[#E598A5]"] {
+  [class~="dark:text-[#6EE7B7]"] {
   color: color-mix(in srgb, var(--event-primary) 68%, white) !important;
 }
 
@@ -786,28 +786,28 @@ html[data-marketplace-theme="default"]:not([data-event-theme="active"])
 
 html[data-marketplace-theme="default"]:not([data-event-theme="active"])
   .event-marketplace-root
-  [class~="bg-[#801428]"],
+  [class~="bg-[#059669]"],
 html[data-marketplace-theme="default"]:not([data-event-theme="active"])
   .event-marketplace-root
-  [class~="dark:bg-[#9E1C34]"] {
+  [class~="dark:bg-[#047857]"] {
   background-color: var(--marketplace-primary) !important;
 }
 
 html[data-marketplace-theme="default"]:not([data-event-theme="active"])
   .event-marketplace-root
-  [class~="text-[#801428]"] {
+  [class~="text-[#059669]"] {
   color: var(--marketplace-primary) !important;
 }
 
 html[data-marketplace-theme="default"]:not([data-event-theme="active"])
   .event-marketplace-root
-  [class~="dark:text-[#E598A5]"] {
+  [class~="dark:text-[#6EE7B7]"] {
   color: color-mix(in srgb, var(--marketplace-primary) 62%, white) !important;
 }
 
 html[data-marketplace-theme="default"]:not([data-event-theme="active"])
   .event-marketplace-root
-  [class~="border-[#801428]"] {
+  [class~="border-[#059669]"] {
   border-color: var(--marketplace-primary) !important;
 }
 
@@ -1209,29 +1209,29 @@ html[data-marketplace-theme="black-friday"]
 }
 html[data-marketplace-theme="black-friday"]
   .event-marketplace-root
-  button[class*="bg-[#801428]"],
+  button[class*="bg-[#059669]"],
 html[data-marketplace-theme="black-friday"]
   .event-marketplace-root
-  button[class*="bg-[#9E1C34]"] {
+  button[class*="bg-[#047857]"] {
   box-shadow: 0 3px 14px rgb(234 179 8 / 28%);
 }
 
 html[data-marketplace-theme="christmas"]
   .event-marketplace-root
-  button[class*="bg-[#801428]"],
+  button[class*="bg-[#059669]"],
 html[data-marketplace-theme="christmas"]
   .event-marketplace-root
-  button[class*="bg-[#9E1C34]"] {
+  button[class*="bg-[#047857]"] {
   box-shadow:
     0 3px 14px rgb(21 128 61 / 20%),
     0 0 0 1px rgb(255 255 255 / 25%);
 }
 html[data-marketplace-theme="valentines-day"]
   .event-marketplace-root
-  button[class*="bg-[#801428]"],
+  button[class*="bg-[#059669]"],
 html[data-marketplace-theme="valentines-day"]
   .event-marketplace-root
-  button[class*="bg-[#9E1C34]"] {
+  button[class*="bg-[#047857]"] {
   box-shadow: 0 3px 14px rgb(190 18 60 / 20%);
 }
 html[data-marketplace-theme="womens-day"] .event-marketplace-root {
