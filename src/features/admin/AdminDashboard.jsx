@@ -228,7 +228,7 @@ function AdminDashboardLayout() {
           sidebarCollapsed ? "lg:pl-24" : "lg:pl-72"
         } print:pl-0`}
       >
-        <header className="sticky top-0 z-20 flex h-16 items-center gap-3 border-b border-sky-100/70 bg-[#EDF5FA]/90 px-4 backdrop-blur sm:px-6 print:hidden">
+        <header className="sticky top-3 z-20 mx-3 mt-3 flex h-14 items-center gap-3 rounded-2xl border border-white/90 bg-white/95 px-3 shadow-[0_6px_24px_rgba(34,74,104,0.06)] backdrop-blur sm:mx-6 sm:px-5 print:hidden">
           <button
             type="button"
             aria-label="Open admin navigation"
