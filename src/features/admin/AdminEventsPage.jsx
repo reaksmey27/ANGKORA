@@ -1,5 +1,4 @@
 import { useEffect, useMemo, useState } from "react";
-import { useSearchParams } from "react-router-dom";
 import {
   CalendarDays,
   Copy,
@@ -790,7 +789,6 @@ function EventSkeleton() {
 }
 
 function AdminEventsPage() {
-  const [searchParams, setSearchParams] = useSearchParams();
   const [events, setEvents] = useState([]);
   const [products, setProducts] = useState([]);
   const [search, setSearch] = useState("");
@@ -802,8 +800,6 @@ function AdminEventsPage() {
   const [busyEventId, setBusyEventId] = useState("");
   const [deleting, setDeleting] = useState(false);
   const [reloadKey, setReloadKey] = useState(0);
-  const [previewTemplate, setPreviewTemplate] = useState(null);
-  const [activatingTemplate, setActivatingTemplate] = useState("");
   const [templates, setTemplates] = useState(EVENT_TEMPLATES.filter((template) => template.key !== "custom"));
 
   useEffect(() => {
@@ -828,16 +824,6 @@ function AdminEventsPage() {
       active = false;
     };
   }, [reloadKey]);
-
-  useEffect(() => {
-    const templateKey = searchParams.get("chooseTemplate");
-    if (!templateKey) return;
-    const template = templates.find((item) => item.key === templateKey);
-    if (!template) return;
-    setPreviewTemplate(null);
-    setDialog({ type: "create", event: null, templateKey: template });
-    setSearchParams({}, { replace: true });
-  }, [searchParams, setSearchParams, templates]);
 
   const filteredEvents = useMemo(() => {
     const searched = filterAdminEvents(events, search);
@@ -884,46 +870,6 @@ function AdminEventsPage() {
       setNotice({ type: "success", message: `${saved.name} saved as a reusable theme template.` });
     } catch (saveError) {
       setError(saveError.message || "Unable to save theme template.");
-    }
-  };
-
-  const duplicateTemplate = async (template) => {
-    try {
-      const saved = await saveAdminThemeTemplate(adminSupabase, template, { asNew: true });
-      setTemplates((current) => [...current, saved].sort((a, b) => a.name.localeCompare(b.name)));
-      setNotice({ type: "success", message: `${saved.name} duplicated as a reusable template.` });
-    } catch (saveError) {
-      setError(saveError.message || "Unable to duplicate theme template.");
-    }
-  };
-
-  const activateTemplate = async (template) => {
-    if (!window.confirm(`Activate ${template.name} theme on the customer marketplace for the next 24 hours?`)) return;
-    setActivatingTemplate(template.key);
-    setError("");
-    setNotice(null);
-    const startsAt = new Date();
-    const endsAt = new Date(startsAt.getTime() + 24 * 60 * 60 * 1000);
-    try {
-      await createAdminEvent(adminSupabase, {
-        template_key: template.key,
-        name: template.name,
-        name_km: template.nameKm,
-        description: template.description,
-        description_km: template.descriptionKm,
-        starts_at: startsAt.toISOString(),
-        ends_at: endsAt.toISOString(),
-        is_active: true,
-        selected_product_ids: [],
-        theme_settings: template.theme,
-      });
-      setNotice({ type: "success", message: `${template.name} theme is live until ${formatEventDate(endsAt)}.` });
-      setPreviewTemplate(null);
-      setReloadKey((key) => key + 1);
-    } catch (activationError) {
-      setError(activationError.message || "Unable to activate this theme.");
-    } finally {
-      setActivatingTemplate("");
     }
   };
 
@@ -1005,13 +951,6 @@ function AdminEventsPage() {
   };
 
   const openEdit = (event) => setDialog({ type: "edit", event });
-  const chooseTemplate = (template) => {
-    setError("");
-    setPreviewTemplate(null);
-    setDialog({ type: "create", event: null, templateKey: template });
-    setSearchParams({ chooseTemplate: template.key });
-  };
-
   return (
     <div className="space-y-6">
       <header className="flex flex-wrap items-end justify-between gap-4">
@@ -1020,10 +959,10 @@ function AdminEventsPage() {
             Marketplace content
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold sm:text-3xl">
-            Events &amp; Themes
+            Events
           </h1>
           <p className="mt-2 max-w-2xl text-sm leading-6 text-stone-600">
-            Schedule Cambodian festivals and promotions with one reusable theme system, live preview, and automatically timed activation.
+            Manage marketplace events and promotions.
           </p>
         </div>
         <button
@@ -1054,40 +993,6 @@ function AdminEventsPage() {
           </p>
         </div>
       </div>
-
-      <section aria-labelledby="theme-library-title" className="space-y-4">
-        <div>
-          <h2 id="theme-library-title" className="font-display text-xl font-bold text-stone-900">Event theme library</h2>
-          <p className="mt-1 text-sm text-stone-600">Preview a ready-made customer storefront theme, customize it as a scheduled event, or activate it now for 24 hours.</p>
-        </div>
-        <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-          {templates.map((template) => (
-            <article key={template.key} className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-              <div className="h-3" style={{ background: `linear-gradient(90deg, ${template.theme.primaryColor}, ${template.theme.secondaryColor})` }} />
-              <div className="space-y-3 p-4">
-                <div className="flex items-start justify-between gap-3">
-                  <div>
-                    <h3 className="font-semibold text-stone-900">{template.name}</h3>
-                    <p lang="km" className="mt-0.5 text-xs text-stone-500">{template.nameKm}</p>
-                  </div>
-                  <span className="rounded-full bg-stone-100 px-2.5 py-1 text-[10px] font-semibold text-stone-600">Ready</span>
-                </div>
-                <p className="min-h-10 text-xs leading-5 text-stone-600">{template.description}</p>
-                <div className="flex items-center gap-2" aria-label="Theme colors">
-                  {[template.theme.primaryColor, template.theme.secondaryColor, template.theme.backgroundColor].map((color) => <span key={color} title={color} className="h-5 w-5 rounded-full border border-black/10" style={{ backgroundColor: color }} />)}
-                  <span className="ml-1 text-[11px] text-stone-500">{template.theme.decoration} · {template.theme.buttonStyle}</span>
-                </div>
-                <div className="flex flex-wrap gap-2 border-t border-stone-100 pt-3">
-                  <button type="button" onClick={() => setPreviewTemplate(template)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Eye className="h-3.5 w-3.5" />Preview</button>
-                  <button type="button" onClick={() => chooseTemplate(template)} aria-label={`Choose ${template.name} theme`} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Pencil className="h-3.5 w-3.5" />Choose &amp; customize</button>
-                  <button type="button" onClick={() => void duplicateTemplate(template)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg border border-stone-300 px-3 text-xs font-semibold text-stone-700"><Copy className="h-3.5 w-3.5" />Duplicate</button>
-                  <button type="button" disabled={Boolean(activatingTemplate)} onClick={() => void activateTemplate(template)} className="inline-flex min-h-9 items-center gap-1.5 rounded-lg bg-[#801428] px-3 text-xs font-semibold text-white disabled:opacity-50"><Power className="h-3.5 w-3.5" />{activatingTemplate === template.key ? "Activating…" : "Activate"}</button>
-                </div>
-              </div>
-            </article>
-          ))}
-        </div>
-      </section>
 
       {notice && (
         <p
@@ -1253,15 +1158,6 @@ function AdminEventsPage() {
           onSave={handleSave}
           onSaveTemplate={handleSaveTemplate}
         />
-      )}
-      {previewTemplate && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/55 p-3 sm:p-6">
-          <section role="dialog" aria-modal="true" aria-labelledby="library-preview-title" className="max-h-[92vh] w-full max-w-2xl overflow-y-auto rounded-2xl bg-white p-5 shadow-2xl">
-            <header className="mb-4 flex items-start justify-between gap-4"><div><p className="text-xs font-semibold uppercase tracking-wider text-[#801428]">Theme template preview</p><h2 id="library-preview-title" className="mt-1 font-display text-xl font-bold">{previewTemplate.name}</h2></div><button type="button" aria-label="Close preview" onClick={() => setPreviewTemplate(null)} className="rounded-lg p-2 text-stone-500 hover:bg-stone-100"><X className="h-5 w-5" /></button></header>
-            <EventThemePreview theme={previewTemplate.theme} name={previewTemplate.name} description={previewTemplate.description} />
-            <div className="mt-4 flex justify-end gap-2"><button type="button" onClick={() => chooseTemplate(previewTemplate)} className="min-h-10 rounded-xl border border-stone-300 px-4 text-sm font-semibold">Choose this template</button><button type="button" disabled={Boolean(activatingTemplate)} onClick={() => void activateTemplate(previewTemplate)} className="min-h-10 rounded-xl bg-[#801428] px-4 text-sm font-semibold text-white">Activate theme</button></div>
-          </section>
-        </div>
       )}
       {dialog?.type === "edit" && (
         <EventFormDialog
