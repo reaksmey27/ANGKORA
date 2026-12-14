@@ -354,40 +354,76 @@ function DashboardSkeleton({ className = "" }) {
   );
 }
 
-function OverviewStatCard({ label, value, description, icon: Icon, loading }) {
+function OverviewStatCard({ label, value, description, icon: Icon, loading, accent = false }) {
   return (
-    <article className="min-w-0 rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-stone-300 sm:p-5">
+    <article className={`min-w-0 rounded-2xl border p-4 transition-all sm:p-5 ${accent ? "border-emerald-600 bg-emerald-600 text-white shadow-sm" : "border-white/80 bg-white text-stone-900 shadow-[0_4px_18px_rgba(34,74,104,0.04)] hover:border-sky-100"}`}>
       <div className="flex items-center justify-between gap-3">
-        <p className="truncate text-sm font-medium text-stone-600">{label}</p>
-        <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-stone-50 text-[#801428]">
+        <p className={`truncate text-sm font-medium ${accent ? "text-white/90" : "text-stone-600"}`}>{label}</p>
+        <span className={`grid h-9 w-9 shrink-0 place-items-center rounded-full ${accent ? "bg-white/15 text-white" : "bg-sky-50 text-[#801428]"}`}>
           <Icon className="h-[18px] w-[18px]" aria-hidden="true" />
         </span>
       </div>
       {loading ? (
-        <DashboardSkeleton className="mt-4 h-8 w-28" />
+        <DashboardSkeleton className={`mt-4 h-8 w-28 ${accent ? "bg-white/25" : ""}`} />
       ) : (
-        <p className="mt-3 break-words font-display text-2xl font-bold tracking-tight text-stone-900 tabular-nums sm:text-3xl">
+        <p className={`mt-3 break-words font-display text-2xl font-bold tracking-tight tabular-nums sm:text-3xl ${accent ? "text-white" : "text-stone-900"}`}>
           {value}
         </p>
       )}
-      <p className="mt-2 text-xs leading-5 text-stone-500">{description}</p>
+      <p className={`mt-2 text-xs leading-5 ${accent ? "text-white/75" : "text-stone-500"}`}>{description}</p>
     </article>
   );
 }
 
 function NoSalesData({ periodLabel }) {
   return (
-    <div className="flex min-h-36 items-center gap-4 rounded-2xl border border-dashed border-stone-300 bg-stone-50/70 px-5 py-6">
-      <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white text-stone-500 shadow-sm">
+    <div className="flex h-full min-h-56 flex-col items-center justify-center rounded-2xl border border-dashed border-sky-100 bg-sky-50/40 px-5 py-8 text-center">
+      <span className="grid h-12 w-12 shrink-0 place-items-center rounded-2xl bg-white text-emerald-600 shadow-sm">
         <BarChart3 className="h-5 w-5" aria-hidden="true" />
       </span>
       <div className="min-w-0">
-        <p className="text-sm font-semibold text-stone-800">Sales analytics will appear here</p>
-        <p className="mt-1 max-w-2xl text-xs leading-5 text-stone-500">
-          Order and payment tracking is not connected yet, so there is no sales data for {periodLabel}.
+        <p className="mt-3 text-sm font-semibold text-stone-800">No sales data yet</p>
+        <p className="mx-auto mt-1 max-w-sm text-xs leading-5 text-stone-500">
+          Order tracking is not connected. Sales charts will appear here when real data is available for {periodLabel}.
         </p>
       </div>
     </div>
+  );
+}
+
+function CatalogStatusCard({ published, drafts, loading, available }) {
+  const total = published + drafts;
+  const publishedPercent = total > 0 ? (published / total) * 100 : 0;
+  const chartStyle = {
+    background: total > 0
+      ? `conic-gradient(#10b981 0 ${publishedPercent}%, #dbeafe ${publishedPercent}% 100%)`
+      : "conic-gradient(#e2e8f0 0 100%)",
+  };
+
+  return (
+    <article className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_4px_18px_rgba(34,74,104,0.04)] sm:p-5">
+      <div>
+        <h2 className="font-display text-base font-semibold text-stone-900">Catalog status</h2>
+        <p className="mt-1 text-xs text-stone-500">Published products and drafts</p>
+      </div>
+      <div className="mt-5 flex min-h-40 items-center justify-center gap-6 sm:gap-8">
+        <div className="relative grid h-32 w-32 shrink-0 place-items-center rounded-full p-3" style={chartStyle} role="img" aria-label={`${published} published products and ${drafts} draft products`}>
+          <div className="grid h-full w-full place-items-center rounded-full bg-white text-center">
+            {loading ? <DashboardSkeleton className="h-6 w-12" /> : <><span className="font-display text-2xl font-bold tabular-nums text-stone-900">{available ? total.toLocaleString() : "—"}</span><span className="text-[10px] text-stone-500">{available ? "products" : "unavailable"}</span></>}
+          </div>
+        </div>
+        <div className="space-y-4 text-sm">
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-emerald-500" />
+            <div><p className="text-xs text-stone-500">Published</p><p className="font-semibold tabular-nums text-stone-800">{loading || !available ? "—" : published.toLocaleString()}</p></div>
+          </div>
+          <div className="flex items-center gap-2.5">
+            <span className="h-2.5 w-2.5 rounded-full bg-sky-200" />
+            <div><p className="text-xs text-stone-500">Drafts</p><p className="font-semibold tabular-nums text-stone-800">{loading || !available ? "—" : drafts.toLocaleString()}</p></div>
+          </div>
+        </div>
+      </div>
+    </article>
   );
 }
 
@@ -520,24 +556,6 @@ function AdminOverview() {
       description: "Not published",
       icon: Tags,
     },
-    {
-      label: "Total Orders",
-      value: metrics?.totalOrders?.toLocaleString() ?? "0",
-      description: "Order tracking not implemented",
-      icon: Store,
-    },
-    {
-      label: "Total Sales",
-      value: metrics?.totalSales?.toLocaleString() ?? "0",
-      description: `Recorded sales · ${salesPeriod.label}`,
-      icon: BarChart3,
-    },
-    {
-      label: "Total Revenue",
-      value: currencyFormatter.format(metrics?.totalRevenue ?? 0),
-      description: `Recorded revenue · ${salesPeriod.label}`,
-      icon: BarChart3,
-    },
   ];
 
   const chartData = dashboardData?.salesCharts;
@@ -587,10 +605,10 @@ function AdminOverview() {
   ];
 
   return (
-    <div className="space-y-5">
+    <div className="-m-4 min-h-[calc(100vh-4rem)] space-y-6 bg-[#F1F7FB] p-4 sm:-m-6 sm:p-6 lg:-m-8 lg:p-8">
       <header className="flex flex-wrap items-end justify-between gap-4">
         <div>
-          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#801428]">
+          <p className="text-xs font-semibold uppercase tracking-[0.16em] text-emerald-700">
             Admin dashboard
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold tracking-tight text-stone-900 sm:text-3xl">
@@ -621,7 +639,7 @@ function AdminOverview() {
               ))}
             </select>
           </div>
-          <button
+            <button
             type="button"
             onClick={() => setRefreshKey((key) => key + 1)}
             disabled={loading}
@@ -676,31 +694,34 @@ function AdminOverview() {
       <section aria-labelledby="overview-stats-title" className="space-y-3">
         <div className="flex items-center justify-between gap-3">
           <h2 id="overview-stats-title" className="font-display text-base font-semibold text-stone-900">Marketplace summary</h2>
-          <span className="text-xs text-stone-400">Live data</span>
+          <span className="rounded-full bg-white/80 px-2.5 py-1 text-[11px] font-medium text-stone-500">Live data</span>
         </div>
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-4">
-          {cards.map(({ label, value, description, icon, notLoading }) => (
+          {cards.map(({ label, value, description, icon }, index) => (
             <OverviewStatCard
               key={label}
               label={label}
               value={value}
               description={description}
               icon={icon}
-              loading={loading && !notLoading}
+              loading={loading}
+              accent={index === 0}
             />
           ))}
         </div>
       </section>
 
-      <section aria-labelledby="sales-analytics-title" className="space-y-3">
-        <div className="flex flex-wrap items-end justify-between gap-2">
-          <div>
-            <h2 id="sales-analytics-title" className="font-display text-base font-semibold text-stone-900">Sales analytics</h2>
-            <p className="mt-1 text-xs text-stone-500">{salesPeriod.label}</p>
+      <section aria-label="Analytics" className="grid gap-3 xl:grid-cols-[1.55fr_1fr]">
+        <article className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_4px_18px_rgba(34,74,104,0.04)] sm:p-5">
+          <div className="mb-4 flex items-start justify-between gap-3">
+            <div>
+              <h2 id="sales-analytics-title" className="font-display text-base font-semibold text-stone-900">Sales overview</h2>
+              <p className="mt-1 text-xs text-stone-500">{salesPeriod.label}</p>
+            </div>
+            <span className="rounded-full bg-stone-50 px-2.5 py-1 text-[11px] text-stone-500">Sales</span>
           </div>
-        </div>
-        {charts.some((chart) => chart.data?.length) ? (
-          <div className="grid gap-3 xl:grid-cols-2">
+          {charts.some((chart) => chart.data?.length) ? (
+            <div className="grid gap-3">
             {charts.filter((chart) => chart.data?.length).map((chart) => (
               <SalesChartCard
                 key={chart.title}
@@ -708,14 +729,19 @@ function AdminOverview() {
                 periodLabel={salesPeriod.label}
               />
             ))}
-          </div>
-        ) : (
-          <NoSalesData periodLabel={salesPeriod.label} />
-        )}
+            </div>
+          ) : <NoSalesData periodLabel={salesPeriod.label} />}
+        </article>
+        <CatalogStatusCard
+          published={metrics?.publishedProducts ?? 0}
+          drafts={metrics?.draftProducts ?? 0}
+          loading={loading}
+          available={Boolean(dashboardData)}
+        />
       </section>
 
-      <section aria-label="Recent marketplace updates" className="grid gap-3 xl:grid-cols-2">
-        <article className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+      <section aria-label="Recent marketplace updates" className="grid gap-3 xl:grid-cols-[1fr_1.35fr]">
+        <article className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_4px_18px_rgba(34,74,104,0.04)] sm:p-5">
           <div className="mb-4">
             <h2 className="font-display text-base font-semibold">Recent Activity</h2>
             <p className="mt-1 text-xs text-stone-500">
@@ -751,7 +777,7 @@ function AdminOverview() {
           )}
         </article>
 
-        <article className="rounded-2xl border border-stone-200 bg-white p-4 sm:p-5">
+        <article className="rounded-2xl border border-white/80 bg-white p-4 shadow-[0_4px_18px_rgba(34,74,104,0.04)] sm:p-5">
           <div className="mb-4">
             <h2 className="font-display text-base font-semibold">Latest Products</h2>
             <p className="mt-1 text-xs text-stone-500">
