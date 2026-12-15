@@ -77,25 +77,33 @@
   isolation: isolate;
 }
 
-.event-christmas-scene {
+.event-marketplace-scene {
   display: none;
   position: fixed;
   z-index: 0;
   inset: 0;
-  background: url("./assets/bg/christmas-wide.png") center / cover no-repeat;
-  filter: blur(3px);
   transform: scale(1.01);
   pointer-events: none;
 }
 
-@media (max-width: 640px) {
-  .event-christmas-scene {
-    background-image: url("./assets/bg/christmas-portrait.png");
-  }
+html[data-marketplace-theme="christmas"] .event-marketplace-scene {
+  display: block;
+  background: url("./assets/bg/christmas-wide.png") center / cover no-repeat;
+  filter: blur(3px);
 }
 
-html[data-marketplace-theme="christmas"] .event-christmas-scene {
+html[data-marketplace-theme="khmer-new-year"] .event-marketplace-scene {
   display: block;
+  background: url("./assets/bg/khmer-new-year-wide.png") center / cover no-repeat;
+}
+
+@media (max-width: 640px) {
+  html[data-marketplace-theme="christmas"] .event-marketplace-scene {
+    background-image: url("./assets/bg/christmas-portrait.png");
+  }
+  html[data-marketplace-theme="khmer-new-year"] .event-marketplace-scene {
+    background-image: url("./assets/bg/khmer-new-year-portrait.png");
+  }
 }
 
 .event-marketplace-content {
