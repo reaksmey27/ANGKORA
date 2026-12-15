@@ -1,14 +1,12 @@
+import { ProductCard } from "../components/ProductCard";
 import { useEffect, useState } from "react";
-import { Plus, Search } from "lucide-react";
+import { Search } from "lucide-react";
 import {
   filterCatalogItems,
   getCartItemQuantity,
-  getDiscountInfo,
 } from "../../../utils/catalogLogic";
 import { getCopy } from "../../../utils/i18n";
 import { getCategoryDisplayName } from "../../../utils/categoryDisplay";
-import { formatMarketplaceCurrency } from "../../../utils/marketplaceSettings";
-import { ToolIllustration } from "../../../components/ToolIllustration";
 function CatalogPage({
   items,
   categories,
@@ -139,96 +137,19 @@ function CatalogPage({
           </button>
         </div>
       ) : (
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <div className="grid grid-cols-2 gap-3 sm:gap-4">
           {filtered.map((item) => {
             const qty = getCartItemQuantity(cart, item.id);
-            const discount = getDiscountInfo(item);
             return (
-              <article
-                className="event-product-card group rounded-2xl overflow-hidden bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] hover:shadow-[0_6px_18px_rgba(0,0,0,0.09)] hover:border-stone-300 dark:hover:border-stone-700 transition-all flex flex-col"
+              <ProductCard
                 key={item.id}
-              >
-                <button
-                  type="button"
-                  onClick={() => onSelectProduct(item)}
-                  className="text-left flex-1 flex flex-col focus-visible:outline-2 focus-visible:outline-[#059669]"
-                >
-                  <div className="relative aspect-[4/3] w-full bg-stone-100 dark:bg-stone-800 overflow-hidden">
-                    {item.imageUrl ? (
-                      <img
-                        src={item.imageUrl}
-                        alt={item.name}
-                        referrerPolicy="no-referrer"
-                        className="w-full h-full object-cover group-hover:scale-[1.02] transition-transform duration-300"
-                      />
-                    ) : (
-                      item.illustrationKey && (
-                        <ToolIllustration kind={item.illustrationKey} />
-                      )
-                    )}
-                    {discount.hasDiscount && (
-                      <span className="event-promo-badge absolute top-2.5 left-2.5 px-2 py-0.5 rounded-lg bg-[#059669] dark:bg-[#047857] text-white text-[10px] font-mono-tabular font-semibold tracking-wide shadow-sm">
-                        {discount.discountPercent}% OFF
-                      </span>
-                    )}
-                  </div>
-                  <div className="px-4 pt-3.5 pb-1 space-y-1 w-full">
-                    {item.brand && (
-                      <p className="text-[11px] font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7]">
-                        {item.brand}
-                      </p>
-                    )}
-                    <h3 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100 leading-snug">
-                      {item.name}
-                    </h3>
-                    <p className="text-xs text-stone-600 dark:text-stone-300 line-clamp-1">
-                      {item.subtitle}
-                    </p>
-                  </div>
-                </button>
-                <div className="px-4 pb-4 pt-2 flex items-center justify-between gap-2">
-                  <p className="text-xs text-stone-500 dark:text-stone-400 truncate font-mono-tabular">
-                    {typeof discount.finalPrice === "number" && (
-                      <>
-                        <span
-                          className={`font-semibold ${discount.hasDiscount ? "text-[#059669] dark:text-[#6EE7B7]" : "text-stone-900 dark:text-stone-100"}`}
-                        >
-                          {formatMarketplaceCurrency(
-                            discount.finalPrice,
-                            currencySettings,
-                            language === "km" ? "km-KH" : "en-US",
-                          )}
-                        </span>
-                        {discount.hasDiscount &&
-                          typeof discount.originalPrice === "number" && (
-                            <span className="ml-1.5 text-[11px] line-through text-stone-400 dark:text-stone-500">
-                              {formatMarketplaceCurrency(
-                                discount.originalPrice,
-                                currencySettings,
-                                language === "km" ? "km-KH" : "en-US",
-                              )}
-                            </span>
-                          )}
-                      </>
-                    )}
-                    <span>
-                      {typeof discount.finalPrice === "number" ? " \xB7 " : ""}
-                      {item.volume}
-                      {" \xB7 "}
-                      {item.availability}
-                    </span>
-                  </p>
-                  <button
-                    type="button"
-                    onClick={() => onAddToCart(item)}
-                    aria-label={`Add ${item.name} to cart`}
-                    className={`h-9 min-w-[38px] px-2.5 rounded-xl inline-flex items-center justify-center gap-1 text-xs font-mono-tabular font-semibold transition-all shrink-0 ${qty > 0 ? "bg-[#059669] text-white dark:bg-[#047857] shadow-[0_4px_12px_rgba(5,150,105,0.22)]" : "bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-700/80 text-stone-800 dark:text-stone-100 shadow-[0_2px_10px_rgba(0,0,0,0.06)] hover:bg-[#059669] hover:text-white hover:border-[#059669] dark:hover:bg-[#047857] dark:hover:text-white dark:hover:border-[#047857]"}`}
-                  >
-                    {qty > 0 && <span>{qty}</span>}
-                    <Plus className="w-4 h-4" />
-                  </button>
-                </div>
-              </article>
+                item={item}
+                quantity={qty}
+                language={language}
+                currencySettings={currencySettings}
+                onSelect={onSelectProduct}
+                onAdd={onAddToCart}
+              />
             );
           })}
         </div>
