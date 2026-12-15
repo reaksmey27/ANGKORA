@@ -649,7 +649,7 @@ function AdminCategoriesPage() {
             </p>
           )}
           <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
-            <div className="hidden grid-cols-[minmax(0,2fr)_minmax(140px,1fr)_110px_auto] items-center gap-4 border-b border-stone-200 bg-stone-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-500 lg:grid">
+          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(140px,1fr)_110px_auto] items-center gap-4 border-b border-stone-200 bg-stone-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-500 lg:grid">
               <span>Category</span>
               <span>URL slug</span>
               <span>Status</span>
@@ -666,12 +666,8 @@ function AdminCategoriesPage() {
                   key={category.id}
                   className="grid grid-cols-2 items-center gap-x-4 gap-y-3 border-b border-stone-100 p-3 last:border-0 sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(140px,1fr)_110px_auto] lg:gap-4"
                 >
-                  <div className="col-span-2 flex min-w-0 items-center gap-3 lg:col-span-1">
-                    <CategoryImage
-                      category={category}
-                      className="h-14 w-14 shrink-0 rounded-xl border border-stone-200"
-                    />
-                    <div className="min-w-0 flex-1">
+                  <div className="col-span-2 min-w-0 lg:col-span-1">
+                    <div className="min-w-0">
                       <h2 className="truncate font-display text-sm font-semibold text-stone-900 sm:text-base">
                         {category.name}
                       </h2>

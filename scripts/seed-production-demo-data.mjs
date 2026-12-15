@@ -48,7 +48,13 @@ const products = input.products.map(({ image, ...product }) => ({
 
 for (const category of input.categories ?? []) {
   const { image, ...categoryRow } = category;
-  const imagePath = `demo-seed/${category.id}/category.jpg`;
+  const { data: existingCategory, error: existingCategoryError } = await supabase
+    .from("catalog_categories")
+    .select("image_path")
+    .eq("id", category.id)
+    .maybeSingle();
+  fail(`Unable to check ${category.name} category image`, existingCategoryError);
+  const imagePath = image ? `demo-seed/${category.id}/category.jpg` : null;
   if (image) await upload("category-images", imagePath, image);
   const { error } = await supabase.from("catalog_categories").upsert(
     {
@@ -61,6 +67,16 @@ for (const category of input.categories ?? []) {
     { onConflict: "id" },
   );
   fail(`Unable to insert ${category.name} category`, error);
+  if (
+    existingCategory?.image_path &&
+    existingCategory.image_path !== imagePath &&
+    existingCategory.image_path.startsWith(`demo-seed/${category.id}/`)
+  ) {
+    const { error: cleanupError } = await supabase.storage
+      .from("category-images")
+      .remove([existingCategory.image_path]);
+    fail(`Unable to remove ${category.name} category image`, cleanupError);
+  }
 }
 
 const { error: productError } = await supabase

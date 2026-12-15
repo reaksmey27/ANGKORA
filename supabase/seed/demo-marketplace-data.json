@@ -516,8 +516,7 @@
       "name_km": "ការថែរក្សាសក់",
       "slug": "hair-care",
       "sort_order": 9,
-      "is_active": true,
-      "image": "src/assets/images/product_kenz_shampoo_1796803679198.jpg"
+      "is_active": true
     },
     {
       "id": "seed-demo-category-fragrance",
@@ -525,8 +524,7 @@
       "name_km": "ទឹកអប់",
       "slug": "fragrance",
       "sort_order": 10,
-      "is_active": true,
-      "image": "src/assets/images/dior_couture_parfum_1796810725729.jpg"
+      "is_active": true
     },
     {
       "id": "seed-demo-category-skincare",
@@ -534,8 +532,7 @@
       "name_km": "ការថែរក្សាស្បែក",
       "slug": "skincare",
       "sort_order": 11,
-      "is_active": true,
-      "image": "src/assets/images/lamer_silk_cream_1796810727827.jpg"
+      "is_active": true
     },
     {
       "id": "seed-demo-category-makeup",
@@ -543,8 +540,7 @@
       "name_km": "គ្រឿងសម្អាង",
       "slug": "makeup",
       "sort_order": 12,
-      "is_active": true,
-      "image": "src/assets/images/ysl_velvet_lipstick_1796810726869.jpg"
+      "is_active": true
     },
     {
       "id": "seed-demo-category-gift-sets",
@@ -552,8 +548,7 @@
       "name_km": "ឈុតអំណោយ",
       "slug": "gift-sets",
       "sort_order": 13,
-      "is_active": true,
-      "image": "src/assets/images/hero_luxury_beauty_1796810726515.jpg"
+      "is_active": true
     }
   ]
 }
