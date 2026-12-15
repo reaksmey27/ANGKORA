@@ -526,6 +526,44 @@ function DeleteBannerDialog({ banner, deleting, onClose, onConfirm }) {
   );
 }
 
+function DeleteSelectedBannersDialog({ count, deleting, onClose, onConfirm }) {
+  return (
+    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6">
+      <section
+        role="alertdialog"
+        aria-modal="true"
+        aria-labelledby="delete-selected-banners-title"
+        className="w-full max-w-md rounded-2xl bg-white p-5 shadow-2xl sm:p-6"
+      >
+        <h2 id="delete-selected-banners-title" className="font-display text-lg font-bold">
+          Delete {count} selected banners?
+        </h2>
+        <p className="mt-2 text-sm leading-6 text-stone-600">
+          Their desktop and mobile images will also be removed. This cannot be undone.
+        </p>
+        <footer className="mt-6 flex justify-end gap-3">
+          <button
+            type="button"
+            onClick={onClose}
+            disabled={deleting}
+            className="min-h-10 rounded-xl border border-stone-300 px-4 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+          >
+            Cancel
+          </button>
+          <button
+            type="button"
+            onClick={onConfirm}
+            disabled={deleting}
+            className="min-h-10 rounded-xl bg-red-700 px-4 text-sm font-semibold text-white hover:bg-red-800 disabled:opacity-60"
+          >
+            {deleting ? "Deleting…" : `Delete ${count} banners`}
+          </button>
+        </footer>
+      </section>
+    </div>
+  );
+}
+
 function BannerSkeleton() {
   return (
     <div className="grid gap-4 md:grid-cols-2">
@@ -550,6 +588,8 @@ function AdminBannersPage() {
   const [savingOrder, setSavingOrder] = useState(false);
   const [savingBannerId, setSavingBannerId] = useState("");
   const [deleting, setDeleting] = useState(false);
+  const [selectedIds, setSelectedIds] = useState(() => new Set());
+  const [bulkSaving, setBulkSaving] = useState(false);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState(null);
   const [dialog, setDialog] = useState(null);
@@ -578,6 +618,39 @@ function AdminBannersPage() {
     () => filterAdminBanners(banners, search),
     [banners, search],
   );
+  const selectedBanners = filteredBanners.filter((banner) =>
+    selectedIds.has(banner.id),
+  );
+  const allBannersSelected =
+    filteredBanners.length > 0 &&
+    filteredBanners.every((banner) => selectedIds.has(banner.id));
+  const someBannersSelected = filteredBanners.some((banner) =>
+    selectedIds.has(banner.id),
+  );
+
+  useEffect(() => {
+    setSelectedIds(new Set());
+  }, [search]);
+
+  const toggleBannerSelection = (bannerId, selected) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      if (selected) next.add(bannerId);
+      else next.delete(bannerId);
+      return next;
+    });
+  };
+
+  const toggleFilteredSelection = (selected) => {
+    setSelectedIds((current) => {
+      const next = new Set(current);
+      filteredBanners.forEach(({ id }) => {
+        if (selected) next.add(id);
+        else next.delete(id);
+      });
+      return next;
+    });
+  };
 
   const handleSave = async ({ form, desktopFile, mobileFile }) => {
     setError("");
@@ -636,6 +709,63 @@ function AdminBannersPage() {
     } finally {
       setSavingBannerId("");
     }
+  };
+
+  const handleBulkToggleActive = async (isActive) => {
+    const matching = selectedBanners.filter(
+      (banner) => banner.is_active !== isActive,
+    );
+    if (matching.length === 0) return;
+    setBulkSaving(true);
+    setError("");
+    setNotice(null);
+    const results = await Promise.allSettled(
+      matching.map((banner) =>
+        setAdminBannerEnabled(adminSupabase, banner.id, isActive),
+      ),
+    );
+    const updatedCount = results.filter((result) => result.status === "fulfilled").length;
+    const failedCount = results.length - updatedCount;
+    setSelectedIds(new Set());
+    setReloadKey((key) => key + 1);
+    if (updatedCount > 0) {
+      setNotice({
+        type: "success",
+        message: `${updatedCount} banner${updatedCount === 1 ? "" : "s"} ${isActive ? "enabled" : "disabled"}.`,
+      });
+    }
+    if (failedCount) {
+      setError(`${failedCount} selected banner${failedCount === 1 ? "" : "s"} could not be updated.`);
+    }
+    setBulkSaving(false);
+  };
+
+  const handleDeleteSelected = async () => {
+    if (dialog?.type !== "bulk-delete") return;
+    setDeleting(true);
+    setError("");
+    setNotice(null);
+    const results = await Promise.allSettled(
+      dialog.banners.map((banner) => deleteAdminBanner(adminSupabase, banner)),
+    );
+    const deletedCount = results.filter((result) => result.status === "fulfilled").length;
+    const failedCount = results.length - deletedCount;
+    const cleanupWarnings = results
+      .filter((result) => result.status === "fulfilled" && result.value)
+      .map((result) => result.value);
+    setDialog(null);
+    setSelectedIds(new Set());
+    setReloadKey((key) => key + 1);
+    if (deletedCount > 0) {
+      setNotice({
+        type: cleanupWarnings.length ? "warning" : "success",
+        message: `${deletedCount} banner${deletedCount === 1 ? "" : "s"} deleted.${cleanupWarnings.length ? ` ${cleanupWarnings.join(" ")}` : ""}`,
+      });
+    }
+    if (failedCount) {
+      setError(`${failedCount} selected banner${failedCount === 1 ? "" : "s"} could not be deleted.`);
+    }
+    setDeleting(false);
   };
 
   const handleMoveBanner = async (index, direction) => {
@@ -770,6 +900,50 @@ function AdminBannersPage() {
         )}
       </section>
 
+      {selectedBanners.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 rounded-2xl border border-emerald-200 bg-emerald-50 p-3">
+          <span className="mr-auto text-sm font-semibold text-emerald-900">
+            {selectedBanners.length} selected
+          </span>
+          {selectedBanners.some((banner) => !banner.is_active) && (
+            <button
+              type="button"
+              onClick={() => void handleBulkToggleActive(true)}
+              disabled={bulkSaving || deleting}
+              className="min-h-10 rounded-xl bg-[#059669] px-3 text-sm font-semibold text-white hover:bg-[#047857] disabled:opacity-50"
+            >
+              Enable selected
+            </button>
+          )}
+          {selectedBanners.some((banner) => banner.is_active) && (
+            <button
+              type="button"
+              onClick={() => void handleBulkToggleActive(false)}
+              disabled={bulkSaving || deleting}
+              className="min-h-10 rounded-xl border border-stone-300 bg-white px-3 text-sm font-medium text-stone-700 hover:bg-stone-50 disabled:opacity-50"
+            >
+              Disable selected
+            </button>
+          )}
+          <button
+            type="button"
+            onClick={() => setDialog({ type: "bulk-delete", banners: selectedBanners })}
+            disabled={bulkSaving || deleting}
+            className="min-h-10 rounded-xl border border-red-200 bg-white px-3 text-sm font-medium text-red-700 hover:bg-red-50 disabled:opacity-50"
+          >
+            Delete selected
+          </button>
+          <button
+            type="button"
+            onClick={() => setSelectedIds(new Set())}
+            disabled={bulkSaving || deleting}
+            className="min-h-10 rounded-xl px-3 text-sm font-medium text-stone-600 hover:bg-white disabled:opacity-50"
+          >
+            Clear
+          </button>
+        </div>
+      )}
+
       {loading ? (
         <BannerSkeleton />
       ) : error && banners.length === 0 ? null : banners.length === 0 ? (
@@ -797,12 +971,32 @@ function AdminBannersPage() {
         </section>
       ) : (
         <section aria-label="Banner list">
+          <label className="mb-3 inline-flex min-h-10 items-center gap-2 rounded-xl border border-stone-200 bg-white px-3 text-sm font-medium text-stone-700">
+            <input
+              type="checkbox"
+              checked={allBannersSelected}
+              ref={(element) => {
+                if (element) element.indeterminate = someBannersSelected && !allBannersSelected;
+              }}
+              onChange={(event) => toggleFilteredSelection(event.target.checked)}
+              aria-label="Select all filtered banners"
+              className="h-4 w-4 rounded border-stone-300 accent-[#059669]"
+            />
+            Select {search.trim() ? "filtered" : "all"} banners
+          </label>
           {search.trim() && (
             <p className="mb-3 text-xs text-stone-500">
               Clear search to reorder banners.
             </p>
           )}
-          <div className="grid gap-4 md:grid-cols-2">
+          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+            <div className="hidden grid-cols-[32px_minmax(0,2fr)_minmax(150px,1fr)_110px_auto] items-center gap-4 border-b border-stone-200 bg-stone-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-500 lg:grid">
+              <span />
+              <span>Banner</span>
+              <span>Schedule</span>
+              <span>Status</span>
+              <span className="text-right">Actions</span>
+            </div>
             {filteredBanners.map((banner) => {
               const index = banners.findIndex((item) => item.id === banner.id);
               const status = getBannerStatus(banner);
@@ -811,16 +1005,24 @@ function AdminBannersPage() {
               return (
                 <article
                   key={banner.id}
-                  className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm"
+                  className={`grid grid-cols-[24px_minmax(0,1fr)] items-center gap-x-3 gap-y-3 border-b p-3 last:border-0 sm:p-4 lg:grid-cols-[32px_minmax(0,2fr)_minmax(150px,1fr)_110px_auto] lg:gap-4 ${selectedIds.has(banner.id) ? "bg-emerald-50/50" : "bg-white"}`}
                 >
-                  <BannerImagePreview
-                    url={banner.desktopImageUrl}
-                    alt=""
-                    className="aspect-[16/7] w-full"
+                  <input
+                    type="checkbox"
+                    checked={selectedIds.has(banner.id)}
+                    onChange={(event) =>
+                      toggleBannerSelection(banner.id, event.target.checked)
+                    }
+                    aria-label={`Select ${banner.title}`}
+                    className="h-4 w-4 justify-self-center rounded border-stone-300 accent-[#059669]"
                   />
-                  <div className="space-y-3 p-4">
-                    <div className="flex flex-wrap items-start justify-between gap-3">
-                      <div className="min-w-0">
+                  <div className="col-start-2 flex min-w-0 items-center gap-3 lg:col-auto">
+                    <BannerImagePreview
+                      url={banner.desktopImageUrl}
+                      alt=""
+                      className="h-14 w-20 shrink-0 rounded-xl sm:h-16 sm:w-28"
+                    />
+                    <div className="min-w-0">
                         <h2 className="truncate font-semibold text-stone-900">
                           {banner.title}
                         </h2>
@@ -832,20 +1034,11 @@ function AdminBannersPage() {
                             {banner.description}
                           </p>
                         )}
-                      </div>
-                      <span
-                        className={`shrink-0 rounded-full px-2.5 py-1 text-[11px] font-medium ${
-                          status === "Live"
-                            ? "bg-emerald-50 text-emerald-700"
-                            : status === "Scheduled"
-                              ? "bg-blue-50 text-blue-700"
-                              : "bg-stone-100 text-stone-600"
-                        }`}
-                      >
-                        {status}
-                      </span>
                     </div>
-                    <p className="text-xs text-stone-500">
+                  </div>
+
+                  <div className="col-start-2 min-w-0 text-xs text-stone-500 lg:col-auto">
+                    <p className="truncate">
                       {banner.starts_at
                         ? `Starts ${new Date(banner.starts_at).toLocaleString()}`
                         : "No start date"}
@@ -855,12 +1048,26 @@ function AdminBannersPage() {
                         : "No end date"}
                     </p>
                     {banner.destination_url && (
-                      <p className="truncate text-xs text-[#059669]">
+                      <p className="mt-1 truncate text-[#059669]">
                         {banner.destination_url}
                       </p>
                     )}
-                    <div className="flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
-                      <div className="flex items-center gap-1">
+                  </div>
+
+                  <span
+                    className={`col-start-2 w-fit rounded-full px-2.5 py-1 text-[11px] font-medium lg:col-auto ${
+                      status === "Live"
+                        ? "bg-emerald-50 text-emerald-700"
+                        : status === "Scheduled"
+                          ? "bg-blue-50 text-blue-700"
+                          : "bg-stone-100 text-stone-600"
+                    }`}
+                  >
+                    {status}
+                  </span>
+
+                  <div className="col-start-2 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2 lg:col-auto lg:justify-end lg:border-0 lg:pt-0">
+                    <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => handleMoveBanner(index, -1)}
@@ -900,8 +1107,8 @@ function AdminBannersPage() {
                             }`}
                           />
                         </button>
-                      </div>
-                      <div className="flex items-center gap-1">
+                    </div>
+                    <div className="flex items-center gap-1">
                         <button
                           type="button"
                           onClick={() => setDialog({ type: "preview", banner })}
@@ -926,7 +1133,6 @@ function AdminBannersPage() {
                         >
                           <Trash2 className="h-4 w-4" />
                         </button>
-                      </div>
                     </div>
                   </div>
                 </article>
@@ -959,6 +1165,14 @@ function AdminBannersPage() {
           deleting={deleting}
           onClose={() => setDialog(null)}
           onConfirm={handleDelete}
+        />
+      )}
+      {dialog?.type === "bulk-delete" && (
+        <DeleteSelectedBannersDialog
+          count={dialog.banners.length}
+          deleting={deleting}
+          onClose={() => setDialog(null)}
+          onConfirm={() => void handleDeleteSelected()}
         />
       )}
     </div>

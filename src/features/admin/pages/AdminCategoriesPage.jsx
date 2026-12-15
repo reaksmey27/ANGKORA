@@ -375,20 +375,18 @@ function DeleteCategoryDialog({ category, deleting, onClose, onConfirm }) {
 
 function CategorySkeleton() {
   return (
-    <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+    <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white">
       {Array.from({ length: 6 }, (_, index) => (
         <div
           key={index}
-          className="h-40 animate-pulse rounded-2xl border border-stone-200 bg-white p-4"
+          className="flex animate-pulse items-center gap-3 border-b border-stone-100 p-3 last:border-0 sm:p-4"
         >
-          <div className="flex gap-3">
-            <div className="h-16 w-16 rounded-xl bg-stone-200" />
-            <div className="flex-1 space-y-3 pt-1">
-              <div className="h-4 w-2/3 rounded bg-stone-200" />
-              <div className="h-3 w-1/2 rounded bg-stone-200" />
-              <div className="h-3 w-1/3 rounded bg-stone-200" />
-            </div>
+          <div className="h-14 w-14 shrink-0 rounded-xl bg-stone-200" />
+          <div className="min-w-0 flex-1 space-y-2">
+            <div className="h-4 w-2/3 rounded bg-stone-200" />
+            <div className="h-3 w-1/3 rounded bg-stone-200" />
           </div>
+          <div className="hidden h-8 w-24 rounded-lg bg-stone-200 sm:block" />
         </div>
       ))}
     </div>
@@ -650,7 +648,13 @@ function AdminCategoriesPage() {
               Clear search to reorder categories.
             </p>
           )}
-          <div className="grid gap-4 md:grid-cols-2 xl:grid-cols-3">
+          <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+            <div className="hidden grid-cols-[minmax(0,2fr)_minmax(140px,1fr)_110px_auto] items-center gap-4 border-b border-stone-200 bg-stone-50 px-4 py-3 text-xs font-semibold uppercase tracking-wide text-stone-500 lg:grid">
+              <span>Category</span>
+              <span>URL slug</span>
+              <span>Status</span>
+              <span className="text-right">Actions</span>
+            </div>
             {filteredCategories.map((category) => {
               const index = categories.findIndex(
                 (item) => item.id === category.id,
@@ -660,37 +664,38 @@ function AdminCategoriesPage() {
               return (
                 <article
                   key={category.id}
-                  className="rounded-2xl border border-stone-200 bg-white p-4 shadow-sm"
+                  className="grid grid-cols-2 items-center gap-x-4 gap-y-3 border-b border-stone-100 p-3 last:border-0 sm:p-4 lg:grid-cols-[minmax(0,2fr)_minmax(140px,1fr)_110px_auto] lg:gap-4"
                 >
-                  <div className="flex items-start gap-3">
+                  <div className="col-span-2 flex min-w-0 items-center gap-3 lg:col-span-1">
                     <CategoryImage
                       category={category}
-                      className="h-16 w-16 rounded-xl border border-stone-200"
+                      className="h-14 w-14 shrink-0 rounded-xl border border-stone-200"
                     />
                     <div className="min-w-0 flex-1">
-                      <div className="flex flex-wrap items-center gap-2">
-                        <h2 className="truncate font-semibold text-stone-900">
-                          {category.name}
-                        </h2>
-                        <span
-                          className={`rounded-full px-2 py-0.5 text-[11px] font-medium ${
-                            category.is_active
-                              ? "bg-emerald-50 text-emerald-700"
-                              : "bg-stone-100 text-stone-600"
-                          }`}
-                        >
-                          {category.is_active ? "Enabled" : "Disabled"}
-                        </span>
-                      </div>
+                      <h2 className="truncate font-display text-sm font-semibold text-stone-900 sm:text-base">
+                        {category.name}
+                      </h2>
                       <p lang="km" className="mt-1 truncate text-sm text-stone-600">
                         {category.name_km}
                       </p>
-                      <p className="mt-1 truncate font-mono text-[11px] text-stone-400">
-                        {category.slug}
-                      </p>
                     </div>
                   </div>
-                  <div className="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-3">
+                  <p className="min-w-0 truncate font-mono text-xs text-stone-500 lg:text-sm">
+                    <span className="text-[10px] font-medium uppercase tracking-wide text-stone-400 lg:hidden">
+                      URL slug
+                    </span>
+                    <span className="block truncate">{category.slug}</span>
+                  </p>
+                  <span
+                    className={`w-fit rounded-full px-2.5 py-1 text-[11px] font-medium ${
+                      category.is_active
+                        ? "bg-emerald-50 text-emerald-700"
+                        : "bg-stone-100 text-stone-600"
+                    }`}
+                  >
+                    {category.is_active ? "Enabled" : "Disabled"}
+                  </span>
+                  <div className="col-span-2 flex flex-wrap items-center justify-between gap-2 border-t border-stone-100 pt-2 lg:col-span-1 lg:justify-end lg:border-0 lg:pt-0">
                     <div className="flex items-center gap-1">
                       <button
                         type="button"

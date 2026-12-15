@@ -31,7 +31,7 @@ function AppPageContent({
         activeEvent.selectedProductIds.includes(item.id),
       )
     : [];
-  const featuredItems =
+  const selectedFeaturedItems =
     eventFeaturedItems.length > 0
       ? eventFeaturedItems
       : Array.isArray(marketplaceSettings?.featuredProductIds)
@@ -39,6 +39,9 @@ function AppPageContent({
             marketplaceSettings.featuredProductIds.includes(item.id),
           )
         : catalogItems.filter((item) => item.featured);
+  // Keep the homepage useful when no products have been explicitly featured.
+  const featuredItems =
+    selectedFeaturedItems.length > 0 ? selectedFeaturedItems : catalogItems;
   const selectProduct = (item) => {
     telegram.haptic("light");
     navigation.setSelectedProduct(item);

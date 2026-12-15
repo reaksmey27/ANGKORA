@@ -355,7 +355,7 @@ function HomePage({
           </button>
         </div>
         <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-          {featuredItems.slice(0, 4).map((item) => {
+          {featuredItems.map((item) => {
             const qty = getCartItemQuantity(cart, item.id);
             const discount = getDiscountInfo(item);
             return (
