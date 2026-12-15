@@ -93,10 +93,10 @@ function ProductCard({
         onClick={() => onAdd(item)}
         aria-label={`Add ${item.name} to cart`}
         disabled={soldOut}
-        className={`absolute bottom-3 right-3 z-30 inline-flex h-12 min-w-12 items-center justify-center gap-1 rounded-full border-2 border-white bg-[#047857] text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 sm:bottom-4 sm:right-4 sm:h-14 sm:min-w-14 ${quantity > 0 ? "px-3" : ""}`}
+        className={`absolute bottom-3 right-3 z-30 inline-flex h-14 min-w-14 items-center justify-center gap-1 rounded-full border-2 border-white bg-[#8f102b] text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition-colors hover:bg-[#741024] disabled:cursor-not-allowed disabled:opacity-60 sm:bottom-4 sm:right-4 sm:h-16 sm:min-w-16 ${quantity > 0 ? "px-3" : ""}`}
       >
         {quantity > 0 && <span className="text-xs font-semibold">{quantity}</span>}
-        <Plus className="h-6 w-6" strokeWidth={3} />
+        <Plus className="h-7 w-7" strokeWidth={3} />
       </button>
     </article>
   );
