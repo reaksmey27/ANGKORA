@@ -3,17 +3,18 @@
     {
       "id": "seed-demo-kenz-shampoo",
       "sku": "DEMO-001",
-      "name": "[DEMO] Kenz Hair Purifying Shampoo",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "250 ml",
-      "category_slug": "hair-care",
-      "description": "A gentle daily shampoo for a clean, refreshed scalp. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Apple AirPods Pro",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Apple",
+      "volume": "Bluetooth audio",
+      "category_slug": "audio",
+      "description": "Sample Cambodia Deals catalog entry for Apple AirPods Pro. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Daily cleansing",
-        "Hair care"
+        "Wireless earbuds",
+        "Charging case",
+        "Demo listing — verify model and authenticity"
       ],
-      "price_usd": 14,
+      "price_usd": 189,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -21,22 +22,24 @@
       "sort_order": 1,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_shampoo_1796803679198.jpg"
+      "illustration_key": "earbuds",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-conditioner",
       "sku": "DEMO-002",
-      "name": "[DEMO] Kenz Smoothing Conditioner",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "250 ml",
-      "category_slug": "hair-care",
-      "description": "A smoothing conditioner for soft, manageable hair. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Apple AirPods",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Apple",
+      "volume": "Bluetooth audio",
+      "category_slug": "audio",
+      "description": "Sample Cambodia Deals catalog entry for Apple AirPods. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Conditioning",
-        "Hair care"
+        "Wireless earbuds",
+        "Charging case",
+        "Demo listing — verify model and authenticity"
       ],
-      "price_usd": 15,
+      "price_usd": 139,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -44,22 +47,24 @@
       "sort_order": 2,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_conditioner_1796803679771.jpg"
+      "illustration_key": "earbuds",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-scalp-scrub",
       "sku": "DEMO-003",
-      "name": "[DEMO] Kenz Exfoliating Scalp Scrub",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "180 g",
-      "category_slug": "hair-care",
-      "description": "A scalp scrub designed for an occasional clarifying wash. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] AirPop Light SE Mask",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "AirPop",
+      "volume": "Adult size",
+      "category_slug": "airpop-wellness",
+      "description": "Sample Cambodia Deals catalog entry for AirPop Light SE Mask. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Scalp care",
-        "Hair care"
+        "Reusable mask",
+        "Replaceable filter",
+        "Demo listing — verify model and regional availability"
       ],
-      "price_usd": 18,
+      "price_usd": 25,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -67,23 +72,24 @@
       "sort_order": 3,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_scrub_1796803678475.jpg"
+      "illustration_key": "mask",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-hair-trio",
       "sku": "DEMO-004",
-      "name": "[DEMO] Kenz Hair Essentials Trio",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "3 pieces",
-      "category_slug": "hair-care",
-      "description": "A three-piece hair care set for a simple at-home routine. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] AirPop Active Mask",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "AirPop",
+      "volume": "Adult size",
+      "category_slug": "airpop-wellness",
+      "description": "Sample Cambodia Deals catalog entry for AirPop Active Mask. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Shampoo",
-        "Conditioner",
-        "Hair care"
+        "Breathing mask",
+        "Adjustable fit",
+        "Demo listing — verify model and regional availability"
       ],
-      "price_usd": 39,
+      "price_usd": 29,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -91,22 +97,24 @@
       "sort_order": 4,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_triobox_1796803679282.jpg"
+      "illustration_key": "mask",
+      "image_url": null
     },
     {
       "id": "seed-demo-dior-floral-fragrance",
       "sku": "DEMO-005",
-      "name": "[DEMO] Dior Floral Eau de Parfum",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "Dior",
-      "volume": "50 ml",
-      "category_slug": "fragrance",
-      "description": "A floral fragrance listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Wireless Over-Ear Headphones",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Bluetooth audio",
+      "category_slug": "audio",
+      "description": "Sample Cambodia Deals catalog entry for Wireless Over-Ear Headphones. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Fragrance",
-        "Eau de parfum"
+        "Wireless connection",
+        "Over-ear design",
+        "Demo product — verify specifications"
       ],
-      "price_usd": 115,
+      "price_usd": 65,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -114,22 +122,24 @@
       "sort_order": 5,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/dior_couture_parfum_1796810725729.jpg"
+      "illustration_key": "headphones",
+      "image_url": null
     },
     {
       "id": "seed-demo-chanel-atelier-fragrance",
       "sku": "DEMO-006",
-      "name": "[DEMO] Chanel Atelier Fragrance",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "Chanel",
-      "volume": "50 ml",
-      "category_slug": "fragrance",
-      "description": "A fragrance listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Compact Wireless Keyboard",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Wireless · compact",
+      "category_slug": "keyboards",
+      "description": "Sample Cambodia Deals catalog entry for Compact Wireless Keyboard. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Fragrance",
-        "Eau de parfum"
+        "Wireless connection",
+        "Compact layout",
+        "Demo product — verify layout and compatibility"
       ],
-      "price_usd": 128,
+      "price_usd": 45,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -137,22 +147,24 @@
       "sort_order": 6,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/chanel_atelier_flacon_1796810726011.jpg"
+      "illustration_key": "keyboard",
+      "image_url": null
     },
     {
       "id": "seed-demo-tom-ford-oud-fragrance",
       "sku": "DEMO-007",
-      "name": "[DEMO] Tom Ford Oud Fragrance",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "Tom Ford",
-      "volume": "50 ml",
-      "category_slug": "fragrance",
-      "description": "An oud fragrance listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Mechanical Gaming Keyboard",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Wired · full size",
+      "category_slug": "keyboards",
+      "description": "Sample Cambodia Deals catalog entry for Mechanical Gaming Keyboard. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Fragrance",
-        "Oud"
+        "Mechanical switches",
+        "RGB lighting",
+        "Demo product — verify switch type and layout"
       ],
-      "price_usd": 165,
+      "price_usd": 89,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -160,22 +172,24 @@
       "sort_order": 7,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/tomford_oud_parfum_1796810727081.jpg"
+      "illustration_key": "keyboard",
+      "image_url": null
     },
     {
       "id": "seed-demo-lamer-moisturizer",
       "sku": "DEMO-008",
-      "name": "[DEMO] La Mer Moisturizing Cream",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "La Mer",
-      "volume": "30 ml",
-      "category_slug": "skincare",
-      "description": "A moisturizing cream listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Wireless Optical Mouse",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Wireless",
+      "category_slug": "keyboards",
+      "description": "Sample Cambodia Deals catalog entry for Wireless Optical Mouse. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Skincare",
-        "Moisturizer"
+        "Wireless connection",
+        "Rechargeable",
+        "Demo product — verify compatibility"
       ],
-      "price_usd": 95,
+      "price_usd": 29,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -183,22 +197,24 @@
       "sort_order": 8,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/lamer_silk_cream_1796810727827.jpg"
+      "illustration_key": "mouse",
+      "image_url": null
     },
     {
       "id": "seed-demo-ysl-velvet-lipstick",
       "sku": "DEMO-009",
-      "name": "[DEMO] YSL Velvet Lipstick",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "YSL",
-      "volume": "3.5 g",
-      "category_slug": "makeup",
-      "description": "A velvet-finish lipstick listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Android Smartphone",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "128 GB · 6.5 inch",
+      "category_slug": "phones",
+      "description": "Sample Cambodia Deals catalog entry for Android Smartphone. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Makeup",
-        "Lip color"
+        "128 GB storage",
+        "Dual SIM sample",
+        "Demo listing — verify exact model and condition"
       ],
-      "price_usd": 48,
+      "price_usd": 249,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -206,22 +222,24 @@
       "sort_order": 9,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/ysl_velvet_lipstick_1796810726869.jpg"
+      "illustration_key": "phone",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-truffle-treatment",
       "sku": "DEMO-010",
-      "name": "[DEMO] Kenz Truffle Hair Treatment",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "200 ml",
-      "category_slug": "hair-care",
-      "description": "A nourishing hair treatment listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Android Smartphone Plus",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "256 GB · 6.7 inch",
+      "category_slug": "phones",
+      "description": "Sample Cambodia Deals catalog entry for Android Smartphone Plus. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Hair treatment",
-        "Hair care"
+        "256 GB storage",
+        "Large display sample",
+        "Demo listing — verify exact model and condition"
       ],
-      "price_usd": 24,
+      "price_usd": 399,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -229,22 +247,24 @@
       "sort_order": 10,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/hero_kenz_truffle_1796803677800.jpg"
+      "illustration_key": "phone",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-repair-mask",
       "sku": "DEMO-011",
-      "name": "[DEMO] Kenz Repair Hair Mask",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "200 ml",
-      "category_slug": "hair-care",
-      "description": "A rich hair mask for a weekly care routine. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Clear Phone Case",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "iPhone compatible",
+      "category_slug": "cases",
+      "description": "Sample Cambodia Deals catalog entry for Clear Phone Case. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Hair mask",
-        "Hair care"
+        "Clear finish",
+        "Raised edge protection",
+        "Demo product — confirm exact phone model"
       ],
-      "price_usd": 22,
+      "price_usd": 12,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -252,22 +272,24 @@
       "sort_order": 11,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_conditioner_1796803679771.jpg"
+      "illustration_key": "phone-case",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-scalp-cleanser",
       "sku": "DEMO-012",
-      "name": "[DEMO] Kenz Daily Scalp Cleanser",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "250 ml",
-      "category_slug": "hair-care",
-      "description": "A daily cleansing option prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Shockproof Phone Case",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Android compatible",
+      "category_slug": "cases",
+      "description": "Sample Cambodia Deals catalog entry for Shockproof Phone Case. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Scalp care",
-        "Hair care"
+        "Reinforced corners",
+        "Grip texture",
+        "Demo product — confirm exact phone model"
       ],
-      "price_usd": 16,
+      "price_usd": 18,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -275,22 +297,24 @@
       "sort_order": 12,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_shampoo_1796803679198.jpg"
+      "illustration_key": "phone-case",
+      "image_url": null
     },
     {
       "id": "seed-demo-chanel-discovery-set",
       "sku": "DEMO-013",
-      "name": "[DEMO] Chanel Fragrance Discovery Set",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "Chanel",
-      "volume": "3 pieces",
-      "category_slug": "fragrance",
-      "description": "A fragrance set listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] USB-C Fast Charger",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "USB-C",
+      "category_slug": "chargers",
+      "description": "Sample Cambodia Deals catalog entry for USB-C Fast Charger. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Fragrance",
-        "Gift set"
+        "USB-C output",
+        "Compact design",
+        "Demo product — verify wattage and safety certification"
       ],
-      "price_usd": 145,
+      "price_usd": 19,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -298,22 +322,24 @@
       "sort_order": 13,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/chanel_atelier_flacon_1796810726011.jpg"
+      "illustration_key": "charger",
+      "image_url": null
     },
     {
       "id": "seed-demo-dior-fragrance-set",
       "sku": "DEMO-014",
-      "name": "[DEMO] Dior Couture Fragrance Set",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "Dior",
-      "volume": "2 pieces",
-      "category_slug": "fragrance",
-      "description": "A fragrance gift set listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] 10,000 mAh Power Bank",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "10,000 mAh",
+      "category_slug": "chargers",
+      "description": "Sample Cambodia Deals catalog entry for 10,000 mAh Power Bank. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Fragrance",
-        "Gift set"
+        "USB-C input/output",
+        "Portable battery",
+        "Demo product — verify capacity and certifications"
       ],
-      "price_usd": 155,
+      "price_usd": 35,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -321,22 +347,24 @@
       "sort_order": 14,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/dior_couture_parfum_1796810725729.jpg"
+      "illustration_key": "powerbank",
+      "image_url": null
     },
     {
       "id": "seed-demo-tom-ford-travel-oud",
       "sku": "DEMO-015",
-      "name": "[DEMO] Tom Ford Oud Travel Spray",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "Tom Ford",
-      "volume": "10 ml",
-      "category_slug": "fragrance",
-      "description": "A travel-size fragrance listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] USB-C Charging Cable",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "1 m · USB-C",
+      "category_slug": "chargers",
+      "description": "Sample Cambodia Deals catalog entry for USB-C Charging Cable. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Fragrance",
-        "Travel size"
+        "USB-C connectors",
+        "1 meter sample",
+        "Demo product — verify charging and data rates"
       ],
-      "price_usd": 52,
+      "price_usd": 8,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -344,22 +372,24 @@
       "sort_order": 15,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/tomford_oud_parfum_1796810727081.jpg"
+      "illustration_key": "cable",
+      "image_url": null
     },
     {
       "id": "seed-demo-lamer-skincare-duo",
       "sku": "DEMO-016",
-      "name": "[DEMO] La Mer Skincare Duo",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "La Mer",
-      "volume": "2 pieces",
-      "category_slug": "skincare",
-      "description": "A two-piece skincare set listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Wireless Charging Stand",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Qi compatible",
+      "category_slug": "chargers",
+      "description": "Sample Cambodia Deals catalog entry for Wireless Charging Stand. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Skincare",
-        "Gift set"
+        "Wireless charging",
+        "Adjustable viewing angle",
+        "Demo product — verify device compatibility"
       ],
-      "price_usd": 175,
+      "price_usd": 29,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -367,22 +397,24 @@
       "sort_order": 16,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/lamer_silk_cream_1796810727827.jpg"
+      "illustration_key": "stand",
+      "image_url": null
     },
     {
       "id": "seed-demo-ysl-lip-color",
       "sku": "DEMO-017",
-      "name": "[DEMO] YSL Lip Color Collection",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "YSL",
-      "volume": "2 pieces",
-      "category_slug": "makeup",
-      "description": "A lip color set listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] Adjustable Phone Stand",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "Cambodia Deals",
+      "volume": "Universal",
+      "category_slug": "accessories",
+      "description": "Sample Cambodia Deals catalog entry for Adjustable Phone Stand. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Makeup",
-        "Lip color"
+        "Adjustable angle",
+        "Foldable design",
+        "Demo product — verify materials"
       ],
-      "price_usd": 82,
+      "price_usd": 15,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -390,22 +422,24 @@
       "sort_order": 17,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/ysl_velvet_lipstick_1796810726869.jpg"
+      "illustration_key": "stand",
+      "image_url": null
     },
     {
       "id": "seed-demo-beauty-gift-set",
       "sku": "DEMO-018",
-      "name": "[DEMO] Luxury Beauty Gift Set",
-      "subtitle": "Sample listing — replace before publishing",
+      "name": "[DEMO] USB-C Multiport Hub",
+      "subtitle": "Sample listing — confirm product and details before publishing",
       "brand": "Cambodia Deals",
-      "volume": "4 pieces",
-      "category_slug": "gift-sets",
-      "description": "A beauty gift set listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "volume": "USB-C",
+      "category_slug": "accessories",
+      "description": "Sample Cambodia Deals catalog entry for USB-C Multiport Hub. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Beauty",
-        "Gift set"
+        "USB-C connection",
+        "Multiple ports sample",
+        "Demo product — verify port configuration"
       ],
-      "price_usd": 120,
+      "price_usd": 35,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -413,22 +447,24 @@
       "sort_order": 18,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/hero_luxury_beauty_1796810726515.jpg"
+      "illustration_key": "hub",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-shampoo-duo",
       "sku": "DEMO-019",
-      "name": "[DEMO] Kenz Nourishing Shampoo Duo",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "2 × 250 ml",
-      "category_slug": "hair-care",
-      "description": "A two-bottle shampoo listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] AirPop Nasal Strips",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "AirPop",
+      "volume": "Pack of 30",
+      "category_slug": "airpop-wellness",
+      "description": "Sample Cambodia Deals catalog entry for AirPop Nasal Strips. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Shampoo",
-        "Hair care"
+        "Nasal strips",
+        "Pack of 30 sample",
+        "Demo listing — verify packaging and availability"
       ],
-      "price_usd": 26,
+      "price_usd": 12,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -436,22 +472,24 @@
       "sort_order": 19,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_shampoo_1796803679198.jpg"
+      "illustration_key": "nasal-strip",
+      "image_url": null
     },
     {
       "id": "seed-demo-kenz-complete-routine",
       "sku": "DEMO-020",
-      "name": "[DEMO] Kenz Complete Hair Care Bundle",
-      "subtitle": "Sample listing — replace before publishing",
-      "brand": "KENZ",
-      "volume": "4 pieces",
-      "category_slug": "hair-care",
-      "description": "A complete hair care bundle listing prepared as demo content. Demo content for storefront setup; verify product identity, price, and details before publishing.",
+      "name": "[DEMO] AirPop Mouth Tape",
+      "subtitle": "Sample listing — confirm product and details before publishing",
+      "brand": "AirPop",
+      "volume": "Pack of 30",
+      "category_slug": "airpop-wellness",
+      "description": "Sample Cambodia Deals catalog entry for AirPop Mouth Tape. Verify product identity, compatibility, price, safety details, and local availability before publishing.",
       "key_ingredients": [
-        "Hair care",
-        "Bundle"
+        "Mouth tape",
+        "Pack of 30 sample",
+        "Demo listing — verify product directions and availability"
       ],
-      "price_usd": 54,
+      "price_usd": 10,
       "original_price_usd": null,
       "discount_percent": null,
       "featured": false,
@@ -459,7 +497,8 @@
       "sort_order": 20,
       "seller_name": "Cambodia Deals Demo",
       "seller_contact": "",
-      "image": "src/assets/images/product_kenz_triobox_1796803679282.jpg"
+      "illustration_key": "mouth-tape",
+      "image_url": null
     }
   ],
   "banners": [
@@ -511,43 +550,59 @@
   ],
   "categories": [
     {
-      "id": "seed-demo-category-hair-care",
-      "name": "Hair Care",
-      "name_km": "ការថែរក្សាសក់",
-      "slug": "hair-care",
+      "id": "seed-demo-category-audio",
+      "name": "Audio & Earbuds",
+      "name_km": "សំឡេង និងកាស",
+      "slug": "audio",
       "sort_order": 9,
       "is_active": true
     },
     {
-      "id": "seed-demo-category-fragrance",
-      "name": "Fragrance",
-      "name_km": "ទឹកអប់",
-      "slug": "fragrance",
+      "id": "seed-demo-category-phones",
+      "name": "Phones & Tablets",
+      "name_km": "ទូរស័ព្ទ និងថេប្លេត",
+      "slug": "phones",
       "sort_order": 10,
       "is_active": true
     },
     {
-      "id": "seed-demo-category-skincare",
-      "name": "Skincare",
-      "name_km": "ការថែរក្សាស្បែក",
-      "slug": "skincare",
+      "id": "seed-demo-category-cases",
+      "name": "Cases & Covers",
+      "name_km": "ស្រោមទូរស័ព្ទ",
+      "slug": "cases",
       "sort_order": 11,
       "is_active": true
     },
     {
-      "id": "seed-demo-category-makeup",
-      "name": "Makeup",
-      "name_km": "គ្រឿងសម្អាង",
-      "slug": "makeup",
+      "id": "seed-demo-category-keyboards",
+      "name": "Keyboards & Mice",
+      "name_km": "ក្តារចុច និងកណ្ដុរ",
+      "slug": "keyboards",
       "sort_order": 12,
       "is_active": true
     },
     {
-      "id": "seed-demo-category-gift-sets",
-      "name": "Gift Sets",
-      "name_km": "ឈុតអំណោយ",
-      "slug": "gift-sets",
+      "id": "seed-demo-category-chargers",
+      "name": "Chargers & Power",
+      "name_km": "ឆ្នាំងសាក និងថ្ម",
+      "slug": "chargers",
       "sort_order": 13,
+      "is_active": true
+    },
+    {
+      "id": "seed-demo-category-airpop",
+      "name": "AirPop Wellness",
+      "name_km": "ផលិតផល AirPop",
+      "slug": "airpop-wellness",
+      "sort_order": 14,
+      "is_active": true
+    },
+    {
+      "id": "seed-demo-category-accessories",
+      "name": "Accessories",
+      "name_km": "គ្រឿងបន្ថែម",
+      "slug": "accessories",
+      "sort_order": 15,
       "is_active": true
     }
   ]

@@ -7,7 +7,7 @@ const EN_COPY = {
     you: "You"
   },
   titles: {
-    home: "Malis Care",
+    home: "Cambodia Deals",
     search: "Search",
     products: "Products",
     orders: "Orders",
@@ -35,7 +35,7 @@ const EN_COPY = {
     searchPlaceholder: "Search products..."
   },
   heroEyebrowSuffix: "Member",
-  heroTitle: "Welcome to Malis Care",
+  heroTitle: "Welcome to Cambodia Deals",
   heroSubtitle: "Product highlights will appear here when available.",
   exploreCatalog: "Browse Products",
   viewProduct: "View Product",
@@ -99,7 +99,7 @@ const EN_COPY = {
   alerts: {
     heading: "Alerts",
     caughtUp: "You are caught up on all member alerts.",
-    unreadSuffix: "unread updates from Malis Care.",
+    unreadSuffix: "unread updates from Cambodia Deals.",
     markAllRead: "Mark all read",
     clearRead: "Clear read",
     allTab: "All",
@@ -109,8 +109,8 @@ const EN_COPY = {
     markRead: "Mark read"
   },
   about: {
-    eyebrow: "BE Cambodia \xB7 Malis Care",
-    heading: "About Malis Care",
+    eyebrow: "BE Cambodia \xB7 Cambodia Deals",
+    heading: "About Cambodia Deals",
     body: "Store information and product details will appear here once configured.",
     browseProducts: "Browse All Products",
     contactUs: "Contact US",
@@ -197,7 +197,7 @@ const KM_COPY = {
     you: "\u17A2\u17D2\u1793\u1780"
   },
   titles: {
-    home: "Malis Care",
+    home: "Cambodia Deals",
     search: "\u179F\u17D2\u179C\u17C2\u1784\u179A\u1780",
     products: "\u1795\u179B\u17B7\u178F\u1795\u179B",
     orders: "\u1780\u17B6\u179A\u1794\u1789\u17D2\u1787\u17B6\u1791\u17B7\u1789",
@@ -225,7 +225,7 @@ const KM_COPY = {
     searchPlaceholder: "ស្វែងរកផលិតផល..."
   },
   heroEyebrowSuffix: "\u179F\u1798\u17B6\u1787\u17B7\u1780",
-  heroTitle: "សូមស្វាគមន៍មកកាន់ Malis Care",
+  heroTitle: "សូមស្វាគមន៍មកកាន់ Cambodia Deals",
   heroSubtitle: "ផលិតផលនឹងបង្ហាញនៅទីនេះនៅពេលមាន។",
   exploreCatalog: "\u1798\u17BE\u179B\u1795\u179B\u17B7\u178F\u1795\u179B",
   viewProduct: "\u1798\u17BE\u179B\u179B\u1798\u17D2\u17A2\u17B7\u178F",
@@ -289,7 +289,7 @@ const KM_COPY = {
   alerts: {
     heading: "\u178A\u17C6\u178E\u17B9\u1784",
     caughtUp: "\u17A2\u17D2\u1793\u1780\u1794\u17B6\u1793\u17A2\u17B6\u1793\u178A\u17C6\u178E\u17B9\u1784\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB\u179A\u17BD\u1785\u17A0\u17BE\u1799\u17D4",
-    unreadSuffix: "\u178A\u17C6\u178E\u17B9\u1784\u1790\u17D2\u1798\u17B8\u1796\u17B8 Malis Care\u17D4",
+    unreadSuffix: "\u178A\u17C6\u178E\u17B9\u1784\u1790\u17D2\u1798\u17B8\u1796\u17B8 Cambodia Deals\u17D4",
     markAllRead: "\u179F\u1798\u17D2\u1782\u17B6\u179B\u17CB\u1790\u17B6\u1794\u17B6\u1793\u17A2\u17B6\u1793\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB",
     clearRead: "\u179F\u1798\u17D2\u17A2\u17B6\u178F\u178A\u17C6\u178E\u17B9\u1784\u1794\u17B6\u1793\u17A2\u17B6\u1793",
     allTab: "\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB",
@@ -299,8 +299,8 @@ const KM_COPY = {
     markRead: "\u1794\u17B6\u1793\u17A2\u17B6\u1793"
   },
   about: {
-    eyebrow: "BE Cambodia \xB7 Malis Care",
-    heading: "អំពី Malis Care",
+    eyebrow: "BE Cambodia \xB7 Cambodia Deals",
+    heading: "អំពី Cambodia Deals",
     body: "ព័ត៌មានអំពីហាង និងផលិតផលនឹងបង្ហាញនៅទីនេះបន្ទាប់ពីបានកំណត់រួច។",
     browseProducts: "\u1798\u17BE\u179B\u1795\u179B\u17B7\u178F\u1795\u179B\u1791\u17B6\u17C6\u1784\u17A2\u179F\u17CB",
     contactUs: "\u1791\u17C6\u1793\u17B6\u1780\u17CB\u1791\u17C6\u1793\u1784",

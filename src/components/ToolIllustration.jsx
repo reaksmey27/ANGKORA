@@ -1,4 +1,45 @@
+import {
+  BatteryCharging,
+  Cable,
+  Headphones,
+  Keyboard,
+  Mouse,
+  PlugZap,
+  ShieldCheck,
+  Smartphone,
+  Tablet,
+  Usb,
+  Wind,
+} from "lucide-react";
+
+const DEVICE_ICONS = {
+  earbuds: Headphones,
+  mask: Wind,
+  headphones: Headphones,
+  keyboard: Keyboard,
+  mouse: Mouse,
+  phone: Smartphone,
+  "phone-case": ShieldCheck,
+  charger: PlugZap,
+  powerbank: BatteryCharging,
+  cable: Cable,
+  stand: Tablet,
+  hub: Usb,
+  "nasal-strip": Wind,
+  "mouth-tape": Wind,
+};
+
 function ToolIllustration({ kind }) {
+  const DeviceIcon = DEVICE_ICONS[kind];
+  if (DeviceIcon) {
+    return (
+      <div className="flex h-full w-full items-center justify-center bg-gradient-to-br from-emerald-50 via-slate-50 to-teal-100 p-6 dark:from-slate-900 dark:via-slate-800 dark:to-emerald-950">
+        <div className="flex h-28 w-28 items-center justify-center rounded-[2rem] border border-white/80 bg-white/80 text-emerald-700 shadow-lg shadow-emerald-950/10 dark:border-white/10 dark:bg-slate-900/70 dark:text-emerald-300">
+          <DeviceIcon className="h-16 w-16" strokeWidth={1.5} aria-hidden="true" />
+        </div>
+      </div>
+    );
+  }
   return (
     <div className="w-full h-full flex items-center justify-center bg-gradient-to-br from-[#F5F1EA] via-[#EFE9DF] to-[#E5DDD0] dark:from-[#23201C] dark:via-[#1B1916] dark:to-[#141311] p-6">
       {kind === "ysl-libre" && (

@@ -11,6 +11,7 @@ import {
   Trash2,
 } from "lucide-react";
 import { adminSupabase } from "../../../services/adminSupabase";
+import { ToolIllustration } from "../../../components/ToolIllustration";
 import {
   ConfirmProductDeleteDialog,
   ProductDetailsDialog,
@@ -50,6 +51,8 @@ function ProductImage({ product, className = "" }) {
           alt=""
           className="h-full w-full object-cover"
         />
+      ) : product.illustration_key ? (
+        <ToolIllustration kind={product.illustration_key} />
       ) : (
         <ImagePlus className="h-8 w-8 text-stone-400" />
       )}

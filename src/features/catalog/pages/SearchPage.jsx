@@ -68,7 +68,7 @@ function SearchPage({
             type="search"
             value={query}
             onChange={(e) => setQuery(e.target.value)}
-            aria-label="Search Malis products and ingredients"
+            aria-label="Search products and details"
             placeholder={copy.search.placeholder}
             className="w-full min-h-[46px] pl-10 pr-10 rounded-2xl bg-stone-50 dark:bg-stone-900 border border-stone-200/90 dark:border-stone-800 text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
           />

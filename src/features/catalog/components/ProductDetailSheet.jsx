@@ -151,19 +151,20 @@ function ProductDetailSheet({
         <div className="px-5 pt-3 pb-4 border-b border-stone-200/80 dark:border-stone-800/80 flex items-start justify-between gap-4">
           <div>
             <p className="text-xs text-stone-500 dark:text-stone-400 font-mono-tabular">
-              {product.brand && (
-                <>
-                  <span className="font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7] font-sans">
-                    {product.brand}
+              {[product.brand, product.sku, product.volume, product.availability]
+                .filter(Boolean)
+                .map((value, index) => (
+                  <span key={`${value}-${index}`}>
+                    {index > 0 && <span aria-hidden="true">{" \xB7 "}</span>}
+                    {product.brand === value && index === 0 ? (
+                      <span className="font-semibold uppercase tracking-wider text-[#059669] dark:text-[#6EE7B7] font-sans">
+                        {value}
+                      </span>
+                    ) : (
+                      value
+                    )}
                   </span>
-                  <span aria-hidden="true">{" \xB7 "}</span>
-                </>
-              )}
-              <span>{product.sku}</span>
-              <span aria-hidden="true">{" \xB7 "}</span>
-              <span>{product.volume}</span>
-              <span aria-hidden="true">{" \xB7 "}</span>
-              <span>{product.availability}</span>
+                ))}
             </p>
             <div className="mt-1 flex flex-wrap items-baseline gap-2">
               <h2
@@ -252,14 +253,11 @@ function ProductDetailSheet({
             </div>
           )}
           <div className="space-y-2">
-            <p className="text-xs font-medium text-[#059669] dark:text-[#6EE7B7]">
-              {product.ritualStep}
-            </p>
             <p className="text-sm leading-relaxed text-stone-700 dark:text-stone-300">
               {product.description}
             </p>
             <p className="text-xs text-stone-500 dark:text-stone-400 pt-1">
-              {"Signature notes / key ingredients: "}
+              {"Features / specifications: "}
               {product.keyIngredients.join(" \xB7 ")}
             </p>
           </div>

@@ -42,6 +42,7 @@ async function upload(bucket, storagePath, filePath) {
 
 const products = input.products.map(({ image, ...product }) => ({
   ...product,
+  image_url: image ? product.image_url ?? null : null,
   created_at: timestamp,
   updated_at: timestamp,
 }));
@@ -84,7 +85,60 @@ const { error: productError } = await supabase
   .upsert(products, { onConflict: "id" });
 fail("Unable to insert demo products", productError);
 
+const seededCategoryIds = new Set(
+  (input.categories ?? []).map((category) => category.id),
+);
+const { data: existingDemoCategories, error: categoryListError } = await supabase
+  .from("catalog_categories")
+  .select("id, slug, image_path")
+  .like("id", "seed-demo-category-%");
+fail("Unable to check old demo categories", categoryListError);
+for (const category of existingDemoCategories ?? []) {
+  if (seededCategoryIds.has(category.id)) continue;
+  const { count, error: productCountError } = await supabase
+    .from("catalog_items")
+    .select("id", { count: "exact", head: true })
+    .eq("category_slug", category.slug);
+  fail(`Unable to check products in ${category.name ?? category.slug}`, productCountError);
+  if (count > 0) continue;
+  const { error: deleteCategoryError } = await supabase
+    .from("catalog_categories")
+    .delete()
+    .eq("id", category.id);
+  fail(`Unable to remove old demo category ${category.slug}`, deleteCategoryError);
+  if (category.image_path?.startsWith(`demo-seed/${category.id}/`)) {
+    const { error: cleanupError } = await supabase.storage
+      .from("category-images")
+      .remove([category.image_path]);
+    fail(`Unable to remove old demo category image ${category.slug}`, cleanupError);
+  }
+}
+
 for (const { id, name, image } of input.products) {
+  if (!image) {
+    const { data: existingImages, error: imageQueryError } = await supabase
+      .from("product_images")
+      .select("storage_path")
+      .eq("product_id", id);
+    fail(`Unable to check images for ${id}`, imageQueryError);
+    const seededPaths = (existingImages ?? [])
+      .map((row) => row.storage_path)
+      .filter((storagePath) => storagePath.startsWith(`demo-seed/${id}/`));
+    if (seededPaths.length) {
+      const { error: unlinkError } = await supabase
+        .from("product_images")
+        .delete()
+        .eq("product_id", id)
+        .in("storage_path", seededPaths);
+      fail(`Unable to unlink demo images for ${id}`, unlinkError);
+      const { error: storageError } = await supabase
+        .storage
+        .from("product-images")
+        .remove(seededPaths);
+      fail(`Unable to remove demo images for ${id}`, storageError);
+    }
+    continue;
+  }
   const storagePath = `demo-seed/${id}/product.jpg`;
   await upload("product-images", storagePath, image);
   const { error } = await supabase.from("product_images").upsert(

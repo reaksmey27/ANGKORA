@@ -5,6 +5,7 @@ import {
   PRODUCT_IMAGE_TYPES,
   validateProductImages,
 } from "../../../services/adminProducts";
+import { ToolIllustration } from "../../../components/ToolIllustration";
 
 const currencyFormatter = new Intl.NumberFormat("en-US", {
   style: "currency",
@@ -306,11 +307,11 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
           </label>
 
           <label className="block text-sm font-medium text-stone-700">
-            Key ingredients / details
+            Features / specifications
             <input
               value={form.key_ingredients}
               onChange={setField("key_ingredients")}
-              placeholder="Separate items with commas"
+              placeholder="Separate features with commas"
               className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
             />
           </label>
@@ -520,7 +521,7 @@ function ProductDetailsDialog({ product, categories, onEdit, onClose }) {
             <X className="h-5 w-5" />
           </button>
         </header>
-        {imageUrls.length > 0 && (
+        {imageUrls.length > 0 ? (
           <div className="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
             {imageUrls.map((url, index) => (
               <img
@@ -531,7 +532,11 @@ function ProductDetailsDialog({ product, categories, onEdit, onClose }) {
               />
             ))}
           </div>
-        )}
+        ) : product.illustration_key ? (
+          <div className="mt-5 aspect-[16/8] overflow-hidden rounded-xl border border-stone-200">
+            <ToolIllustration kind={product.illustration_key} />
+          </div>
+        ) : null}
         <dl className="mt-5 grid gap-4 sm:grid-cols-2">
           <div>
             <dt className="text-xs text-stone-500">Status</dt>
@@ -567,7 +572,7 @@ function ProductDetailsDialog({ product, categories, onEdit, onClose }) {
           </div>
           {product.key_ingredients?.length > 0 && (
             <div className="sm:col-span-2">
-              <dt className="text-xs text-stone-500">Key details</dt>
+              <dt className="text-xs text-stone-500">Features / specifications</dt>
               <dd className="mt-1 text-sm text-stone-700">
                 {product.key_ingredients.join(", ")}
               </dd>

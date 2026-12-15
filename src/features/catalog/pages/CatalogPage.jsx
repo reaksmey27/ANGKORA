@@ -88,7 +88,7 @@ function CatalogPage({
             type="search"
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            aria-label="Search Malis luxury products"
+            aria-label="Search products"
             placeholder={copy.common.searchPlaceholder}
             className="w-full min-h-[44px] pl-10 pr-4 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.04)] text-sm text-stone-900 dark:text-stone-100 placeholder:text-stone-400 focus:outline-none focus:ring-2 focus:ring-[#059669] dark:focus:ring-[#047857]"
           />
@@ -96,7 +96,7 @@ function CatalogPage({
       </div>
       {brandNames.length > 1 && (
         <div
-          aria-label="Filter by luxury brand"
+          aria-label="Filter by brand"
           className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
         >
           <button
