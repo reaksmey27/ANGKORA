@@ -501,53 +501,7 @@
       "image_url": null
     }
   ],
-  "banners": [
-    {
-      "id": "d0000000-0000-4000-8000-000000000001",
-      "title": "[DEMO] Discover Cambodia Deals",
-      "title_km": "ទិន្នន័យសាកល្បង៖ ស្វែងរក Cambodia Deals",
-      "description": "Sample homepage banner. Replace the copy and artwork before publishing.",
-      "destination_url": "/",
-      "desktop_image": "src/assets/images/hero_luxury_beauty_1796810726515.jpg",
-      "mobile_image": "src/assets/images/hero_luxury_beauty_1796810726515.jpg"
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000002",
-      "title": "[DEMO] Kenz Hair Care",
-      "title_km": "ទិន្នន័យសាកល្បង៖ ផលិតផលថែរក្សាសក់ Kenz",
-      "description": "Sample hair care promotion. Verify the campaign details before publishing.",
-      "destination_url": "/products",
-      "desktop_image": "src/assets/images/hero_kenz_truffle_1796803677800.jpg",
-      "mobile_image": "src/assets/images/hero_kenz_truffle_1796803677800.jpg"
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000003",
-      "title": "[DEMO] Beauty Favorites",
-      "title_km": "ទិន្នន័យសាកល្បង៖ ផលិតផលសម្រស់ពេញនិយម",
-      "description": "Sample beauty collection banner for layout review.",
-      "destination_url": "/products",
-      "desktop_image": "src/assets/images/hero_luxury_beauty_1796810726515.jpg",
-      "mobile_image": "src/assets/images/hero_kenz_truffle_1796803677800.jpg"
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000004",
-      "title": "[DEMO] Fragrance Collection",
-      "title_km": "ទិន្នន័យសាកល្បង៖ កម្រងទឹកអប់",
-      "description": "Sample fragrance banner. Confirm products and pricing before activation.",
-      "destination_url": "/products",
-      "desktop_image": "src/assets/images/chanel_atelier_flacon_1796810726011.jpg",
-      "mobile_image": "src/assets/images/dior_couture_parfum_1796810725729.jpg"
-    },
-    {
-      "id": "d0000000-0000-4000-8000-000000000005",
-      "title": "[DEMO] Seasonal Offers",
-      "title_km": "ទិន្នន័យសាកល្បង៖ ការផ្តល់ជូនតាមរដូវកាល",
-      "description": "Sample seasonal offer banner. Add approved offer terms before publishing.",
-      "destination_url": "/products",
-      "desktop_image": "src/assets/images/hero_luxury_beauty_1796810726515.jpg",
-      "mobile_image": "src/assets/images/hero_kenz_truffle_1796803677800.jpg"
-    }
-  ],
+  "banners": [],
   "categories": [
     {
       "id": "seed-demo-category-audio",
