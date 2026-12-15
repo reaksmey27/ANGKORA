@@ -192,6 +192,9 @@ function mapProfile(row: Record<string, unknown>) {
 }
 
 function mapItem(row: Record<string, unknown>, imageUrls: string[] = []) {
+  const allImageUrls = row.image_url
+    ? [String(row.image_url), ...imageUrls]
+    : imageUrls;
   return {
     id: row.id,
     sku: row.sku ?? undefined,
@@ -202,8 +205,8 @@ function mapItem(row: Record<string, unknown>, imageUrls: string[] = []) {
     category: row.category_slug ?? "",
     description: row.description ?? "",
     keyIngredients: row.key_ingredients ?? [],
-    imageUrl: imageUrls[0] ?? row.image_url ?? undefined,
-    imageUrls,
+    imageUrl: allImageUrls[0] ?? undefined,
+    imageUrls: allImageUrls,
     illustrationKey: row.illustration_key ?? undefined,
     priceUsd: row.price_usd == null ? undefined : Number(row.price_usd),
     originalPriceUsd: row.original_price_usd == null
@@ -212,6 +215,18 @@ function mapItem(row: Record<string, unknown>, imageUrls: string[] = []) {
     discountPercent: row.discount_percent ?? undefined,
     featured: row.featured === true,
   };
+}
+
+function getBannerImageUrl(supabase: any, bucket: string, value: unknown) {
+  if (typeof value !== "string" || !value.trim()) return null;
+  const path = String(value ?? "");
+  try {
+    const url = new URL(path);
+    if (["http:", "https:"].includes(url.protocol)) return path;
+  } catch {
+    // Storage object paths are not absolute URLs.
+  }
+  return supabase.storage.from(bucket).getPublicUrl(path).data.publicUrl;
 }
 
 function mapInquiry(row: Record<string, unknown>) {
@@ -425,6 +440,7 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
   const banners = bannerResult.data
     .filter(
       (row) =>
+        (row.desktop_image_path || row.mobile_image_path) &&
         (!row.starts_at || new Date(row.starts_at).getTime() <= now) &&
         (!row.ends_at || new Date(row.ends_at).getTime() > now),
     )
@@ -434,12 +450,16 @@ async function getBootstrap(supabase: ReturnType<typeof createServiceClient>, pr
       titleKm: row.title_km,
       description: row.description ?? "",
       destinationUrl: row.destination_url ?? null,
-      desktopImageUrl: supabase.storage
-        .from(bannerImageBucket)
-        .getPublicUrl(String(row.desktop_image_path)).data.publicUrl,
-      mobileImageUrl: supabase.storage
-        .from(bannerImageBucket)
-        .getPublicUrl(String(row.mobile_image_path)).data.publicUrl,
+      desktopImageUrl: getBannerImageUrl(
+        supabase,
+        bannerImageBucket,
+        row.desktop_image_path,
+      ),
+      mobileImageUrl: getBannerImageUrl(
+        supabase,
+        bannerImageBucket,
+        row.mobile_image_path,
+      ),
       sortOrder: row.sort_order,
     }));
 

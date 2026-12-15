@@ -33,24 +33,20 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
         : String(product.discount_percent),
     featured: Boolean(product?.featured),
     is_published: Boolean(product?.is_published),
-    image_url: product?.image_url ?? null,
+    image_url: product?.image_url ?? "",
     illustration_key: product?.illustration_key ?? null,
     seller_name: product?.seller_name ?? "",
     seller_contact: product?.seller_contact ?? "",
   }));
   const [files, setFiles] = useState([]);
   const [removedImageIds, setRemovedImageIds] = useState(() => new Set());
-  const [clearLegacyImage, setClearLegacyImage] = useState(false);
   const [previews, setPreviews] = useState([]);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
   const existingImages = (product?.images ?? []).filter(
     (image) => !removedImageIds.has(image.id),
   );
-  const legacyImage =
-    product?.image_url &&
-    (product.images?.length ?? 0) === 0 &&
-    !clearLegacyImage;
+  const legacyImage = Boolean(form.image_url.trim());
   const currentImageCount = existingImages.length + Number(Boolean(legacyImage));
 
   useEffect(() => {
@@ -79,9 +75,10 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
     try {
       validateProductImages(
         [...files, ...selectedFiles],
-        currentImageCount,
+        existingImages.length,
       );
       setFiles((current) => [...current, ...selectedFiles]);
+      setForm((current) => ({ ...current, image_url: "" }));
       setError("");
     } catch (fileError) {
       setError(fileError.message);
@@ -117,7 +114,7 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
           .split(",")
           .map((ingredient) => ingredient.trim())
           .filter(Boolean),
-        image_url: clearLegacyImage ? null : form.image_url,
+        image_url: form.image_url.trim() || null,
       };
       await onSave({
         product,
@@ -372,24 +369,42 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
               </label>
             </div>
 
+            <label className="block text-sm font-medium text-stone-700">
+              Image URL (optional)
+              <input
+                type="url"
+                inputMode="url"
+                maxLength={2048}
+                value={form.image_url}
+                onChange={(event) => {
+                  setField("image_url")(event);
+                  setFiles([]);
+                }}
+                placeholder="https://example.com/product-image.jpg"
+                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
+              />
+              <span className="mt-1 block text-xs font-normal text-stone-500">
+                Use a public HTTP(S) image URL or upload image files.
+              </span>
+            </label>
+
             {legacyImage && (
               <div className="flex items-center gap-3 rounded-xl border border-stone-200 p-3">
                 <img
-                  src={product.image_url}
+                  src={form.image_url}
                   alt=""
                   className="h-16 w-16 rounded-lg object-cover"
                 />
                 <div className="min-w-0 flex-1">
                   <p className="text-sm font-medium text-stone-700">
-                    Existing cover image
-                  </p>
-                  <p className="text-xs text-stone-500">
-                    This image uses the product’s legacy URL.
+                    Product image from URL
                   </p>
                 </div>
                 <button
                   type="button"
-                  onClick={() => setClearLegacyImage(true)}
+                  onClick={() =>
+                    setForm((current) => ({ ...current, image_url: "" }))
+                  }
                   aria-label="Remove existing cover image"
                   className="rounded-lg p-2 text-stone-500 hover:bg-red-50 hover:text-red-700"
                 >
@@ -443,10 +458,15 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
                   </button>
                 </div>
               ))}
-              {product?.image_url && !legacyImage && product.images?.length === 0 && (
+              {product?.image_url && !form.image_url.trim() && product.images?.length === 0 && (
                 <button
                   type="button"
-                  onClick={() => setClearLegacyImage(false)}
+                  onClick={() =>
+                    setForm((current) => ({
+                      ...current,
+                      image_url: product.image_url,
+                    }))
+                  }
                   className="rounded-xl border border-dashed border-stone-300 p-4 text-xs text-stone-500"
                 >
                   Undo removal of legacy image
@@ -486,12 +506,10 @@ function ProductDetailsDialog({ product, categories, onEdit, onClose }) {
   const category = categories.find(
     (item) => item.slug === product.category_slug,
   );
-  const imageUrls =
-    product.images?.length > 0
-      ? product.images.map((image) => image.url)
-      : product.image_url
-        ? [product.image_url]
-        : [];
+  const imageUrls = [
+    product.image_url,
+    ...(product.images ?? []).map((image) => image.url),
+  ].filter(Boolean);
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 p-3 sm:p-6">
       <section

@@ -70,33 +70,33 @@ function BannerFormDialog({ banner, onClose, onSave }) {
     starts_at: toLocalDateTime(banner?.starts_at),
     ends_at: toLocalDateTime(banner?.ends_at),
     is_active: banner?.is_active ?? true,
+    image_url:
+      banner?.desktopImageSource || banner?.mobileImageSource || "",
   }));
-  const [desktopFile, setDesktopFile] = useState(null);
-  const [mobileFile, setMobileFile] = useState(null);
-  const [previews, setPreviews] = useState({ desktop: "", mobile: "" });
+  const [imageFile, setImageFile] = useState(null);
+  const [preview, setPreview] = useState("");
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState("");
 
   useEffect(() => {
-    const desktop = desktopFile ? URL.createObjectURL(desktopFile) : "";
-    const mobile = mobileFile ? URL.createObjectURL(mobileFile) : "";
-    setPreviews({ desktop, mobile });
+    const image = imageFile ? URL.createObjectURL(imageFile) : "";
+    setPreview(image);
     return () => {
-      if (desktop) URL.revokeObjectURL(desktop);
-      if (mobile) URL.revokeObjectURL(mobile);
+      if (image) URL.revokeObjectURL(image);
     };
-  }, [desktopFile, mobileFile]);
+  }, [imageFile]);
 
-  const handleImageChange = (kind) => (event) => {
+  const handleImageChange = (event) => {
     const selected = event.currentTarget.files?.[0] ?? null;
     event.currentTarget.value = "";
     if (!selected) return;
     try {
-      validateBannerImage(selected, kind);
-      (kind === "Desktop" ? setDesktopFile : setMobileFile)(selected);
+      validateBannerImage(selected, "Banner");
+      setImageFile(selected);
+      setForm((current) => ({ ...current, image_url: "" }));
       setError("");
     } catch (fileError) {
-      (kind === "Desktop" ? setDesktopFile : setMobileFile)(null);
+      setImageFile(null);
       setError(fileError.message);
     }
   };
@@ -105,10 +105,9 @@ function BannerFormDialog({ banner, onClose, onSave }) {
     event.preventDefault();
     setError("");
     try {
-      validateBannerImage(desktopFile, "Desktop", !banner);
-      validateBannerImage(mobileFile, "Mobile", !banner);
+      validateBannerImage(imageFile, "Banner", !banner && !form.image_url.trim());
       setSaving(true);
-      await onSave({ form, desktopFile, mobileFile });
+      await onSave({ form, imageFile });
     } catch (saveError) {
       setError(saveError.message || "Unable to save banner.");
       setSaving(false);
@@ -116,8 +115,8 @@ function BannerFormDialog({ banner, onClose, onSave }) {
   };
 
   const acceptedTypes = [...BANNER_IMAGE_TYPES].join(",");
-  const desktopImage = previews.desktop || banner?.desktopImageUrl || "";
-  const mobileImage = previews.mobile || banner?.mobileImageUrl || "";
+  const image =
+    preview || form.image_url || banner?.desktopImageUrl || banner?.mobileImageUrl || "";
   const imageSizeLimit = MAX_BANNER_IMAGE_SIZE / (1024 * 1024);
 
   return (
@@ -238,79 +237,71 @@ function BannerFormDialog({ banner, onClose, onSave }) {
           <section aria-label="Banner images" className="space-y-3">
             <div>
               <h3 className="text-sm font-semibold text-stone-800">
-                Banner images
+                Banner image
               </h3>
               <p className="mt-1 text-xs text-stone-500">
-                Use a wide desktop image and a portrait mobile image. JPEG,
-                PNG, WebP, or AVIF, up to {imageSizeLimit} MB each.
+                One image is used for both desktop and mobile. JPEG, PNG,
+                WebP, or AVIF, up to {imageSizeLimit} MB.
               </p>
             </div>
-            <div className="grid gap-4 sm:grid-cols-2">
-              {[
-                {
-                  kind: "Desktop",
-                  file: desktopFile,
-                  image: desktopImage,
-                  onChange: handleImageChange("Desktop"),
-                  className: "aspect-[16/7]",
-                  setFile: setDesktopFile,
-                },
-                {
-                  kind: "Mobile",
-                  file: mobileFile,
-                  image: mobileImage,
-                  onChange: handleImageChange("Mobile"),
-                  className: "mx-auto aspect-[9/16] max-h-64 w-36",
-                  setFile: setMobileFile,
-                },
-              ].map((image) => (
-                <div
-                  key={image.kind}
-                  className="space-y-2 rounded-xl border border-stone-200 p-3"
-                >
-                  <p className="text-xs font-semibold uppercase tracking-wide text-stone-600">
-                    {image.kind} image *
-                  </p>
-                  <BannerImagePreview
-                    url={image.image}
-                    className={`${image.className} rounded-lg border border-stone-100`}
+            <div className="space-y-3 rounded-xl border border-stone-200 p-3">
+              <p className="text-xs font-semibold uppercase tracking-wide text-stone-600">
+                Image *
+              </p>
+              <BannerImagePreview
+                url={image}
+                className="aspect-[16/7] rounded-lg border border-stone-100"
+              />
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-stone-300 px-3 text-xs font-medium text-stone-700 hover:bg-stone-50">
+                  <ImagePlus className="h-4 w-4" />
+                  {image ? "Replace image" : "Choose image"}
+                  <input
+                    type="file"
+                    accept={acceptedTypes}
+                    onChange={handleImageChange}
+                    disabled={saving}
+                    className="sr-only"
                   />
-                  <div className="flex flex-wrap items-center justify-between gap-2">
-                    <label className="inline-flex min-h-9 cursor-pointer items-center gap-2 rounded-lg border border-stone-300 px-3 text-xs font-medium text-stone-700 hover:bg-stone-50">
-                      <ImagePlus className="h-4 w-4" />
-                      {image.image ? "Replace image" : "Choose image"}
-                      <input
-                        type="file"
-                        accept={acceptedTypes}
-                        onChange={image.onChange}
-                        disabled={saving}
-                        className="sr-only"
-                      />
-                    </label>
-                    {image.file && (
-                      <button
-                        type="button"
-                        disabled={saving}
-                        onClick={() => image.setFile(null)}
-                        className="text-xs font-medium text-red-700 hover:underline"
-                      >
-                        Remove selection
-                      </button>
-                    )}
-                  </div>
-                  {image.file && (
-                    <p className="truncate text-xs text-stone-500">
-                      {image.file.name}
-                    </p>
-                  )}
-                  {!banner && !image.file && (
-                    <p className="text-xs text-amber-700">
-                      Select a {image.kind.toLowerCase()} image to create this
-                      banner.
-                    </p>
-                  )}
-                </div>
-              ))}
+                </label>
+                {imageFile && (
+                  <button
+                    type="button"
+                    disabled={saving}
+                    onClick={() => setImageFile(null)}
+                    className="text-xs font-medium text-red-700 hover:underline"
+                  >
+                    Remove selection
+                  </button>
+                )}
+              </div>
+              {imageFile && (
+                <p className="truncate text-xs text-stone-500">
+                  {imageFile.name}
+                </p>
+              )}
+              <label className="block text-xs font-medium text-stone-600">
+                Or use a public image URL
+                <input
+                  type="url"
+                  inputMode="url"
+                  maxLength={2048}
+                  value={form.image_url}
+                  onChange={(event) => {
+                    const value = event.target.value;
+                    setForm((current) => ({ ...current, image_url: value }));
+                    if (value) setImageFile(null);
+                  }}
+                  placeholder="https://example.com/banner.jpg"
+                  disabled={saving}
+                  className="mt-1.5 min-h-10 w-full rounded-lg border border-stone-300 px-3 text-sm font-normal outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
+                />
+              </label>
+              {!banner && !imageFile && !form.image_url.trim() && (
+                <p className="text-xs text-amber-700">
+                  Choose a file or enter an image URL to create this banner.
+                </p>
+              )}
             </div>
           </section>
 
@@ -652,7 +643,7 @@ function AdminBannersPage() {
     });
   };
 
-  const handleSave = async ({ form, desktopFile, mobileFile }) => {
+  const handleSave = async ({ form, imageFile }) => {
     setError("");
     setNotice(null);
     const payload = {
@@ -667,8 +658,7 @@ function AdminBannersPage() {
         adminSupabase,
         dialog.banner.id,
         payload,
-        desktopFile,
-        mobileFile,
+        imageFile,
       );
       setNotice({
         type: result.warning ? "warning" : "success",
@@ -680,8 +670,7 @@ function AdminBannersPage() {
       await createAdminBanner(
         adminSupabase,
         payload,
-        desktopFile,
-        mobileFile,
+        imageFile,
       );
       setNotice({ type: "success", message: "Banner created successfully." });
     }

@@ -1,3 +1,5 @@
+import { normalizePublicImageUrl } from "../utils/publicImageUrl.js";
+
 const PRODUCT_IMAGE_BUCKET = "product-images";
 const PRODUCT_IMAGE_URL_TTL_SECONDS = 60 * 60;
 const MAX_PRODUCT_IMAGES = 8;
@@ -83,6 +85,10 @@ function validateProductInput(product) {
   ) {
     throw new Error("Discount must be a whole number from 0 to 99.");
   }
+  const imageUrl = normalizePublicImageUrl(
+    product.image_url,
+    "Product image URL",
+  );
   return {
     sku: product.sku?.trim() || null,
     name,
@@ -94,7 +100,7 @@ function validateProductInput(product) {
     key_ingredients: Array.isArray(product.key_ingredients)
       ? product.key_ingredients
       : [],
-    image_url: product.image_url ?? null,
+    image_url: imageUrl,
     illustration_key: product.illustration_key || null,
     price_usd: price,
     original_price_usd:
@@ -336,7 +342,7 @@ async function createAdminProduct(client, input, files = []) {
     ...product,
     id: productId,
     is_published: false,
-    image_url: null,
+    image_url: files.length ? null : product.image_url,
     sort_order: sortOrder,
     created_at: new Date().toISOString(),
     updated_at: new Date().toISOString(),
@@ -427,7 +433,7 @@ async function updateAdminProduct(
     .from("catalog_items")
     .update({
       ...product,
-      image_url: files.length ? null : input.image_url ?? null,
+      image_url: files.length ? null : product.image_url,
       updated_at: new Date().toISOString(),
     })
     .eq("id", productId)

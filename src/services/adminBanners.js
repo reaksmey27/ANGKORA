@@ -1,3 +1,8 @@
+import {
+  isExternalImageUrl,
+  normalizePublicImageUrl,
+} from "../utils/publicImageUrl.js";
+
 const BANNER_IMAGE_BUCKET = "banner-images";
 const MAX_BANNER_IMAGE_SIZE = 10 * 1024 * 1024;
 const BANNER_IMAGE_TYPES = new Set([
@@ -106,14 +111,23 @@ function validateBannerImage(file, label, required = false) {
 }
 
 function mapBanner(client, banner) {
+  const getImageUrl = (path) => {
+    if (!path) return null;
+    if (isExternalImageUrl(path)) return path;
+    return client.storage
+      .from(BANNER_IMAGE_BUCKET)
+      .getPublicUrl(path).data?.publicUrl ?? null;
+  };
   return {
     ...banner,
-    desktopImageUrl: client.storage
-      .from(BANNER_IMAGE_BUCKET)
-      .getPublicUrl(banner.desktop_image_path).data?.publicUrl,
-    mobileImageUrl: client.storage
-      .from(BANNER_IMAGE_BUCKET)
-      .getPublicUrl(banner.mobile_image_path).data?.publicUrl,
+    desktopImageUrl: getImageUrl(banner.desktop_image_path),
+    desktopImageSource: isExternalImageUrl(banner.desktop_image_path)
+      ? banner.desktop_image_path
+      : "",
+    mobileImageUrl: getImageUrl(banner.mobile_image_path),
+    mobileImageSource: isExternalImageUrl(banner.mobile_image_path)
+      ? banner.mobile_image_path
+      : "",
   };
 }
 
@@ -183,13 +197,15 @@ async function removeBannerImages(client, paths) {
 async function createAdminBanner(
   client,
   input,
-  desktopFile,
-  mobileFile,
+  imageFile,
 ) {
   assertClient(client);
   const banner = validateBannerInput(input);
-  validateBannerImage(desktopFile, "Desktop", true);
-  validateBannerImage(mobileFile, "Mobile", true);
+  validateBannerImage(imageFile, "Banner");
+  const imageUrl = normalizePublicImageUrl(input.image_url, "Banner image URL");
+  if (!imageFile && !imageUrl) {
+    throw new Error("Choose a banner image or enter its public URL.");
+  }
   const { data: orderRows, error: orderError } = await client
     .from("banners")
     .select("sort_order")
@@ -200,28 +216,18 @@ async function createAdminBanner(
   const id = crypto.randomUUID();
   const uploadedPaths = [];
   try {
-    const desktopPath = await uploadBannerImage(
-      client,
-      id,
-      "desktop",
-      desktopFile,
-    );
-    uploadedPaths.push(desktopPath);
-    const mobilePath = await uploadBannerImage(
-      client,
-      id,
-      "mobile",
-      mobileFile,
-    );
-    uploadedPaths.push(mobilePath);
+    const imagePath = imageFile
+      ? await uploadBannerImage(client, id, "banner", imageFile)
+      : imageUrl;
+    if (imageFile) uploadedPaths.push(imagePath);
 
     const { data, error } = await client
       .from("banners")
       .insert({
         ...banner,
         id,
-        desktop_image_path: desktopPath,
-        mobile_image_path: mobilePath,
+        desktop_image_path: imagePath,
+        mobile_image_path: imagePath,
         sort_order: (orderRows?.[0]?.sort_order ?? -1) + 1,
         created_at: new Date().toISOString(),
         updated_at: new Date().toISOString(),
@@ -245,13 +251,12 @@ async function updateAdminBanner(
   client,
   bannerId,
   input,
-  desktopFile = null,
-  mobileFile = null,
+  imageFile = null,
 ) {
   assertClient(client);
   const banner = validateBannerInput(input);
-  validateBannerImage(desktopFile, "Desktop");
-  validateBannerImage(mobileFile, "Mobile");
+  validateBannerImage(imageFile, "Banner");
+  const imageUrl = normalizePublicImageUrl(input.image_url, "Banner image URL");
   const { data: existing, error: existingError } = await client
     .from("banners")
     .select("id, desktop_image_path, mobile_image_path")
@@ -264,23 +269,18 @@ async function updateAdminBanner(
   let desktopPath = existing.desktop_image_path;
   let mobilePath = existing.mobile_image_path;
   try {
-    if (desktopFile) {
+    if (imageFile) {
       desktopPath = await uploadBannerImage(
         client,
         bannerId,
-        "desktop",
-        desktopFile,
+        "banner",
+        imageFile,
       );
+      mobilePath = desktopPath;
       uploadedPaths.push(desktopPath);
-    }
-    if (mobileFile) {
-      mobilePath = await uploadBannerImage(
-        client,
-        bannerId,
-        "mobile",
-        mobileFile,
-      );
-      uploadedPaths.push(mobilePath);
+    } else if (imageUrl) {
+      desktopPath = imageUrl;
+      mobilePath = imageUrl;
     }
     const { data, error } = await client
       .from("banners")
@@ -295,10 +295,10 @@ async function updateAdminBanner(
       .single();
     throwQueryError("Unable to save banner", error);
 
-    const oldPaths = [
-      desktopFile ? existing.desktop_image_path : null,
-      mobileFile ? existing.mobile_image_path : null,
-    ].filter(Boolean);
+    const oldPaths = imageFile || imageUrl
+      ? [...new Set([existing.desktop_image_path, existing.mobile_image_path])]
+          .filter((value) => value && !isExternalImageUrl(value))
+      : [];
     const warning = await removeBannerImages(client, oldPaths);
     return { banner: mapBanner(client, data), warning };
   } catch (error) {
@@ -352,7 +352,7 @@ async function deleteAdminBanner(client, banner) {
   const cleanupError = await removeBannerImages(client, [
     banner.desktop_image_path,
     banner.mobile_image_path,
-  ]);
+  ].filter((value) => value && !isExternalImageUrl(value)));
   return cleanupError
     ? `Banner deleted, but its stored images could not be removed: ${cleanupError}`
     : null;

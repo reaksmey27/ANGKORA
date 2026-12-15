@@ -40,7 +40,7 @@ function formatProductDate(value) {
 }
 
 function ProductImage({ product, className = "" }) {
-  const imageUrl = product.images?.[0]?.url || product.image_url;
+  const imageUrl = product.image_url || product.images?.[0]?.url;
   return (
     <div
       className={`flex items-center justify-center overflow-hidden bg-stone-100 ${className}`}
@@ -630,7 +630,7 @@ function AdminProductsPage() {
           <ul className="divide-y divide-stone-100">
             {products.map((product) => {
               const imageCount =
-                product.images?.length || Number(Boolean(product.image_url));
+                (product.images?.length ?? 0) + Number(Boolean(product.image_url));
               return (
                 <li
                   key={product.id}
