@@ -16,7 +16,7 @@ function ProductCard({
   const soldOut = /out of stock|sold out|unavailable/i.test(item.availability || "");
 
   return (
-    <article className="event-product-card group relative aspect-square min-w-0 overflow-hidden rounded-3xl bg-stone-200 shadow-sm transition-shadow hover:shadow-lg dark:bg-stone-800">
+    <article className="event-product-card group relative isolate aspect-square min-w-0 overflow-hidden rounded-3xl bg-stone-200 shadow-sm transition-shadow hover:shadow-lg dark:bg-stone-800">
       <button
         type="button"
         onClick={() => onSelect(item)}
@@ -93,10 +93,10 @@ function ProductCard({
         onClick={() => onAdd(item)}
         aria-label={`Add ${item.name} to cart`}
         disabled={soldOut}
-        className={`absolute bottom-3 right-3 z-10 inline-flex h-10 min-w-10 items-center justify-center gap-1 rounded-full text-white shadow-lg transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-50 sm:bottom-4 sm:right-4 sm:h-12 sm:min-w-12 ${quantity > 0 ? "bg-[#059669] px-3 dark:bg-[#047857]" : "bg-[#059669] dark:bg-[#047857]"}`}
+        className={`absolute bottom-3 right-3 z-30 inline-flex h-12 min-w-12 items-center justify-center gap-1 rounded-full border-2 border-white bg-[#047857] text-white shadow-[0_4px_16px_rgba(0,0,0,0.45)] ring-1 ring-black/10 transition-transform hover:scale-105 disabled:cursor-not-allowed disabled:opacity-60 sm:bottom-4 sm:right-4 sm:h-14 sm:min-w-14 ${quantity > 0 ? "px-3" : ""}`}
       >
         {quantity > 0 && <span className="text-xs font-semibold">{quantity}</span>}
-        <Plus className="h-5 w-5" />
+        <Plus className="h-6 w-6" strokeWidth={3} />
       </button>
     </article>
   );
