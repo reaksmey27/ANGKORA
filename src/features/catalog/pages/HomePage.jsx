@@ -10,7 +10,6 @@ import {
 import { getCopy } from "../../../utils/i18n";
 import { ToolIllustration } from "../../../components/ToolIllustration";
 import { normalizeEventTheme } from "../../../utils/eventThemes";
-import { getCategoryDisplayName } from "../../../utils/categoryDisplay";
 import { formatMarketplaceCurrency } from "../../../utils/marketplaceSettings";
 
 function getSafeBannerDestination(destination) {
@@ -37,7 +36,6 @@ function getSafeBannerDestination(destination) {
 
 function HomePage({
   featuredItems,
-  categories = [],
   banners = [],
   activeEvent = null,
   cart,
@@ -77,7 +75,6 @@ function HomePage({
     : [];
   const showHero =
     homepageSections.heroBanner !== false && showHomepageBanners !== false;
-  const showCategories = homepageSections.categories !== false;
   const showFeaturedProducts = homepageSections.featuredProducts !== false;
   const hasManagedBanners = homepageBanners.length > 0;
   const slides = getHomepageSlides(homepageBanners, featuredItems);
@@ -303,45 +300,7 @@ function HomePage({
           </div>
         )}
       </section>}
-      {showCategories && categories.length > 0 && (
-        <section className="event-category-shortcuts space-y-3">
-          <div className="flex items-center justify-between gap-4">
-            <h3 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100">
-              {language === "km" ? "ទិញតាមប្រភេទ" : "Shop by category"}
-            </h3>
-            <button
-              type="button"
-              onClick={() => onNavigate("products")}
-              className="min-h-[40px] px-3.5 rounded-xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-xs font-medium text-[#059669] dark:text-[#6EE7B7]"
-            >
-              {copy.common.viewAll}
-            </button>
-          </div>
-          <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
-            {categories.map((category) => (
-              <button
-                type="button"
-                key={category.id}
-                onClick={() => onNavigate("products")}
-                className="event-category-card flex min-h-16 items-center gap-3 overflow-hidden rounded-2xl border border-stone-200/90 bg-white px-3 py-2.5 text-left shadow-[0_3px_12px_rgba(0,0,0,0.04)] transition-colors hover:bg-stone-50 dark:border-stone-800/90 dark:bg-[#191816] dark:hover:bg-stone-800/70"
-              >
-                {category.imageUrl && (
-                  <img
-                    src={category.imageUrl}
-                    alt=""
-                    referrerPolicy="no-referrer"
-                    className="h-10 w-10 shrink-0 rounded-xl object-cover"
-                  />
-                )}
-                <span className="min-w-0 truncate text-xs font-semibold text-stone-800 dark:text-stone-100 sm:text-sm">
-                  {getCategoryDisplayName(category, language)}
-                </span>
-              </button>
-            ))}
-          </div>
-        </section>
-      )}
-      {showFeaturedProducts && <section className="space-y-3">
+      {showFeaturedProducts && featuredItems.length > 0 && <section className="space-y-3">
         <div className="flex items-center justify-between gap-4">
           <h3 className="font-display text-base font-semibold text-stone-900 dark:text-stone-100">
             {copy.featuredTitle}
@@ -444,11 +403,6 @@ function HomePage({
             );
           })}
         </div>
-        {featuredItems.length === 0 && (
-          <p className="col-span-full p-8 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 text-center text-sm text-stone-500 dark:text-stone-400">
-            {copy.common.noProductsFound}
-          </p>
-        )}
       </section>}
     </div>
   );

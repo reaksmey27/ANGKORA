@@ -859,20 +859,6 @@ html[data-marketplace-product-cards="elevated"]:not([data-event-theme="active"])
     color-mix(in srgb, var(--marketplace-primary) 14%, transparent);
 }
 
-html[data-marketplace-category-cards="tiles"]:not([data-event-theme="active"])
-  .event-category-card {
-  border-radius: 0.75rem;
-  background-color: color-mix(in srgb, var(--marketplace-primary) 8%, white);
-}
-
-html[data-marketplace-category-cards="image"]:not([data-event-theme="active"])
-  .event-category-card {
-  border: 1px solid
-    color-mix(in srgb, var(--marketplace-secondary) 55%, transparent);
-  background-size: cover;
-  background-position: center;
-}
-
 /* Customer storefront atmosphere, driven by the persisted one-click theme key. */
 .event-decoration-overlay::before,
 .event-decoration-overlay::after {
@@ -1385,115 +1371,6 @@ html[data-marketplace-theme="halloween"] .event-marketplace-root button::after {
   content: "✦";
 }
 
-/* Product and category cards have a dedicated corner motif above the global button ornament. */
-html[data-marketplace-theme]:not([data-marketplace-theme="default"])
-  .event-marketplace-root
-  .event-category-card {
-  position: relative;
-  border-color: color-mix(
-    in srgb,
-    var(--event-secondary, var(--marketplace-secondary)) 35%,
-    transparent
-  );
-}
-
-html[data-marketplace-theme]:not([data-marketplace-theme="default"])
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "";
-  position: absolute;
-  inset: 0.25rem auto 0.25rem 0.25rem;
-  width: 0.18rem;
-  border-radius: 999px;
-  background: linear-gradient(
-    180deg,
-    var(--event-primary, var(--marketplace-primary)),
-    var(--event-secondary, var(--marketplace-secondary))
-  );
-  opacity: 0.58;
-  pointer-events: none;
-}
-
-html[data-marketplace-theme="christmas"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "🎄";
-  width: auto;
-  height: auto;
-  inset: 0.2rem 0.25rem auto auto;
-  background: none;
-  opacity: 0.75;
-  font-size: 0.72rem;
-}
-html[data-marketplace-theme="khmer-new-year"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "✧";
-  width: auto;
-  height: auto;
-  inset: 0.2rem 0.25rem auto auto;
-  background: none;
-  color: #b45309;
-  font-size: 0.8rem;
-}
-html[data-marketplace-theme="pchum-ben"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "🪷";
-  width: auto;
-  height: auto;
-  inset: 0.2rem 0.25rem auto auto;
-  background: none;
-  font-size: 0.72rem;
-}
-html[data-marketplace-theme="water-festival"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "〰";
-  width: auto;
-  height: auto;
-  inset: 0.2rem 0.25rem auto auto;
-  background: none;
-  color: #0284c7;
-  font-size: 0.8rem;
-}
-html[data-marketplace-theme="valentines-day"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "♥";
-  width: auto;
-  height: auto;
-  inset: 0.2rem 0.25rem auto auto;
-  background: none;
-  color: #e11d48;
-  font-size: 0.75rem;
-}
-html[data-marketplace-theme="new-year"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "✦";
-  width: auto;
-  height: auto;
-  inset: 0.2rem 0.25rem auto auto;
-  background: none;
-  color: #b7791f;
-  font-size: 0.8rem;
-}
-html[data-marketplace-theme="black-friday"]
-  .event-marketplace-root
-  .event-category-card::before {
-  content: "SALE";
-  width: auto;
-  height: auto;
-  inset: 0.15rem 0.2rem auto auto;
-  padding: 0.05rem 0.22rem;
-  background: #facc15;
-  color: #111827;
-  opacity: 1;
-  font-size: 0.52rem;
-  font-weight: 900;
-}
-
 html[data-marketplace-theme]:not([data-marketplace-theme="default"])
   .event-marketplace-root
   input,
@@ -1812,41 +1689,6 @@ html[data-marketplace-theme="water-festival"]
   pointer-events: none;
 }
 
-html[data-marketplace-theme="khmer-new-year"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"],
-html[data-marketplace-theme="pchum-ben"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"],
-html[data-marketplace-theme="water-festival"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"],
-html[data-marketplace-theme="valentines-day"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"],
-html[data-marketplace-theme="new-year"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"],
-html[data-marketplace-theme="black-friday"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"] {
-  box-shadow: inset 0 -2px var(--event-secondary);
-}
-
-html[data-marketplace-theme="christmas"]
-  .event-marketplace-root
-  [aria-label="Primary navigation"]
-  button[aria-current="page"] {
-  box-shadow:
-    inset 0 -2px #15803d,
-    0 0 12px rgb(250 204 21 / 18%);
-}
 html[data-marketplace-theme="christmas"]
   .event-marketplace-root
   aside[aria-label="Desktop navigation"]

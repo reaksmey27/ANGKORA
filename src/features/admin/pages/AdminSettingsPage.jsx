@@ -689,7 +689,7 @@ function AdminSettingsPage() {
                   Featured products
                 </h3>
                 <p className="mt-1 text-xs leading-5 text-stone-500">
-                  Choose published products or use each product’s Featured flag.
+                  Choose published products to feature, or use each product’s Featured flag.
                 </p>
               </div>
               {settings.featuredProductIds !== null && (
