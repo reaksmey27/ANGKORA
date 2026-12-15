@@ -878,7 +878,7 @@ html[data-marketplace-theme="christmas"] .event-decoration-overlay::before {
 }
 
 html[data-marketplace-theme="christmas"] .event-decoration-overlay::after {
-  content: "🎁  🔔  ✦";
+  content: "☃️  🎁  🔔  ✦";
   right: max(0.75rem, calc((100vw - 86rem) / 2));
   bottom: 5.75rem;
   font-size: clamp(1.25rem, 3vw, 2rem);
@@ -923,7 +923,7 @@ html[data-marketplace-theme="christmas"] .event-marketplace-header::before {
 html[data-marketplace-theme="christmas"]
   .event-theme-banner
   .event-carousel-slide::after {
-  content: "✦  🎄  🎁  ✦";
+  content: "✦  🎄  ☃️  🎁  ✦";
 }
 html[data-marketplace-theme="christmas"]
   .event-theme-banner
