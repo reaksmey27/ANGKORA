@@ -8,7 +8,6 @@ function AppOverlays({
   telegram,
   language,
   marketplaceSettings,
-  mapsEnabled,
   onAddToCart,
   showToast,
 }) {
@@ -32,7 +31,6 @@ function AppOverlays({
         defaultAddressNote={profile.addressNote}
         language={language}
         currencySettings={marketplaceSettings}
-        mapsEnabled={mapsEnabled}
         onClose={() => navigation.setSelectedProduct(null)}
         onAddToCart={onAddToCart}
         onSubmitInquiry={(input) => {
@@ -54,7 +52,6 @@ function AppOverlays({
         defaultAddressNote={profile.addressNote}
         language={language}
         currencySettings={marketplaceSettings}
-        mapsEnabled={mapsEnabled}
         onClose={() => navigation.setIsCartOpen(false)}
         onUpdateQuantity={(productId, delta) => {
           telegram.haptic("light");

@@ -62,7 +62,7 @@ Reports can be exported as CSV or printed from the Reports page.
 ## Vercel deployment
 
 1. Push this project to a Git repository and import it into Vercel as a Vite project. Use `npm run build` as the build command and `dist` as the output directory. The included `vercel.json` rewrites `/admin` and its subroutes to the SPA entry point.
-2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables for Production and Preview as needed. Add `VITE_GOOGLE_MAPS_API_KEY` only if map search is enabled; restrict that browser key by website referrer and enabled APIs in Google Cloud. These `VITE_` values are delivered to browsers and must contain public client credentials only.
+2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables for Production and Preview as needed. These `VITE_` values are delivered to browsers and must contain public client credentials only.
 3. Deploy the `telegram-app` Edge Function and set `TELEGRAM_BOT_TOKEN` as a Supabase Edge Function secret. Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function runtime. Never add either secret to Vercel or a `VITE_` variable.
 4. Set the Telegram Mini App URL to the Vercel HTTPS deployment URL in BotFather. Confirm Supabase Auth redirect/site URL settings include the deployment host before using the admin login.
 5. Redeploy after changing Vercel environment variables. Verify the production URL and each preview URL separately; local `.env` values are not copied to Vercel.
@@ -72,7 +72,7 @@ Reports can be exported as CSV or printed from the Reports page.
 Run `npm test` and `npm run build` before deployment. After deployment, check the following on actual devices and browsers; a successful build does not verify these runtime integrations:
 
 - Open the Mini App from its Telegram bot on Android, iOS, and Desktop. Confirm signed user validation, catalog loading, navigation/back behavior, phone contact consent, haptics, and inquiry submission.
-- Open the public site in mobile and desktop browsers. Check catalog, search, product detail, cart, language/theme settings, address map behavior, and responsive layout at narrow and wide viewport sizes.
+- Open the public site in mobile and desktop browsers. Check catalog, search, product detail, cart, language/theme settings, manual delivery-address entry, and responsive layout at narrow and wide viewport sizes.
 - Sign in using an active Supabase admin account. Visit every admin section, refresh a nested `/admin/...` route, and test product/category/banner/event/settings edits, image upload, user moderation, reports, and sign out.
 - In Supabase, confirm all migrations are applied, expected storage buckets exist, and public reads/admin writes behave according to RLS. Check Edge Function logs and browser network/console errors during these flows.
 - Inspect the built output and deployed browser sources for accidental credentials. The publishable Supabase key and restricted Maps browser key are public by design; bot and service-role secrets must remain server-side.

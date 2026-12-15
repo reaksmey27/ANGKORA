@@ -22,7 +22,6 @@ function ProductDetailSheet({
   defaultAddressNote,
   language = "en",
   currencySettings,
-  mapsEnabled = false,
   onClose,
   onAddToCart,
   onSubmitInquiry,
@@ -370,11 +369,7 @@ function ProductDetailSheet({
                     inputId="inquiry-district"
                     label="Location"
                     value={deliveryDistrict}
-                    lat={addressLat}
-                    lng={addressLng}
-                    placeId={addressPlaceId}
                     language={language}
-                    mapsEnabled={mapsEnabled}
                     error={errors.deliveryDistrict}
                     onChange={(selection) => {
                       setDeliveryDistrict(selection.address);

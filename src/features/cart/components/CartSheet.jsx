@@ -25,7 +25,6 @@ function CartSheet({
   defaultAddressNote,
   language = "en",
   currencySettings,
-  mapsEnabled = false,
   onClose,
   onUpdateQuantity,
   onClearCart,
@@ -235,11 +234,7 @@ function CartSheet({
                   inputId="cart-district"
                   label="Location"
                   value={deliveryDistrict}
-                  lat={addressLat}
-                  lng={addressLng}
-                  placeId={addressPlaceId}
                   language={language}
-                  mapsEnabled={mapsEnabled}
                   error={fieldErrors.deliveryDistrict}
                   onChange={(selection) => {
                     setDeliveryDistrict(selection.address);

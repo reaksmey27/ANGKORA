@@ -102,7 +102,6 @@ function AccountPage({
   onSubmitSupport,
   onOpenOrders,
   onLogout,
-  mapsEnabled = false,
 }) {
   const [internalSection, setInternalSection] = useState("profile");
   const [subPage, setSubPage] = useState("hub");
@@ -729,11 +728,7 @@ function AccountPage({
               inputId="address-city"
               label={copy.addressMap.fieldLabel}
               value={city}
-              lat={addressLat}
-              lng={addressLng}
-              placeId={addressPlaceId}
               language={settings.language}
-              mapsEnabled={mapsEnabled}
               error={profileErrors.city}
               onChange={(selection) => {
                 setCity(selection.address);
@@ -745,21 +740,6 @@ function AccountPage({
                   city: "",
                 }));
                 setAddressSaved(false);
-              }}
-              onConfirmLocation={(selection) => {
-                if (!selection.address.trim()) return;
-                void onUpdateProfile({
-                  city: selection.address.trim(),
-                  addressLat: selection.lat,
-                  addressLng: selection.lng,
-                  addressPlaceId: selection.placeId,
-                  addressNote: addressNote.trim(),
-                }).then(() => setAddressSaved(true)).catch((error) => {
-                  setProfileErrors({
-                    form: error instanceof Error ? error.message : "Unable to save address.",
-                  });
-                  setAddressSaved(false);
-                });
               }}
             />
             <div>

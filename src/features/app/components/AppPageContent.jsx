@@ -10,7 +10,6 @@ function AppPageContent({
   telegram,
   showToast,
   unreadCount,
-  mapsEnabled,
   onAddToCart,
   activeEvent = appState.activeEvent,
   marketplaceSettings,
@@ -205,7 +204,6 @@ function AppPageContent({
               navigation.setActiveTab("home");
               showToast("Session cleared");
             }}
-            mapsEnabled={mapsEnabled}
             isAdmin={isAdmin}
           />
         )}
