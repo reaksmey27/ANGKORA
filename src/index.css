@@ -1307,6 +1307,15 @@ html[data-marketplace-theme]:not([data-marketplace-theme="default"])
   position: relative;
 }
 
+/* The seasonal button ornament rule above resets positioning. Preserve the
+   image and add controls' absolute placement inside product cards. */
+html[data-marketplace-theme]:not([data-marketplace-theme="default"])
+  .event-marketplace-root
+  .event-product-card
+  > button {
+  position: absolute;
+}
+
 html[data-marketplace-theme]:not([data-marketplace-theme="default"])
   .event-marketplace-root
   button::after {
