@@ -313,27 +313,6 @@ function ProductFormDialog({ product, categories, onClose, onSave }) {
             />
           </label>
 
-          <div className="grid gap-4 sm:grid-cols-2">
-            <label className="text-sm font-medium text-stone-700">
-              Seller name
-              <input
-                maxLength={120}
-                value={form.seller_name}
-                onChange={setField("seller_name")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
-              />
-            </label>
-            <label className="text-sm font-medium text-stone-700">
-              Seller contact
-              <input
-                maxLength={120}
-                value={form.seller_contact}
-                onChange={setField("seller_contact")}
-                className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
-              />
-            </label>
-          </div>
-
           <label className="flex min-h-11 items-center gap-3 rounded-xl border border-stone-200 px-3 text-sm text-stone-700">
             <input
               type="checkbox"
