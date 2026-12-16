@@ -1,6 +1,6 @@
-# BE Cambodia — Malis Care
+# ANGKORA
 
-A React and JavaScript storefront for the BE Cambodia Telegram Mini App, with a product catalog, cart and inquiries, account tools, and a protected admin dashboard foundation.
+A React and JavaScript marketplace for the ANGKORA Telegram Mini App, with a product catalog, cart and inquiries, account tools, and a protected admin dashboard.
 
 No sample products, members, orders, or activity are bundled. The catalog loads published items from Supabase and stays empty until you add catalog rows.
 
@@ -37,7 +37,7 @@ Telegram identity is verified by the Edge Function on every private operation. T
 
 ## Admin dashboard setup
 
-1. Apply pending admin migrations `005_admin_access.sql` through `016_marketplace_theme_selection.sql` in numerical order. Migration 012 adds the admin-only aggregate reports function and indexes used by the Reports page. Migration 013 adds marketplace settings and profile image support. Migration 014 grants the Telegram Edge Function the database permissions needed to read product image metadata and expire scheduled events. Migration 015 seeds the reusable event theme library and admin-only template table. Migration 016 adds the persistent marketplace theme selection and its admin-only RPC.
+1. Apply pending migrations `005_admin_access.sql` through `020_angkora_marketplace_name.sql` in numerical order. Migration 012 adds the admin-only aggregate reports function and indexes used by the Reports page. Migration 013 adds marketplace settings and profile image support. Migration 014 grants the Telegram Edge Function the database permissions needed to read product image metadata and expire scheduled events. Migration 015 seeds the reusable event theme library and admin-only template table. Migration 016 adds the persistent marketplace theme selection and its admin-only RPC. Migration 020 changes the default marketplace name to ANGKORA and updates only the existing default name.
 2. Create the first admin user in **Supabase → Authentication → Users**. Do not create admin users through the app.
 3. Link that Auth user to the protected `admin_users` table in the SQL Editor. Replace the sample email and display name:
 

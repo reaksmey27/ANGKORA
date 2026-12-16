@@ -134,7 +134,7 @@ function downloadCsv(contents) {
   const url = URL.createObjectURL(blob);
   const anchor = document.createElement("a");
   anchor.href = url;
-  anchor.download = `cambodia-deals-reports-${getLocalDateInputValue()}.csv`;
+  anchor.download = `angkora-reports-${getLocalDateInputValue()}.csv`;
   document.body.append(anchor);
   anchor.click();
   anchor.remove();
@@ -243,7 +243,7 @@ function AdminReportsPage() {
       <section className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
         <div>
           <p className="text-xs font-semibold uppercase tracking-[0.16em] text-[#059669]">
-            Cambodia Deals analytics
+            ANGKORA analytics
           </p>
           <h1 className="mt-1 font-display text-2xl font-bold text-stone-900 sm:text-3xl">
             Reports

@@ -1,6 +1,6 @@
 {
-  "name": "Remix Remix BE Cambodia",
-  "description": "Telegram Mini App inspired by BE Cambodia featuring Kénz hair care catalog, daily routine tracker, activity history, notifications, and member account portal.",
+  "name": "ANGKORA",
+  "description": "ANGKORA marketplace Telegram Mini App for products, orders, and customer support.",
   "requestFramePermissions": [],
   "majorCapabilities": [
     "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"

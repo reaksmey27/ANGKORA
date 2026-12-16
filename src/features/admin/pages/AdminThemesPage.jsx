@@ -44,7 +44,7 @@ function ThemePreview({ theme, art }) {
         style={{ background: `linear-gradient(115deg, ${palette.primaryColor}, ${palette.secondaryColor})` }}
       >
         <span className="relative z-10 max-w-[65%]">
-          <span className="block text-[9px] font-semibold opacity-80">CAMBODIA DEALS</span>
+          <span className="block text-[9px] font-semibold opacity-80">ANGKORA</span>
           <span className="mt-0.5 block text-xs font-bold">Seasonal offers</span>
         </span>
         <span className="relative z-10 text-3xl drop-shadow-sm">{art.icon}</span>

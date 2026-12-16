@@ -32,7 +32,7 @@ function TopBar({
   displayName,
   avatarUrl,
   language = "en",
-  marketplaceName = "Cambodia Deals",
+  marketplaceName = "ANGKORA",
   marketplaceLogoUrl,
   isAdmin = false,
 }) {

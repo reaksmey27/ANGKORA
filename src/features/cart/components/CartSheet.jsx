@@ -193,7 +193,7 @@ function CartSheet({
                   Your cart is empty
                 </p>
                 <p className="text-xs text-stone-500 dark:text-stone-400">
-                  Tap + on any Cambodia Deals product to add it to your cart.
+                  Tap + on any ANGKORA product to add it to your cart.
                 </p>
               </div>
               <button

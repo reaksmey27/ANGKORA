@@ -1044,7 +1044,7 @@ function AccountPage({
           <div className="max-w-xs w-full rounded-3xl bg-white dark:bg-[#191816] border border-stone-200 dark:border-stone-800 p-6 space-y-4 text-center shadow-xl">
             <div className="flex items-center justify-between">
               <h4 className="font-display text-sm font-semibold text-stone-900 dark:text-stone-100">
-                Cambodia Deals Member Pass
+                ANGKORA Member Pass
               </h4>
               <button
                 type="button"

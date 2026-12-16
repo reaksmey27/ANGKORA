@@ -409,7 +409,7 @@ function AdminProductsPage() {
             Products
           </h1>
           <p className="mt-2 text-sm text-stone-600">
-            Create and manage products in the Cambodia Deals catalog.
+            Create and manage products in the ANGKORA catalog.
           </p>
         </div>
         <div className="flex items-center gap-2">
@@ -777,7 +777,7 @@ function AdminProductsPage() {
           <p className="mx-auto mt-1 max-w-md text-sm leading-6 text-stone-500">
             {search || category !== "all" || status !== "all"
               ? "Try changing the search or filters."
-              : "Add a product to start building the Cambodia Deals catalog."}
+              : "Add a product to start building the ANGKORA catalog."}
           </p>
           {!search && category === "all" && status === "all" && (
             <button

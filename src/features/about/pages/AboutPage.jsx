@@ -2,7 +2,7 @@ import { Clock, MapPin, ShieldCheck, Sparkles } from "lucide-react";
 import { getCopy } from "../../../utils/i18n";
 function AboutPage({
   language = "en",
-  marketplaceName = "Cambodia Deals",
+  marketplaceName = "ANGKORA",
   marketplaceDescription,
   contactEmail,
   contactPhone,

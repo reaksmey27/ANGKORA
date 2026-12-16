@@ -526,7 +526,7 @@ function AdminSettingsPage() {
               label="Telegram username"
               value={settings.contactTelegram}
               onChange={(value) => updateSettings({ contactTelegram: value })}
-              placeholder="@CambodiaDeals"
+              placeholder="@ANGKORA"
               maxLength={32}
             />
             <SelectField

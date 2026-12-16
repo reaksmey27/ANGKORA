@@ -174,7 +174,7 @@ function BannerFormDialog({ banner, onClose, onSave }) {
                     title: event.target.value,
                   }))
                 }
-                placeholder="e.g. Cambodia Deals"
+                placeholder="e.g. ANGKORA"
                 className="mt-1.5 min-h-11 w-full rounded-xl border border-stone-300 px-3 text-sm outline-none focus:border-[#059669] focus:ring-2 focus:ring-[#059669]/15"
               />
             </label>

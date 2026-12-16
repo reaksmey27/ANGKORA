@@ -49,7 +49,7 @@ function AdminSidebar({
         {!collapsed && (
           <div className="min-w-0">
             <p className="text-[11px] font-semibold uppercase tracking-[0.16em] text-emerald-700">
-              Cambodia Deals
+              ANGKORA
             </p>
             <p className="mt-1 truncate font-display text-lg font-bold text-stone-900">
               Admin Console

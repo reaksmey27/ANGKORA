@@ -150,7 +150,7 @@ function EventThemePreview({ theme, name, description, imageUrl }) {
           </span>
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.16em] opacity-70">
-              Cambodia Deals
+              ANGKORA
             </p>
             <p className="text-sm font-bold">{name || "Your event"}</p>
           </div>

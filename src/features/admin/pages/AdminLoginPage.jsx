@@ -53,7 +53,7 @@ function AdminLoginPage() {
           </span>
           <div>
             <p className="text-xs font-semibold uppercase tracking-[0.18em] text-[#059669]">
-              Cambodia Deals
+              ANGKORA
             </p>
             <h1 className="font-display text-2xl font-bold text-stone-900">
               Admin sign in

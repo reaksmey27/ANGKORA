@@ -8,14 +8,14 @@ import {
 
 test("marketplace settings normalize database and Edge Function fields", () => {
   const normalized = normalizeMarketplaceSettings({
-    marketplace_name: "Cambodia Deals",
+    marketplace_name: "ANGKORA",
     currency: "KHR",
     khr_per_usd: "4100",
     default_language: "km",
     homepage_sections: { categories: false },
   });
 
-  assert.equal(normalized.marketplaceName, "Cambodia Deals");
+  assert.equal(normalized.marketplaceName, "ANGKORA");
   assert.equal(normalized.currency, "KHR");
   assert.equal(normalized.khrPerUsd, 4100);
   assert.equal(normalized.defaultLanguage, "km");

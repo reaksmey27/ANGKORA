@@ -41,7 +41,7 @@ function HomePage({
   language = "en",
   heroNotice,
   maintenanceMode,
-  marketplaceName = "Cambodia Deals",
+  marketplaceName = "ANGKORA",
   homepageSections = {},
   showHomepageBanners = true,
   currencySettings,

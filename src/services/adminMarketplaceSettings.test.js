@@ -9,7 +9,7 @@ import {
 
 function validSettings(overrides = {}) {
   return {
-    marketplaceName: "Cambodia Deals",
+    marketplaceName: "ANGKORA",
     marketplaceLogoPath: null,
     marketplaceDescription: "A local marketplace.",
     contactEmail: "help@example.com",
@@ -70,7 +70,7 @@ test("marketplace settings save only validated fields via the singleton upsert",
   const settingsRow = {
     ...validSettings(),
     id: true,
-    marketplace_name: "Cambodia Deals",
+    marketplace_name: "ANGKORA",
     marketplace_logo_path: null,
   };
   const client = {
@@ -104,8 +104,8 @@ test("marketplace settings save only validated fields via the singleton upsert",
   const result = await saveAdminMarketplaceSettings(client, validSettings());
   assert.equal(calls[0].row.id, true);
   assert.deepEqual(calls[0].options, { onConflict: "id" });
-  assert.equal(calls[0].row.marketplace_name, "Cambodia Deals");
-  assert.equal(result.settings.marketplaceName, "Cambodia Deals");
+  assert.equal(calls[0].row.marketplace_name, "ANGKORA");
+  assert.equal(result.settings.marketplaceName, "ANGKORA");
 });
 
 test("admin profile changes use a restricted RPC and password validation", async () => {

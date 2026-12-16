@@ -1,5 +1,5 @@
 const DEFAULT_MARKETPLACE_SETTINGS = Object.freeze({
-  marketplaceName: "Cambodia Deals",
+  marketplaceName: "ANGKORA",
   marketplaceLogoUrl: null,
   marketplaceDescription: "",
   contactEmail: "",

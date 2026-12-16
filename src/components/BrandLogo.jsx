@@ -3,7 +3,7 @@ function BrandLogo({
   className = "w-7 h-7",
   showWordmark = false,
   logoUrl = "",
-  marketplaceName = "Cambodia Deals",
+  marketplaceName = "ANGKORA",
 }) {
   const mark = logoUrl ? (
     <img

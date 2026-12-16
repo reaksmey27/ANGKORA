@@ -167,7 +167,7 @@ function validateInquiryForm(input) {
 }
 function formatOrderShareSummary(input) {
   const marketplaceName = input.marketplaceName?.trim();
-  const lines = [marketplaceName ? `${marketplaceName} Order` : "Cambodia Deals Order"];
+  const lines = [marketplaceName ? `${marketplaceName} Order` : "ANGKORA Order"];
   const formatPrice = (amount) =>
     input.currencySettings
       ? formatMarketplaceCurrency(amount, input.currencySettings)

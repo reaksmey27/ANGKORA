@@ -49,7 +49,7 @@ class SharedBackendStore {
       });
     }
     this.settings = {
-      brandName: "Malis Care",
+      brandName: "ANGKORA",
       conciergeLocation: "",
       supportHours: "",
       heroNotice: "",

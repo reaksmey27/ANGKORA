@@ -236,10 +236,10 @@ test("order share summary uses the configured marketplace currency", () => {
     deliveryDistrict: "",
     totalUsd: 2,
     currencySettings: { currency: "KHR", khrPerUsd: 4000 },
-    marketplaceName: "Cambodia Deals",
+    marketplaceName: "ANGKORA",
   });
 
-  assert.match(summary, /^Cambodia Deals Order/);
+  assert.match(summary, /^ANGKORA Order/);
   assert.match(summary, /Item \(.*8,000\)/);
   assert.match(summary, /Total: .*8,000/);
   assert.equal(summary.includes("$"), false);
