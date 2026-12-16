@@ -966,7 +966,7 @@ Deno.serve(async (request) => {
           "━━━━━━━━━━━━━━━━━━━━",
           "",
           "🔔 *ADMIN ACTION*",
-          "Open ANGKORA → Admin → Orders to review and manage this order.",
+          "Open ANGKORA → Admin → Orders to review and manage this order\\.",
           "",
           "🇰🇭 Thank you for choosing ANGKORA\\!",
         ].filter(Boolean).join("\n");
