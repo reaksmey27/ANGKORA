@@ -1,13 +1,11 @@
 import { useEffect, useState } from "react";
-import { Plus, Send, X } from "lucide-react";
+import { Plus, X } from "lucide-react";
 import {
-  formatOrderShareSummary,
   getDiscountInfo,
   validateInquiryForm,
 } from "../../../utils/catalogLogic";
 import { getCopy } from "../../../utils/i18n";
 import { formatMarketplaceCurrency } from "../../../utils/marketplaceSettings";
-import { buildTelegramShareUrl, openTelegramShare } from "../../../lib/telegram";
 import { ToolIllustration } from "../../../components/ToolIllustration";
 import { AddressMapPicker } from "../../address";
 import { PhoneContactField } from "../../checkout";
@@ -72,8 +70,6 @@ function ProductDetailSheet({
     ? selectedImageUrl
     : productImageUrls[0];
   const discount = getDiscountInfo(product);
-  const shareAppUrl =
-    typeof window !== "undefined" ? window.location.origin : void 0;
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -100,30 +96,9 @@ function ProductDetailSheet({
         deliveryPlaceId: addressPlaceId,
         note,
       });
-      const lineTotal =
-        typeof discount.finalPrice === "number"
-          ? discount.finalPrice * quantity
-          : void 0;
-      const shareText = formatOrderShareSummary({
-        referenceCodes: [code],
-        items: [
-          {
-            productName: product.name,
-            quantity,
-            lineTotalUsd: lineTotal,
-          },
-        ],
-        phone,
-        deliveryDistrict,
-        note,
-        totalUsd: lineTotal,
-        currencySettings,
-        marketplaceName: currencySettings?.marketplaceName,
-      });
       setSubmittedOrder({
         refCode: code,
         phone: phone.trim(),
-        shareText,
       });
     } catch (err) {
       setErrors({
@@ -298,25 +273,6 @@ function ProductDetailSheet({
                   </p>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <a
-                    href={buildTelegramShareUrl(
-                      submittedOrder.shareText,
-                      shareAppUrl,
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    onClick={(e) => {
-                      if (
-                        openTelegramShare(submittedOrder.shareText, shareAppUrl)
-                      ) {
-                        e.preventDefault();
-                      }
-                    }}
-                    className="min-h-[40px] px-4 py-2 rounded-xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-                  >
-                    <Send className="w-3.5 h-3.5" />
-                    <span>{copy.orderCheckout.shareWithTelegram}</span>
-                  </a>
                   <button
                     type="button"
                     onClick={onClose}

@@ -11,7 +11,6 @@ import {
   PackageCheck,
   Phone,
   Search,
-  Send,
   ShoppingBag,
   User,
   X,
@@ -20,13 +19,11 @@ import {
 import {
   filterActivityLog,
   filterInquiries,
-  formatOrderShareSummary,
   formatRelativeTime,
   getDiscountInfo,
 } from "../../../utils/catalogLogic";
 import { getCopy } from "../../../utils/i18n";
 import { formatMarketplaceCurrency } from "../../../utils/marketplaceSettings";
-import { buildTelegramShareUrl, openTelegramShare } from "../../../lib/telegram";
 import { ToolIllustration } from "../../../components/ToolIllustration";
 const ORDER_STATUSES = [
   "all",
@@ -292,26 +289,6 @@ function ActivityHistoryPage({
                 );
                 const isActionable =
                   inq.status === "Pending Review" || inq.status === "Confirmed";
-                const shareAppUrl =
-                  typeof window !== "undefined"
-                    ? window.location.origin
-                    : void 0;
-                const shareText = formatOrderShareSummary({
-                  referenceCodes: [inq.referenceCode],
-                  items: [
-                    {
-                      productName: inq.productName,
-                      quantity: inq.quantity,
-                      lineTotalUsd: lineTotal ?? void 0,
-                    },
-                  ],
-                  phone: inq.phone,
-                  deliveryDistrict: inq.deliveryDistrict,
-                  note: inq.note,
-                  totalUsd: lineTotal ?? void 0,
-                  currencySettings,
-                  marketplaceName: currencySettings?.marketplaceName,
-                });
                 return (
                   <article
                     className="rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/85 dark:border-stone-800/85 overflow-hidden"
@@ -431,20 +408,6 @@ function ActivityHistoryPage({
                           )}
                         </div>
                         <div className="flex flex-wrap items-center gap-2 ml-auto">
-                          <a
-                            href={buildTelegramShareUrl(shareText, shareAppUrl)}
-                            target="_blank"
-                            rel="noopener noreferrer"
-                            onClick={(e) => {
-                              if (openTelegramShare(shareText, shareAppUrl)) {
-                                e.preventDefault();
-                              }
-                            }}
-                            className="min-h-[36px] px-3 py-1.5 rounded-lg border border-stone-200 dark:border-stone-700 text-xs font-medium text-stone-700 dark:text-stone-200 hover:border-[#059669]/50 hover:text-[#059669] dark:hover:text-[#6EE7B7] inline-flex items-center gap-1.5 whitespace-nowrap transition-colors"
-                          >
-                            <Send className="w-3.5 h-3.5" />
-                            <span>{copy.orderCheckout.shareWithTelegram}</span>
-                          </a>
                           {matchedProduct && onSelectProduct && (
                             <button
                               type="button"

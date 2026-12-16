@@ -4,8 +4,6 @@ import {
   calculateCartSavings,
   calculateCartSubtotal,
   countCartItems,
-  formatOrderShareSummary,
-  getDiscountInfo,
   validateInquiryForm,
 } from "../../../utils/catalogLogic";
 import { getCopy } from "../../../utils/i18n";
@@ -68,8 +66,6 @@ function CartSheet({
   const totalUnits = countCartItems(items);
   const subtotalUsd = calculateCartSubtotal(items);
   const savingsUsd = calculateCartSavings(items);
-  const shareAppUrl =
-    typeof window !== "undefined" ? window.location.origin : void 0;
   const handleSubmit = async (e) => {
     e.preventDefault();
     if (isSubmitting) return;
@@ -84,17 +80,6 @@ function CartSheet({
       setSubmitError(null);
       return;
     }
-    const shareItems = items.map((item) => {
-      const discount = getDiscountInfo(item);
-      return {
-        productName: item.productName,
-        quantity: item.quantity,
-        lineTotalUsd:
-          typeof discount.finalPrice === "number"
-            ? discount.finalPrice * item.quantity
-            : void 0,
-      };
-    });
     setFieldErrors({});
     setSubmitError(null);
     setIsSubmitting(true);
@@ -107,21 +92,10 @@ function CartSheet({
         deliveryPlaceId: addressPlaceId,
         note,
       });
-      const shareText = formatOrderShareSummary({
-        referenceCodes: refs,
-        items: shareItems,
-        phone,
-        deliveryDistrict,
-        note,
-        totalUsd: subtotalUsd,
-        currencySettings,
-        marketplaceName: currencySettings?.marketplaceName,
-      });
       setSubmittedSummary({
         refs,
         phone: phone.trim(),
         deliveryDistrict: deliveryDistrict.trim(),
-        shareText,
       });
     } catch (err) {
       setSubmitError(
@@ -181,8 +155,6 @@ function CartSheet({
           {submittedSummary ? (
             <CartSubmittedSummary
               summary={submittedSummary}
-              language={language}
-              shareAppUrl={shareAppUrl}
               onClose={onClose}
             />
           ) : items.length === 0 ? (
