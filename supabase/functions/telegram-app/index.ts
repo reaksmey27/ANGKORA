@@ -112,6 +112,39 @@ function fullName(user: TelegramUser) {
     "Telegram member";
 }
 
+function notificationText(value: unknown, maxLength = 300) {
+  return String(value ?? "")
+    .replace(/[\u0000-\u001f\u007f]+/g, " ")
+    .replace(/\s+/g, " ")
+    .trim()
+    .slice(0, maxLength);
+}
+
+async function notifyShopOwner(message: string) {
+  const ownerChatId = Deno.env.get("TELEGRAM_OWNER_CHAT_ID")?.trim();
+  const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
+  if (!ownerChatId || !botToken) {
+    console.warn("Shop-owner order notification skipped: Telegram owner chat is not configured.");
+    return;
+  }
+
+  try {
+    const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ chat_id: ownerChatId, text: message }),
+      signal: AbortSignal.timeout(5000),
+    });
+    const result = await response.json().catch(() => null);
+    if (!response.ok || result?.ok !== true) {
+      console.error("Shop-owner order notification failed.");
+    }
+  } catch {
+    // A Telegram notification failure must not undo a successfully saved order.
+    console.error("Shop-owner order notification failed.");
+  }
+}
+
 function telegramPhotoUrl(user: TelegramUser) {
   if (!user.photo_url) return null;
   try {
@@ -716,6 +749,18 @@ Deno.serve(async (request) => {
         category: "inquiry",
       });
       if (notificationError) throw notificationError;
+
+      const ownerMessage = [
+        "New ANGKORA order",
+        `Buyer: ${notificationText(profile.display_name, 100) || "Telegram member"}${profile.username ? ` (@${notificationText(profile.username, 64)})` : ""}`,
+        `Phone: ${notificationText(phone, 40)}`,
+        `Delivery: ${notificationText(district, 240)}`,
+        "Items:",
+        ...data.map((item) => `• ${item.quantity} × ${notificationText(item.product_name, 120)} — ${item.reference_code}`),
+        body.note ? `Note: ${notificationText(body.note, 400)}` : "",
+      ].filter(Boolean).join("\n").slice(0, 3900);
+      await notifyShopOwner(ownerMessage);
+
       return jsonResponse({ inquiries: data.map(mapInquiry) });
     }
     if (action === "update-inquiry-status") {

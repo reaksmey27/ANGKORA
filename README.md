@@ -21,7 +21,7 @@ No sample products, members, orders, or activity are bundled. The catalog loads 
 The app uses a Supabase Edge Function as its trusted API; you do not need to host a separate server.
 
 1. Apply `supabase/migrations/001_initial_schema.sql`, `supabase/migrations/003_app_runtime.sql`, and `supabase/migrations/004_runtime_permissions.sql` in the Supabase SQL Editor. If migrations 001 and 003 were already applied, run only 004.
-2. In the Supabase dashboard, add `TELEGRAM_BOT_TOKEN` under **Edge Functions → Secrets**. Do not put the bot token in a `VITE_` variable. Supabase provides the function URL and service-role key to the function runtime.
+2. In the Supabase dashboard, add `TELEGRAM_BOT_TOKEN` and `TELEGRAM_OWNER_CHAT_ID` under **Edge Functions → Secrets**. Start the bot chat from the shop owner’s Telegram account before testing notifications. Never put either value in a `VITE_` variable. Supabase provides the function URL and service-role key to the function runtime.
 3. Install/use the Supabase CLI, log in, and link this folder to your project:
 
    ```sh
@@ -63,7 +63,7 @@ Reports can be exported as CSV or printed from the Reports page.
 
 1. Push this project to a Git repository and import it into Vercel as a Vite project. Use `npm run build` as the build command and `dist` as the output directory. The included `vercel.json` rewrites `/admin` and its subroutes to the SPA entry point.
 2. Add `VITE_SUPABASE_URL` and `VITE_SUPABASE_PUBLISHABLE_KEY` in Vercel Project Settings → Environment Variables for Production and Preview as needed. These `VITE_` values are delivered to browsers and must contain public client credentials only.
-3. Deploy the `telegram-app` Edge Function and set `TELEGRAM_BOT_TOKEN` as a Supabase Edge Function secret. Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function runtime. Never add either secret to Vercel or a `VITE_` variable.
+3. Deploy the `telegram-app` Edge Function and set `TELEGRAM_BOT_TOKEN` and `TELEGRAM_OWNER_CHAT_ID` as Supabase Edge Function secrets. The owner chat ID receives a Telegram message after an order is saved. Supabase supplies `SUPABASE_URL` and `SUPABASE_SERVICE_ROLE_KEY` to the function runtime. Never add secrets to Vercel or a `VITE_` variable.
 4. Set the Telegram Mini App URL to the Vercel HTTPS deployment URL in BotFather. Confirm Supabase Auth redirect/site URL settings include the deployment host before using the admin login.
 5. Redeploy after changing Vercel environment variables. Verify the production URL and each preview URL separately; local `.env` values are not copied to Vercel.
 
