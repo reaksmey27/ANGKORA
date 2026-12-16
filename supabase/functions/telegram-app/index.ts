@@ -120,6 +120,31 @@ function notificationText(value: unknown, maxLength = 300) {
     .slice(0, maxLength);
 }
 
+function formatOrderAmount(
+  amountUsd: number,
+  appSettings: Record<string, unknown> | null | undefined,
+) {
+  const settings = appSettings ?? {};
+  const exchangeRate = Number(settings.khr_per_usd);
+  const useKhr = settings.currency === "KHR" &&
+    Number.isFinite(exchangeRate) && exchangeRate > 0;
+  const currency = useKhr ? "KHR" : "USD";
+  const amount = useKhr ? Math.round(amountUsd * exchangeRate) : amountUsd;
+  return new Intl.NumberFormat("en-US", {
+    style: "currency",
+    currency,
+    maximumFractionDigits: useKhr ? 0 : 2,
+  }).format(amount);
+}
+
+function formatOrderTimestamp(date = new Date()) {
+  return new Intl.DateTimeFormat("en-GB", {
+    dateStyle: "medium",
+    timeStyle: "short",
+    timeZone: "Asia/Phnom_Penh",
+  }).format(date);
+}
+
 async function notifyShopOwner(message: string) {
   const ownerChatId = Deno.env.get("TELEGRAM_OWNER_CHAT_ID")?.trim();
   const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
@@ -676,7 +701,7 @@ Deno.serve(async (request) => {
       }
       const { data: appSettings, error: settingsError } = await supabase
         .from("app_settings")
-        .select("allow_new_inquiries")
+        .select("allow_new_inquiries,currency,khr_per_usd,marketplace_name")
         .eq("id", true)
         .maybeSingle();
       if (settingsError) throw settingsError;
@@ -687,7 +712,7 @@ Deno.serve(async (request) => {
       const productIds = [...new Set(items.map((item) => item.productId))];
       const { data: products, error: productsError } = await supabase
         .from("catalog_items")
-        .select("id,name,is_published,category_slug")
+        .select("id,name,is_published,price_usd")
         .in("id", productIds)
         .eq("is_published", true);
       if (productsError) throw productsError;
@@ -750,14 +775,44 @@ Deno.serve(async (request) => {
       });
       if (notificationError) throw notificationError;
 
+      const totalUsd = data.reduce((total, inquiry) => {
+        const price = productById.get(inquiry.product_id)?.price_usd;
+        return total + (price == null ? 0 : Number(price) * inquiry.quantity);
+      }, 0);
+      const allPricesAvailable = data.every((inquiry) => {
+        const price = productById.get(inquiry.product_id)?.price_usd;
+        return price != null && Number.isFinite(Number(price));
+      });
+      const mapUrl = typeof body.deliveryLat === "number" &&
+          typeof body.deliveryLng === "number"
+        ? `https://maps.google.com/?q=${body.deliveryLat},${body.deliveryLng}`
+        : "";
+      const refs = data.map((item) => item.reference_code).join(", ");
       const ownerMessage = [
-        "New ANGKORA order",
+        `🛍 New ${notificationText(appSettings?.marketplace_name || "ANGKORA", 80)} order`,
+        `Order reference: ${refs}`,
+        `Date & time: ${formatOrderTimestamp(new Date(data[0]?.created_at ?? Date.now()))} (Cambodia time)`,
+        "Status: Pending Review",
+        "",
         `Buyer: ${notificationText(profile.display_name, 100) || "Telegram member"}${profile.username ? ` (@${notificationText(profile.username, 64)})` : ""}`,
+        `Telegram ID: ${profile.telegram_id ?? "Unavailable"}`,
         `Phone: ${notificationText(phone, 40)}`,
-        `Delivery: ${notificationText(district, 240)}`,
+        `Delivery address: ${notificationText(district, 240)}`,
+        mapUrl ? `Map: ${mapUrl}` : "",
+        "",
         "Items:",
-        ...data.map((item) => `• ${item.quantity} × ${notificationText(item.product_name, 120)} — ${item.reference_code}`),
-        body.note ? `Note: ${notificationText(body.note, 400)}` : "",
+        ...data.map((inquiry) => {
+          const priceUsd = productById.get(inquiry.product_id)?.price_usd;
+          const itemName = notificationText(inquiry.product_name, 120);
+          if (priceUsd == null || !Number.isFinite(Number(priceUsd))) {
+            return `• ${inquiry.quantity} × ${itemName} — Price not set · Ref ${inquiry.reference_code}`;
+          }
+          const unitPrice = Number(priceUsd);
+          const lineTotal = unitPrice * inquiry.quantity;
+          return `• ${inquiry.quantity} × ${itemName} — ${formatOrderAmount(unitPrice, appSettings)} each = ${formatOrderAmount(lineTotal, appSettings)} · Ref ${inquiry.reference_code}`;
+        }),
+        `Total: ${allPricesAvailable ? formatOrderAmount(totalUsd, appSettings) : "Some product prices are not set"}`,
+        body.note ? `Buyer note: ${notificationText(body.note, 400)}` : "",
       ].filter(Boolean).join("\n").slice(0, 3900);
       await notifyShopOwner(ownerMessage);
 
