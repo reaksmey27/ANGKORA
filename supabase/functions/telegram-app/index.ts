@@ -948,7 +948,7 @@ Deno.serve(async (request) => {
           : null;
         const replyMarkup = {
           inline_keyboard: [
-            [{ text: "📋 View / manage orders", url: "https://cambodia-deals.vercel.app/admin/orders" }],
+            [{ text: "📋 View / manage orders", url: "https://angkora.vercel.app/admin/orders" }],
             ...(contactBuyerUrl
               ? [[{ text: "💬 Contact buyer", url: contactBuyerUrl }]]
               : []),
