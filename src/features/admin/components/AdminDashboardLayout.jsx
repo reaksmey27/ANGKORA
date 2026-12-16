@@ -32,7 +32,6 @@ const adminSections = [
 ];
 
 function AdminSidebar({
-  admin,
   collapsed = false,
   onNavigate,
   onSignOut,
@@ -102,11 +101,6 @@ function AdminSidebar({
             {signOutError}
           </p>
         )}
-        {!collapsed && (
-          <p className="truncate px-3 pt-3 text-xs text-stone-400">
-            {admin?.display_name || admin?.email}
-          </p>
-        )}
       </div>
     </div>
   );
@@ -161,7 +155,6 @@ function AdminDashboardLayout() {
         }`}
       >
         <AdminSidebar
-          admin={admin}
           collapsed={sidebarCollapsed}
           onNavigate={handleNavigate}
           onSignOut={handleSignOut}
@@ -186,7 +179,6 @@ function AdminDashboardLayout() {
               <X className="h-5 w-5" />
             </button>
             <AdminSidebar
-              admin={admin}
               onNavigate={handleNavigate}
               onSignOut={handleSignOut}
               signOutError={signOutError}
