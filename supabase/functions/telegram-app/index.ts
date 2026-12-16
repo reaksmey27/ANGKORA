@@ -120,6 +120,13 @@ function notificationText(value: unknown, maxLength = 300) {
     .slice(0, maxLength);
 }
 
+function telegramHtmlText(value: unknown, maxLength = 300) {
+  return notificationText(value, maxLength)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;");
+}
+
 function formatOrderAmount(
   amountUsd: number,
   appSettings: Record<string, unknown> | null | undefined,
@@ -137,15 +144,29 @@ function formatOrderAmount(
   }).format(amount);
 }
 
-function formatOrderTimestamp(date = new Date()) {
+function formatOrderDate(value: unknown) {
+  const date = new Date(String(value ?? ""));
+  if (!Number.isFinite(date.getTime())) return "Unavailable";
   return new Intl.DateTimeFormat("en-GB", {
     dateStyle: "medium",
-    timeStyle: "short",
     timeZone: "Asia/Phnom_Penh",
   }).format(date);
 }
 
-async function notifyShopOwner(message: string) {
+function formatOrderTime(value: unknown) {
+  const date = new Date(String(value ?? ""));
+  if (!Number.isFinite(date.getTime())) return "Unavailable";
+  return new Intl.DateTimeFormat("en-US", {
+    hour: "numeric",
+    minute: "2-digit",
+    timeZone: "Asia/Phnom_Penh",
+  }).format(date);
+}
+
+async function notifyShopOwner(
+  message: string,
+  replyMarkup?: Record<string, unknown>,
+) {
   const ownerChatId = Deno.env.get("TELEGRAM_OWNER_CHAT_ID")?.trim();
   const botToken = Deno.env.get("TELEGRAM_BOT_TOKEN")?.trim();
   if (!ownerChatId || !botToken) {
@@ -157,7 +178,12 @@ async function notifyShopOwner(message: string) {
     const response = await fetch(`https://api.telegram.org/bot${botToken}/sendMessage`, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ chat_id: ownerChatId, text: message }),
+      body: JSON.stringify({
+        chat_id: ownerChatId,
+        text: message,
+        parse_mode: "HTML",
+        ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
+      }),
       signal: AbortSignal.timeout(5000),
     });
     const result = await response.json().catch(() => null);
@@ -290,10 +316,14 @@ function getBannerImageUrl(supabase: any, bucket: string, value: unknown) {
 function mapInquiry(row: Record<string, unknown>) {
   return {
     id: row.id,
+    orderNumber: row.order_number ?? undefined,
     referenceCode: row.reference_code,
     productId: row.product_id,
     productName: row.product_name,
+    productSku: row.product_sku ?? undefined,
     quantity: row.quantity,
+    unitPriceUsd: row.unit_price_usd == null ? undefined : Number(row.unit_price_usd),
+    itemSubtotalUsd: row.item_subtotal_usd == null ? undefined : Number(row.item_subtotal_usd),
     phone: row.phone ?? undefined,
     deliveryDistrict: row.delivery_district,
     deliveryLat: row.delivery_lat ?? undefined,
@@ -709,40 +739,210 @@ Deno.serve(async (request) => {
         throw new Error("New product inquiries are temporarily paused.");
       }
 
-      const productIds = [...new Set(items.map((item) => item.productId))];
-      const { data: products, error: productsError } = await supabase
-        .from("catalog_items")
-        .select("id,name,is_published,price_usd")
-        .in("id", productIds)
-        .eq("is_published", true);
-      if (productsError) throw productsError;
-      const productById = new Map(products.map((product) => [product.id, product]));
+      const requestId = typeof body.requestId === "string" &&
+          /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(body.requestId)
+        ? body.requestId
+        : crypto.randomUUID();
       const district = String(body.deliveryDistrict ?? "").trim();
       const phone = String(body.phone ?? "").trim();
+      const note = String(body.note ?? "").trim().slice(0, 1000);
       if (district.length < 2 || district.length > 240) throw new Error("Enter a valid delivery address.");
       if (!phone || phone.length > 40) throw new Error("Enter a valid contact phone number.");
-      const rows = items.map((item) => {
-        const product = productById.get(item.productId);
+      const requestedItems = items.map((item, orderItemIndex) => {
+        const productId = typeof item.productId === "string" ? item.productId.trim() : "";
         const quantity = Number(item.quantity);
-        if (!product || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
+        if (!productId || !Number.isInteger(quantity) || quantity < 1 || quantity > 20) {
           throw new Error("One or more selected products are unavailable.");
         }
-        return {
-          profile_id: profile.id,
-          reference_code: `MC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
-          product_id: product.id,
-          product_name: product.name,
-          quantity,
-          phone,
-          delivery_district: district,
-          delivery_lat: typeof body.deliveryLat === "number" ? body.deliveryLat : null,
-          delivery_lng: typeof body.deliveryLng === "number" ? body.deliveryLng : null,
-          delivery_place_id: typeof body.deliveryPlaceId === "string" ? body.deliveryPlaceId : null,
-          note: String(body.note ?? "").trim().slice(0, 1000),
-        };
+        return { productId, quantity, orderItemIndex };
       });
-      const { data, error } = await supabase.from("inquiries").insert(rows).select("*");
-      if (error) throw error;
+
+      const { data: previousRows, error: previousRowsError } = await supabase
+        .from("inquiries")
+        .select("*")
+        .eq("profile_id", profile.id)
+        .eq("order_request_id", requestId)
+        .order("order_item_index", { ascending: true });
+      if (previousRowsError) throw previousRowsError;
+
+      let data = previousRows ?? [];
+      let isNewOrder = false;
+      if (data.length > 0) {
+        const sameRequest = data.length === requestedItems.length &&
+          data.every((row, index) => {
+            const requested = requestedItems[index];
+            return row.order_item_index === index &&
+              row.product_id === requested.productId &&
+              row.quantity === requested.quantity &&
+              row.phone === phone &&
+              row.delivery_district === district &&
+              row.note === note;
+          });
+        if (!sameRequest) {
+          throw new Error("This order request ID was already used for different details.");
+        }
+      } else {
+        const productIds = [...new Set(requestedItems.map((item) => item.productId))];
+        const { data: products, error: productsError } = await supabase
+          .from("catalog_items")
+          .select("id,name,sku,is_published,price_usd")
+          .in("id", productIds)
+          .eq("is_published", true);
+        if (productsError) throw productsError;
+        const productById = new Map(products.map((product) => [product.id, product]));
+        const normalizedItems = requestedItems.map((item) => {
+          const product = productById.get(item.productId);
+          if (!product) throw new Error("One or more selected products are unavailable.");
+          return { ...item, product };
+        });
+        const { data: orderNumber, error: orderNumberError } = await supabase.rpc(
+          "next_angkora_order_number",
+        );
+        if (orderNumberError) throw orderNumberError;
+        const rows = normalizedItems.map(({ product, quantity, orderItemIndex }) => {
+          const unitPrice = product.price_usd == null ? null : Number(product.price_usd);
+          return {
+            profile_id: profile.id,
+            reference_code: `MC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+            product_id: product.id,
+            product_name: product.name,
+            product_sku: product.sku ?? null,
+            quantity,
+            unit_price_usd: unitPrice,
+            item_subtotal_usd: unitPrice == null ? null : unitPrice * quantity,
+            order_number: orderNumber,
+            order_request_id: requestId,
+            order_item_index: orderItemIndex,
+            phone,
+            delivery_district: district,
+            delivery_instructions: typeof body.deliveryInstructions === "string"
+              ? body.deliveryInstructions.trim().slice(0, 1000) || null
+              : null,
+            delivery_lat: typeof body.deliveryLat === "number" ? body.deliveryLat : null,
+            delivery_lng: typeof body.deliveryLng === "number" ? body.deliveryLng : null,
+            delivery_place_id: typeof body.deliveryPlaceId === "string" ? body.deliveryPlaceId : null,
+            note,
+          };
+        });
+        const { data: insertedRows, error: insertError } = await supabase
+          .from("inquiries")
+          .upsert(rows, {
+            onConflict: "profile_id,order_request_id,order_item_index",
+            ignoreDuplicates: true,
+          })
+          .select("*");
+        if (insertError) throw insertError;
+        data = insertedRows ?? [];
+        isNewOrder = data.length > 0;
+
+        if (data.length === 0) {
+          const { data: concurrentRows, error: concurrentReadError } = await supabase
+            .from("inquiries")
+            .select("*")
+            .eq("profile_id", profile.id)
+            .eq("order_request_id", requestId)
+            .order("order_item_index", { ascending: true });
+          if (concurrentReadError) throw concurrentReadError;
+          data = concurrentRows ?? [];
+        }
+        if (data.length !== requestedItems.length) {
+          throw new Error("The order could not be saved completely. Please retry.");
+        }
+      }
+
+      data = [...data].sort((left, right) => left.order_item_index - right.order_item_index);
+      const itemSummary = data.map((item) => `${item.quantity} × ${item.product_name}`).join(", ");
+
+      if (isNewOrder) {
+        const createdAt = data[0]?.created_at;
+        const orderNumber = String(data[0]?.order_number ?? "").padStart(6, "0");
+        const orderId = orderNumber ? `#ANG-${orderNumber}` : "Unavailable";
+        const allPricesAvailable = data.every((item) =>
+          item.unit_price_usd != null && Number.isFinite(Number(item.unit_price_usd)) &&
+          item.item_subtotal_usd != null && Number.isFinite(Number(item.item_subtotal_usd))
+        );
+        const subtotalUsd = allPricesAvailable
+          ? data.reduce((total, item) => total + Number(item.item_subtotal_usd), 0)
+          : null;
+        const deliveryFeeUsd = data[0]?.delivery_fee_usd;
+        const discountUsd = data[0]?.discount_usd;
+        const storedGrandTotalUsd = data[0]?.grand_total_usd;
+        const calculatedGrandTotalUsd = subtotalUsd != null &&
+            deliveryFeeUsd != null && discountUsd != null
+          ? subtotalUsd + Number(deliveryFeeUsd) - Number(discountUsd)
+          : null;
+        const grandTotalUsd = storedGrandTotalUsd != null
+          ? Number(storedGrandTotalUsd)
+          : calculatedGrandTotalUsd != null && calculatedGrandTotalUsd >= 0
+            ? calculatedGrandTotalUsd
+            : null;
+        const mapUrl = typeof body.deliveryLat === "number" &&
+            typeof body.deliveryLng === "number"
+          ? `https://maps.google.com/?q=${body.deliveryLat},${body.deliveryLng}`
+          : "";
+        const ownerMessage = [
+          "<b>🛍 NEW ANGKORA ORDER</b>",
+          "━━━━━━━━━━━━━━━━━━━━",
+          `<b>Order ID:</b> <code>${telegramHtmlText(orderId, 32)}</code>`,
+          `<b>Status:</b> ${telegramHtmlText(data[0]?.status || "Pending Review", 40)}`,
+          `<b>Date:</b> ${formatOrderDate(createdAt)}`,
+          `<b>Time:</b> ${formatOrderTime(createdAt)} (UTC+07:00)`,
+          `<b>Created:</b> <code>${telegramHtmlText(createdAt ?? "Unavailable", 40)}</code>`,
+          "",
+          "<b>👤 CUSTOMER</b>",
+          `<b>Name:</b> ${telegramHtmlText(profile.display_name || "Telegram member", 80)}`,
+          `<b>Username:</b> ${profile.username ? `@${telegramHtmlText(profile.username, 32)}` : "Not provided"}`,
+          `<b>Phone:</b> ${telegramHtmlText(phone, 40)}`,
+          `<b>Customer ID:</b> <code>${telegramHtmlText(profile.id ?? "Unavailable", 40)}</code>`,
+          profile.telegram_id ? `<b>Telegram ID:</b> <code>${telegramHtmlText(profile.telegram_id, 24)}</code>` : "",
+          "",
+          "<b>📦 DELIVERY</b>",
+          `<b>Address:</b> ${telegramHtmlText(district, 120)}`,
+          mapUrl ? `<b>Map:</b> ${mapUrl}` : "",
+          `<b>Delivery method:</b> ${telegramHtmlText(data[0]?.delivery_method || "Not recorded", 40)}`,
+          `<b>Instructions:</b> ${data[0]?.delivery_instructions ? telegramHtmlText(data[0].delivery_instructions, 120) : "Not provided"}`,
+          `<b>Customer note:</b> ${note ? telegramHtmlText(note, 160) : "Not provided"}`,
+          "",
+          "<b>🧾 PRODUCTS</b>",
+          ...data.map((item, index) => {
+            const name = telegramHtmlText(item.product_name, 40);
+            const sku = item.product_sku
+              ? ` · SKU <code>${telegramHtmlText(item.product_sku, 20)}</code>`
+              : "";
+            const price = item.unit_price_usd == null || item.item_subtotal_usd == null
+              ? "Price: Not recorded"
+              : `${item.quantity} × ${formatOrderAmount(Number(item.unit_price_usd), appSettings)} = ${formatOrderAmount(Number(item.item_subtotal_usd), appSettings)}`;
+            return `${index + 1}. <b>${name}</b>${sku}\n   ${price}`;
+          }),
+          "",
+          "<b>💰 PRICE SUMMARY</b>",
+          `<b>Subtotal:</b> ${subtotalUsd == null ? "Not available — product price missing" : formatOrderAmount(subtotalUsd, appSettings)}`,
+          `<b>Delivery fee:</b> ${deliveryFeeUsd == null ? "Not recorded" : formatOrderAmount(Number(deliveryFeeUsd), appSettings)}`,
+          `<b>Discount:</b> ${discountUsd == null ? "Not recorded" : formatOrderAmount(Number(discountUsd), appSettings)}`,
+          `<b>Grand total:</b> ${grandTotalUsd == null ? "Not available — required amounts are not recorded" : formatOrderAmount(grandTotalUsd, appSettings)}`,
+          "",
+          "<b>💳 PAYMENT</b>",
+          `<b>Method:</b> ${telegramHtmlText(data[0]?.payment_method || "Not recorded", 40)}`,
+          `<b>Status:</b> ${telegramHtmlText(data[0]?.payment_status || "Not recorded", 40)}`,
+          `<b>Transaction reference:</b> ${telegramHtmlText(data[0]?.transaction_reference || "Not recorded", 60)}`,
+          "",
+          "<b>Admin:</b> Open ANGKORA → Admin → Orders to view details, contact the buyer, and update status.",
+        ].filter(Boolean).join("\n");
+        const username = String(profile.username ?? "").replace(/^@/, "");
+        const contactBuyerUrl = /^[A-Za-z0-9_]{5,32}$/.test(username)
+          ? `https://t.me/${username}`
+          : null;
+        const replyMarkup = {
+          inline_keyboard: [
+            [{ text: "📋 View / manage orders", url: "https://cambodia-deals.vercel.app/admin/orders" }],
+            ...(contactBuyerUrl
+              ? [[{ text: "💬 Contact buyer", url: contactBuyerUrl }]]
+              : []),
+          ],
+        };
+        await notifyShopOwner(ownerMessage, replyMarkup);
+      }
+
       const profileUpdates: Record<string, unknown> = {
         phone,
         updated_at: new Date().toISOString(),
@@ -759,62 +959,25 @@ Deno.serve(async (request) => {
         .update(profileUpdates)
         .eq("id", profile.id);
       if (profileError) throw profileError;
-      const itemSummary = data.map((item) => `${item.quantity} × ${item.product_name}`).join(", ");
-      await recordActivity(
-        supabase,
-        profile.id,
-        `Submitted inquiry${data.length === 1 ? "" : "s"} (${data.map((item) => item.reference_code).join(", ")})`,
-        `${itemSummary} · ${district}`,
-        "inquiry",
-      );
-      const { error: notificationError } = await supabase.from("notifications").insert({
-        profile_id: profile.id,
-        title: `Inquiry${data.length === 1 ? "" : "s"} received`,
-        message: `Your request for ${itemSummary} was received.`,
-        category: "inquiry",
-      });
-      if (notificationError) throw notificationError;
-
-      const totalUsd = data.reduce((total, inquiry) => {
-        const price = productById.get(inquiry.product_id)?.price_usd;
-        return total + (price == null ? 0 : Number(price) * inquiry.quantity);
-      }, 0);
-      const allPricesAvailable = data.every((inquiry) => {
-        const price = productById.get(inquiry.product_id)?.price_usd;
-        return price != null && Number.isFinite(Number(price));
-      });
-      const mapUrl = typeof body.deliveryLat === "number" &&
-          typeof body.deliveryLng === "number"
-        ? `https://maps.google.com/?q=${body.deliveryLat},${body.deliveryLng}`
-        : "";
-      const refs = data.map((item) => item.reference_code).join(", ");
-      const ownerMessage = [
-        `🛍 New ${notificationText(appSettings?.marketplace_name || "ANGKORA", 80)} order`,
-        `Order reference: ${refs}`,
-        `Date & time: ${formatOrderTimestamp(new Date(data[0]?.created_at ?? Date.now()))} (Cambodia time)`,
-        "Status: Pending Review",
-        "",
-        `Buyer: ${notificationText(profile.display_name, 100) || "Telegram member"}${profile.username ? ` (@${notificationText(profile.username, 64)})` : ""}`,
-        `Telegram ID: ${profile.telegram_id ?? "Unavailable"}`,
-        `Phone: ${notificationText(phone, 40)}`,
-        `Delivery address: ${notificationText(district, 240)}`,
-        mapUrl ? `Map: ${mapUrl}` : "",
-        "",
-        "Items:",
-        ...data.map((inquiry) => {
-          const priceUsd = productById.get(inquiry.product_id)?.price_usd;
-          const itemName = notificationText(inquiry.product_name, 120);
-          if (priceUsd == null || !Number.isFinite(Number(priceUsd))) {
-            return `• ${inquiry.quantity} × ${itemName} — Price not set · Ref ${inquiry.reference_code}`;
-          }
-          const unitPrice = Number(priceUsd);
-          const lineTotal = unitPrice * inquiry.quantity;
-          return `• ${inquiry.quantity} × ${itemName} — ${formatOrderAmount(unitPrice, appSettings)} each = ${formatOrderAmount(lineTotal, appSettings)} · Ref ${inquiry.reference_code}`;
-        }),
-        `Total: ${allPricesAvailable ? formatOrderAmount(totalUsd, appSettings) : "Some product prices are not set"}`,
-        body.note ? `Buyer note: ${notificationText(body.note, 400)}` : "",
-      ].filter(Boolean).join("\n").slice(0, 3900);
-      await notifyShopOwner(ownerMessage);
+      if (isNewOrder) {
+        const orderLabel = data[0]?.order_number
+          ? `#ANG-${String(data[0].order_number).padStart(6, "0")}`
+          : data[0]?.reference_code;
+        await recordActivity(
+          supabase,
+          profile.id,
+          `Submitted order ${orderLabel}`,
+          `${itemSummary} · ${district}`,
+          "inquiry",
+        );
+        const { error: notificationError } = await supabase.from("notifications").insert({
+          profile_id: profile.id,
+          title: "Order received",
+          message: `Your request for ${itemSummary} was received.`,
+          category: "inquiry",
+        });
+        if (notificationError) throw notificationError;
+      }
 
       return jsonResponse({ inquiries: data.map(mapInquiry) });
     }

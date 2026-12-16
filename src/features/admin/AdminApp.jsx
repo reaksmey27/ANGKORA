@@ -2,6 +2,7 @@ import { BrowserRouter, Navigate, Outlet, Route, Routes } from "react-router-dom
 import { AdminAuthProvider, useAdminAuth } from "./hooks/AdminAuthContext";
 import { AdminLoginPage } from "./pages/AdminLoginPage";
 import { AdminProductsPage } from "./pages/AdminProductsPage";
+import { AdminOrdersPage } from "./pages/AdminOrdersPage";
 import { AdminCategoriesPage } from "./pages/AdminCategoriesPage";
 import { AdminBannersPage } from "./pages/AdminBannersPage";
 import { AdminUsersPage } from "./pages/AdminUsersPage";
@@ -49,6 +50,7 @@ function AdminApp() {
           <Route path="/admin" element={<RequireAdmin />}>
             <Route element={<AdminDashboardLayout />}>
               <Route index element={<AdminOverview />} />
+              <Route path="orders" element={<AdminOrdersPage />} />
               <Route path="products" element={<AdminProductsPage />} />
               <Route path="categories" element={<AdminCategoriesPage />} />
               <Route path="banners" element={<AdminBannersPage />} />

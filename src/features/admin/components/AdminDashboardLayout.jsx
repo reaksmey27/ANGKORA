@@ -3,6 +3,7 @@ import {
   BarChart3,
   ChevronLeft,
   ChevronRight,
+  ClipboardList,
   LayoutDashboard,
   LogOut,
   Menu,
@@ -20,6 +21,7 @@ import { useAdminAuth } from "../hooks/AdminAuthContext";
 
 const adminSections = [
   { label: "Overview", to: "/admin", icon: LayoutDashboard, end: true },
+  { label: "Orders", to: "/admin/orders", icon: ClipboardList },
   { label: "Products", to: "/admin/products", icon: Package },
   { label: "Categories", to: "/admin/categories", icon: Tags },
   { label: "Banners", to: "/admin/banners", icon: Store },

@@ -18,7 +18,6 @@ function CatalogPage({
 }) {
   const copy = getCopy(language);
   const [category, setCategory] = useState("all");
-  const [brandFilter, setBrandFilter] = useState("all");
   const [searchQuery, setSearchQuery] = useState("");
   const categoryTabs = [
     {
@@ -43,12 +42,7 @@ function CatalogPage({
     setCategory("all");
     }
   }, [categories, category]);
-  const brandNames = Array.from(
-    new Set(items.map((item) => item.brand).filter((b) => Boolean(b))),
-  );
-  const filtered = filterCatalogItems(items, category, searchQuery).filter(
-    (item) => brandFilter === "all" || item.brand === brandFilter,
-  );
+  const filtered = filterCatalogItems(items, category, searchQuery);
   return (
     <div className="space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
@@ -92,33 +86,6 @@ function CatalogPage({
           />
         </div>
       </div>
-      {brandNames.length > 1 && (
-        <div
-          aria-label="Filter by brand"
-          className="flex items-center gap-1.5 overflow-x-auto pb-0.5"
-        >
-          <button
-            type="button"
-            onClick={() => setBrandFilter("all")}
-            className={`min-h-[34px] px-3 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${brandFilter === "all" ? "bg-stone-900 text-white border-stone-900 dark:bg-stone-100 dark:text-stone-900 dark:border-stone-100" : "bg-white dark:bg-[#191816] border-stone-200/90 dark:border-stone-800/90 text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800"}`}
-          >
-            {copy.common.all}
-          </button>
-          {brandNames.map((brand) => {
-            const active = brandFilter === brand;
-            return (
-              <button
-                type="button"
-                onClick={() => setBrandFilter(active ? "all" : brand)}
-                className={`min-h-[34px] px-3 rounded-xl text-xs font-medium transition-colors whitespace-nowrap shrink-0 border ${active ? "bg-stone-900 text-white border-stone-900 dark:bg-stone-100 dark:text-stone-900 dark:border-stone-100" : "bg-white dark:bg-[#191816] border-stone-200/90 dark:border-stone-800/90 text-stone-600 dark:text-stone-300 hover:bg-stone-50 dark:hover:bg-stone-800"}`}
-                key={brand}
-              >
-                {brand}
-              </button>
-            );
-          })}
-        </div>
-      )}
       {filtered.length === 0 ? (
         <div className="p-10 rounded-2xl bg-white dark:bg-[#191816] border border-stone-200/90 dark:border-stone-800/90 shadow-[0_4px_14px_rgba(0,0,0,0.06)] text-center space-y-3">
           <p className="text-sm font-medium text-stone-800 dark:text-stone-200">
@@ -128,7 +95,6 @@ function CatalogPage({
             type="button"
             onClick={() => {
               setCategory("all");
-              setBrandFilter("all");
               setSearchQuery("");
             }}
             className="min-h-[44px] px-5 py-2 rounded-2xl bg-[#059669] hover:bg-[#047857] dark:bg-[#047857] dark:hover:bg-[#065f46] text-white text-xs font-medium shadow-[0_4px_14px_rgba(5,150,105,0.2)] transition-colors"

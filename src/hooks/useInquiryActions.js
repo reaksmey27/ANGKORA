@@ -1,6 +1,8 @@
-import { useCallback } from "react";
+import { useCallback, useRef } from "react";
 import { callTelegramAppFunction } from "../services/supabaseApi";
 import { appendActivity, withDeliveryDetails } from "../utils/appStateHelpers";
+
+const PENDING_ORDER_REQUESTS_KEY = "angkora:pending-order-requests";
 
 function assertCanSubmitInquiry(userModeration, globalSettings) {
   if (userModeration?.isBanned) {
@@ -13,6 +15,53 @@ function assertCanSubmitInquiry(userModeration, globalSettings) {
   }
 }
 
+async function fingerprintOrderRequest(payload) {
+  const bytes = new TextEncoder().encode(JSON.stringify(payload));
+  const digest = await crypto.subtle.digest("SHA-256", bytes);
+  return Array.from(new Uint8Array(digest), (byte) => byte.toString(16).padStart(2, "0")).join("");
+}
+
+function readStoredRequests() {
+  try {
+    const parsed = JSON.parse(sessionStorage.getItem(PENDING_ORDER_REQUESTS_KEY) || "{}");
+    return parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {};
+  } catch {
+    return {};
+  }
+}
+
+function writeStoredRequests(requests) {
+  try {
+    sessionStorage.setItem(PENDING_ORDER_REQUESTS_KEY, JSON.stringify(requests));
+  } catch {
+    // In-memory de-duplication still works when browser storage is unavailable.
+  }
+}
+
+function getOrderRequestId(pendingRequests, fingerprint) {
+  const existingId = pendingRequests.get(fingerprint);
+  if (existingId) return existingId;
+  const storedRequests = readStoredRequests();
+  const requestId = storedRequests[fingerprint] || crypto.randomUUID();
+  pendingRequests.set(fingerprint, requestId);
+  storedRequests[fingerprint] = requestId;
+  writeStoredRequests(storedRequests);
+  while (pendingRequests.size > 8) {
+    const oldest = pendingRequests.keys().next().value;
+    pendingRequests.delete(oldest);
+    delete storedRequests[oldest];
+  }
+  writeStoredRequests(storedRequests);
+  return requestId;
+}
+
+function clearOrderRequestId(pendingRequests, fingerprint) {
+  pendingRequests.delete(fingerprint);
+  const storedRequests = readStoredRequests();
+  delete storedRequests[fingerprint];
+  writeStoredRequests(storedRequests);
+}
+
 function useInquiryActions({
   state,
   setState,
@@ -21,6 +70,8 @@ function useInquiryActions({
   userModeration,
   globalSettings,
 }) {
+  const pendingRequests = useRef(new Map());
+
   const submitProductInquiry = useCallback(async (input) => {
     assertCanSubmitInquiry(userModeration, globalSettings);
     const now = new Date();
@@ -28,8 +79,21 @@ function useInquiryActions({
     const phone = input.phone.trim();
     const district = input.deliveryDistrict.trim();
     const note = input.note.trim();
+    const requestFingerprint = await fingerprintOrderRequest({
+      kind: "product",
+      productId: input.product.id,
+      quantity: input.quantity,
+      phone,
+      district,
+      note,
+      lat: input.deliveryLat ?? null,
+      lng: input.deliveryLng ?? null,
+      placeId: input.deliveryPlaceId ?? null,
+    });
+    const requestId = getOrderRequestId(pendingRequests.current, requestFingerprint);
     const response = telegramVerified
       ? await callTelegramAppFunction("create-inquiries", telegramInitData, {
+          requestId,
           items: [{ productId: input.product.id, quantity: input.quantity }],
           phone,
           deliveryDistrict: district,
@@ -39,6 +103,7 @@ function useInquiryActions({
           note,
         })
       : null;
+    clearOrderRequestId(pendingRequests.current, requestFingerprint);
     const inquiry = response?.inquiries?.[0] ?? {
       id: `inq-${Date.now()}`,
       referenceCode: `MC-${Math.floor(1050 + Math.random() * 8900)}`,
@@ -89,9 +154,22 @@ function useInquiryActions({
     const phone = input.phone.trim();
     const district = input.deliveryDistrict.trim();
     const note = input.note.trim();
+    const cartItems = state.cart.map(({ productId, quantity }) => ({ productId, quantity }));
+    const requestFingerprint = await fingerprintOrderRequest({
+      kind: "cart",
+      items: cartItems,
+      phone,
+      district,
+      note,
+      lat: input.deliveryLat ?? null,
+      lng: input.deliveryLng ?? null,
+      placeId: input.deliveryPlaceId ?? null,
+    });
+    const requestId = getOrderRequestId(pendingRequests.current, requestFingerprint);
     const response = telegramVerified
       ? await callTelegramAppFunction("create-inquiries", telegramInitData, {
-          items: state.cart.map(({ productId, quantity }) => ({ productId, quantity })),
+          requestId,
+          items: cartItems,
           phone,
           deliveryDistrict: district,
           deliveryLat: input.deliveryLat,
@@ -100,6 +178,7 @@ function useInquiryActions({
           note,
         })
       : null;
+    clearOrderRequestId(pendingRequests.current, requestFingerprint);
     const inquiries = response?.inquiries ?? state.cart.map((item, index) => ({
       id: `inq-${now.getTime()}-${index}`,
       referenceCode: `MC-${Math.floor(1050 + Math.random() * 8900)}`,
