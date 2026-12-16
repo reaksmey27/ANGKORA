@@ -746,6 +746,12 @@ Deno.serve(async (request) => {
       const district = String(body.deliveryDistrict ?? "").trim();
       const phone = String(body.phone ?? "").trim();
       const note = String(body.note ?? "").trim().slice(0, 1000);
+      const deliveryInstructions = typeof body.deliveryInstructions === "string"
+        ? body.deliveryInstructions.trim().slice(0, 1000) || null
+        : null;
+      const deliveryMethod = typeof body.deliveryMethod === "string"
+        ? body.deliveryMethod.trim().slice(0, 80) || null
+        : null;
       if (district.length < 2 || district.length > 240) throw new Error("Enter a valid delivery address.");
       if (!phone || phone.length > 40) throw new Error("Enter a valid contact phone number.");
       const requestedItems = items.map((item, orderItemIndex) => {
@@ -815,9 +821,8 @@ Deno.serve(async (request) => {
             order_item_index: orderItemIndex,
             phone,
             delivery_district: district,
-            delivery_instructions: typeof body.deliveryInstructions === "string"
-              ? body.deliveryInstructions.trim().slice(0, 1000) || null
-              : null,
+            delivery_instructions: deliveryInstructions,
+            delivery_method: deliveryMethod,
             delivery_lat: typeof body.deliveryLat === "number" ? body.deliveryLat : null,
             delivery_lng: typeof body.deliveryLng === "number" ? body.deliveryLng : null,
             delivery_place_id: typeof body.deliveryPlaceId === "string" ? body.deliveryPlaceId : null,
@@ -855,20 +860,24 @@ Deno.serve(async (request) => {
 
       if (isNewOrder) {
         const createdAt = data[0]?.created_at;
-        const orderNumber = String(data[0]?.order_number ?? "").padStart(6, "0");
-        const orderId = orderNumber ? `#ANG-${orderNumber}` : "Unavailable";
+        const rawOrderNumber = data[0]?.order_number;
+        const orderId = rawOrderNumber == null
+          ? "Unavailable"
+          : `#ANG-${String(rawOrderNumber).padStart(6, "0")}`;
         const allPricesAvailable = data.every((item) =>
           item.unit_price_usd != null && Number.isFinite(Number(item.unit_price_usd)) &&
           item.item_subtotal_usd != null && Number.isFinite(Number(item.item_subtotal_usd))
         );
         const subtotalUsd = allPricesAvailable
-          ? data.reduce((total, item) => total + Number(item.item_subtotal_usd), 0)
+          ? data.reduce((cents, item) => cents + Math.round(Number(item.item_subtotal_usd) * 100), 0) / 100
           : null;
         const deliveryFeeUsd = data[0]?.delivery_fee_usd;
         const discountUsd = data[0]?.discount_usd;
         const storedGrandTotalUsd = data[0]?.grand_total_usd;
         const calculatedGrandTotalUsd = subtotalUsd != null &&
-            deliveryFeeUsd != null && discountUsd != null
+            deliveryFeeUsd != null && discountUsd != null &&
+            Number.isFinite(Number(deliveryFeeUsd)) &&
+            Number.isFinite(Number(discountUsd))
           ? subtotalUsd + Number(deliveryFeeUsd) - Number(discountUsd)
           : null;
         const grandTotalUsd = storedGrandTotalUsd != null
@@ -876,9 +885,14 @@ Deno.serve(async (request) => {
           : calculatedGrandTotalUsd != null && calculatedGrandTotalUsd >= 0
             ? calculatedGrandTotalUsd
             : null;
-        const mapUrl = typeof body.deliveryLat === "number" &&
-            typeof body.deliveryLng === "number"
-          ? `https://maps.google.com/?q=${body.deliveryLat},${body.deliveryLng}`
+        const orderAddress = String(data[0]?.delivery_district ?? district);
+        const orderPhone = String(data[0]?.phone ?? phone);
+        const orderNote = String(data[0]?.note ?? note);
+        const savedLatitude = data[0]?.delivery_lat;
+        const savedLongitude = data[0]?.delivery_lng;
+        const mapUrl = typeof savedLatitude === "number" &&
+            typeof savedLongitude === "number"
+          ? `https://maps.google.com/?q=${savedLatitude},${savedLongitude}`
           : "";
         const ownerMessage = [
           "<b>🛍 NEW ANGKORA ORDER</b>",
@@ -887,27 +901,27 @@ Deno.serve(async (request) => {
           `<b>Status:</b> ${telegramHtmlText(data[0]?.status || "Pending Review", 40)}`,
           `<b>Date:</b> ${formatOrderDate(createdAt)}`,
           `<b>Time:</b> ${formatOrderTime(createdAt)} (UTC+07:00)`,
-          `<b>Created:</b> <code>${telegramHtmlText(createdAt ?? "Unavailable", 40)}</code>`,
+          `<b>Created:</b> <code>${telegramHtmlText(createdAt ?? "Unavailable", 40)}</code> (UTC)`,
           "",
           "<b>👤 CUSTOMER</b>",
           `<b>Name:</b> ${telegramHtmlText(profile.display_name || "Telegram member", 80)}`,
           `<b>Username:</b> ${profile.username ? `@${telegramHtmlText(profile.username, 32)}` : "Not provided"}`,
-          `<b>Phone:</b> ${telegramHtmlText(phone, 40)}`,
+          `<b>Phone:</b> ${telegramHtmlText(orderPhone, 40)}`,
           `<b>Customer ID:</b> <code>${telegramHtmlText(profile.id ?? "Unavailable", 40)}</code>`,
           profile.telegram_id ? `<b>Telegram ID:</b> <code>${telegramHtmlText(profile.telegram_id, 24)}</code>` : "",
           "",
           "<b>📦 DELIVERY</b>",
-          `<b>Address:</b> ${telegramHtmlText(district, 120)}`,
+          `<b>Address:</b> ${telegramHtmlText(orderAddress, 240)}`,
           mapUrl ? `<b>Map:</b> ${mapUrl}` : "",
-          `<b>Delivery method:</b> ${telegramHtmlText(data[0]?.delivery_method || "Not recorded", 40)}`,
-          `<b>Instructions:</b> ${data[0]?.delivery_instructions ? telegramHtmlText(data[0].delivery_instructions, 120) : "Not provided"}`,
-          `<b>Customer note:</b> ${note ? telegramHtmlText(note, 160) : "Not provided"}`,
+          `<b>Delivery method:</b> ${telegramHtmlText(data[0]?.delivery_method || "Not recorded", 80)}`,
+          `<b>Instructions:</b> ${data[0]?.delivery_instructions ? telegramHtmlText(data[0].delivery_instructions, 1000) : "Not provided"}`,
+          `<b>Customer note:</b> ${orderNote ? telegramHtmlText(orderNote, 1000) : "Not provided"}`,
           "",
           "<b>🧾 PRODUCTS</b>",
           ...data.map((item, index) => {
-            const name = telegramHtmlText(item.product_name, 40);
+            const name = telegramHtmlText(item.product_name, 100);
             const sku = item.product_sku
-              ? ` · SKU <code>${telegramHtmlText(item.product_sku, 20)}</code>`
+              ? ` · SKU <code>${telegramHtmlText(item.product_sku, 80)}</code>`
               : "";
             const price = item.unit_price_usd == null || item.item_subtotal_usd == null
               ? "Price: Not recorded"
