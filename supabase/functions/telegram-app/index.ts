@@ -120,11 +120,18 @@ function notificationText(value: unknown, maxLength = 300) {
     .slice(0, maxLength);
 }
 
-function telegramHtmlText(value: unknown, maxLength = 300) {
+function telegramMarkdownText(value: unknown, maxLength = 300) {
   return notificationText(value, maxLength)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/([_*\[\]()~`>#+\-=|{}.!\\])/g, "\\$1");
+}
+
+function orderStatusEmoji(value: unknown) {
+  switch (value) {
+    case "Confirmed": return "🟢";
+    case "Completed": return "✅";
+    case "Cancelled": return "🔴";
+    default: return "🟡";
+  }
 }
 
 function formatOrderAmount(
@@ -148,7 +155,9 @@ function formatOrderDate(value: unknown) {
   const date = new Date(String(value ?? ""));
   if (!Number.isFinite(date.getTime())) return "Unavailable";
   return new Intl.DateTimeFormat("en-GB", {
-    dateStyle: "medium",
+    day: "numeric",
+    month: "long",
+    year: "numeric",
     timeZone: "Asia/Phnom_Penh",
   }).format(date);
 }
@@ -181,7 +190,7 @@ async function notifyShopOwner(
       body: JSON.stringify({
         chat_id: ownerChatId,
         text: message,
-        parse_mode: "HTML",
+        parse_mode: "MarkdownV2",
         ...(replyMarkup ? { reply_markup: replyMarkup } : {}),
       }),
       signal: AbortSignal.timeout(5000),
@@ -888,63 +897,76 @@ Deno.serve(async (request) => {
         const orderAddress = String(data[0]?.delivery_district ?? district);
         const orderPhone = String(data[0]?.phone ?? phone);
         const orderNote = String(data[0]?.note ?? note);
-        const savedLatitude = data[0]?.delivery_lat;
-        const savedLongitude = data[0]?.delivery_lng;
-        const mapUrl = typeof savedLatitude === "number" &&
-            typeof savedLongitude === "number"
-          ? `https://maps.google.com/?q=${savedLatitude},${savedLongitude}`
-          : "";
+        const markdownText = (value: unknown, maxLength = 300) =>
+          telegramMarkdownText(value, maxLength);
+        const savedStatus = String(data[0]?.status || "Pending Review");
+        const savedUsername = String(profile.username ?? "").replace(/^@/, "");
+        const formattedUsername = /^[A-Za-z0-9_]{5,32}$/.test(savedUsername)
+          ? `@${markdownText(savedUsername, 32)}`
+          : "Not recorded";
         const ownerMessage = [
-          "<b>🛍 NEW ANGKORA ORDER</b>",
+          "🛍️ *NEW ORDER — ANGKORA*",
           "━━━━━━━━━━━━━━━━━━━━",
-          `<b>Order ID:</b> <code>${telegramHtmlText(orderId, 32)}</code>`,
-          `<b>Status:</b> ${telegramHtmlText(data[0]?.status || "Pending Review", 40)}`,
-          `<b>Date:</b> ${formatOrderDate(createdAt)}`,
-          `<b>Time:</b> ${formatOrderTime(createdAt)} (UTC+07:00)`,
-          `<b>Created:</b> <code>${telegramHtmlText(createdAt ?? "Unavailable", 40)}</code> (UTC)`,
           "",
-          "<b>👤 CUSTOMER</b>",
-          `<b>Name:</b> ${telegramHtmlText(profile.display_name || "Telegram member", 80)}`,
-          `<b>Username:</b> ${profile.username ? `@${telegramHtmlText(profile.username, 32)}` : "Not provided"}`,
-          `<b>Phone:</b> ${telegramHtmlText(orderPhone, 40)}`,
-          `<b>Customer ID:</b> <code>${telegramHtmlText(profile.id ?? "Unavailable", 40)}</code>`,
-          profile.telegram_id ? `<b>Telegram ID:</b> <code>${telegramHtmlText(profile.telegram_id, 24)}</code>` : "",
+          `*Order ${markdownText(orderId, 32)}*`,
+          `${orderStatusEmoji(savedStatus)} Status: ${markdownText(savedStatus, 40)}`,
+          `📅 Date: ${markdownText(formatOrderDate(createdAt), 40)}`,
+          `🕒 Time: ${markdownText(formatOrderTime(createdAt), 24)} (UTC+7)`,
           "",
-          "<b>📦 DELIVERY</b>",
-          `<b>Address:</b> ${telegramHtmlText(orderAddress, 240)}`,
-          mapUrl ? `<b>Map:</b> ${mapUrl}` : "",
-          `<b>Delivery method:</b> ${telegramHtmlText(data[0]?.delivery_method || "Not recorded", 80)}`,
-          `<b>Instructions:</b> ${data[0]?.delivery_instructions ? telegramHtmlText(data[0].delivery_instructions, 1000) : "Not provided"}`,
-          `<b>Customer note:</b> ${orderNote ? telegramHtmlText(orderNote, 1000) : "Not provided"}`,
+          "👤 *CUSTOMER*",
+          `• Name: ${markdownText(profile.display_name || "Telegram member", 80)}`,
+          `• Telegram: ${formattedUsername}`,
+          `• Phone: ${markdownText(orderPhone || "Not recorded", 40)}`,
           "",
-          "<b>🧾 PRODUCTS</b>",
-          ...data.map((item, index) => {
-            const name = telegramHtmlText(item.product_name, 100);
+          "📦 *DELIVERY*",
+          `• Address: ${markdownText(orderAddress || "Not recorded", 240)}`,
+          orderNote ? `• Customer note: ${markdownText(orderNote, 240)}` : "",
+          data[0]?.delivery_instructions
+            ? `• Instructions: ${markdownText(data[0].delivery_instructions, 240)}`
+            : "",
+          data[0]?.delivery_method
+            ? `• Method: ${markdownText(data[0].delivery_method, 60)}`
+            : "",
+          "",
+          "🧾 *ORDER ITEMS*",
+          ...data.map((item) => {
+            const name = markdownText(item.product_name, 80);
             const sku = item.product_sku
-              ? ` · SKU <code>${telegramHtmlText(item.product_sku, 80)}</code>`
+              ? ` · SKU ${markdownText(item.product_sku, 40)}`
               : "";
-            const price = item.unit_price_usd == null || item.item_subtotal_usd == null
-              ? "Price: Not recorded"
-              : `${item.quantity} × ${formatOrderAmount(Number(item.unit_price_usd), appSettings)} = ${formatOrderAmount(Number(item.item_subtotal_usd), appSettings)}`;
-            return `${index + 1}. <b>${name}</b>${sku}\n   ${price}`;
+            const quantity = Number(item.quantity);
+            const unitPrice = item.unit_price_usd == null || !Number.isFinite(Number(item.unit_price_usd))
+              ? "Not recorded"
+              : formatOrderAmount(Number(item.unit_price_usd), appSettings);
+            const itemSubtotal = item.item_subtotal_usd == null || !Number.isFinite(Number(item.item_subtotal_usd))
+              ? "Not recorded"
+              : formatOrderAmount(Number(item.item_subtotal_usd), appSettings);
+            return `• *${name}*${sku}\n  Quantity: ${quantity} · Unit: ${markdownText(unitPrice, 24)} · Subtotal: ${markdownText(itemSubtotal, 24)}`;
           }),
           "",
-          "<b>💰 PRICE SUMMARY</b>",
-          `<b>Subtotal:</b> ${subtotalUsd == null ? "Not available — product price missing" : formatOrderAmount(subtotalUsd, appSettings)}`,
-          `<b>Delivery fee:</b> ${deliveryFeeUsd == null ? "Not recorded" : formatOrderAmount(Number(deliveryFeeUsd), appSettings)}`,
-          `<b>Discount:</b> ${discountUsd == null ? "Not recorded" : formatOrderAmount(Number(discountUsd), appSettings)}`,
-          `<b>Grand total:</b> ${grandTotalUsd == null ? "Not available — required amounts are not recorded" : formatOrderAmount(grandTotalUsd, appSettings)}`,
+          "💰 *PRICE SUMMARY*",
+          `• Subtotal: ${markdownText(subtotalUsd == null ? "Not available" : formatOrderAmount(subtotalUsd, appSettings), 32)}`,
+          `• Delivery Fee: ${markdownText(deliveryFeeUsd == null ? "Not recorded" : formatOrderAmount(Number(deliveryFeeUsd), appSettings), 32)}`,
+          `• Discount: ${markdownText(discountUsd == null ? "Not recorded" : formatOrderAmount(Number(discountUsd), appSettings), 32)}`,
           "",
-          "<b>💳 PAYMENT</b>",
-          `<b>Method:</b> ${telegramHtmlText(data[0]?.payment_method || "Not recorded", 40)}`,
-          `<b>Status:</b> ${telegramHtmlText(data[0]?.payment_status || "Not recorded", 40)}`,
-          `<b>Transaction reference:</b> ${telegramHtmlText(data[0]?.transaction_reference || "Not recorded", 60)}`,
+          `*GRAND TOTAL: ${markdownText(grandTotalUsd == null ? "Not available" : formatOrderAmount(grandTotalUsd, appSettings), 32)}*`,
           "",
-          "<b>Admin:</b> Open ANGKORA → Admin → Orders to view details, contact the buyer, and update status.",
+          "💳 *PAYMENT*",
+          `• Payment Method: ${markdownText(data[0]?.payment_method || "Not recorded", 60)}`,
+          `• Payment Status: ${markdownText(data[0]?.payment_status || "Not recorded", 60)}`,
+          data[0]?.transaction_reference
+            ? `• Transaction Reference: ${markdownText(data[0].transaction_reference, 80)}`
+            : "",
+          "",
+          "━━━━━━━━━━━━━━━━━━━━",
+          "",
+          "🔔 *ADMIN ACTION*",
+          "Open ANGKORA → Admin → Orders to review and manage this order.",
+          "",
+          "🇰🇭 Thank you for choosing ANGKORA!",
         ].filter(Boolean).join("\n");
-        const username = String(profile.username ?? "").replace(/^@/, "");
-        const contactBuyerUrl = /^[A-Za-z0-9_]{5,32}$/.test(username)
-          ? `https://t.me/${username}`
+        const contactBuyerUrl = /^[A-Za-z0-9_]{5,32}$/.test(savedUsername)
+          ? `https://t.me/${savedUsername}`
           : null;
         const replyMarkup = {
           inline_keyboard: [
