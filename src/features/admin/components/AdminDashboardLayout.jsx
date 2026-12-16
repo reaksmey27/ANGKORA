@@ -85,17 +85,6 @@ function AdminSidebar({
         ))}
       </nav>
       <div className="border-t border-stone-100 p-3">
-        <a
-          href="/"
-          aria-label="View User Website"
-          title={collapsed ? "View User Website" : undefined}
-          className={`mb-1 flex min-h-11 items-center rounded-xl px-3 text-sm text-stone-600 hover:bg-stone-50 hover:text-stone-900 ${
-            collapsed ? "justify-center px-2" : "gap-3"
-          }`}
-        >
-          <Store className="h-4 w-4 shrink-0" />
-          {!collapsed && <span>View User Website</span>}
-        </a>
         <button
           type="button"
           onClick={onSignOut}
