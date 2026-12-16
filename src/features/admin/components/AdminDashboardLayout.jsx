@@ -122,7 +122,7 @@ function AdminDashboardLayout() {
   const currentSection =
     adminSections.find(({ to }) => to === normalizedPath) ?? adminSections[0];
   const adminDisplayName = admin?.display_name?.trim() || "";
-  const adminName = adminDisplayName || admin?.email || "Admin";
+  const adminName = adminDisplayName || "Admin";
   const adminAvatarUrl = admin?.avatar_path
     ? adminSupabase.storage
         .from("marketplace-assets")
@@ -231,16 +231,9 @@ function AdminDashboardLayout() {
               )}
             </span>
             <span className="hidden min-w-0 md:block">
-              {adminDisplayName && (
-                <span className="block truncate text-xs font-semibold text-stone-800">
-                  {adminDisplayName}
-                </span>
-              )}
-              {admin?.email && (
-                <span className="block max-w-40 truncate text-[11px] text-stone-500">
-                  {admin.email}
-                </span>
-              )}
+              <span className="block max-w-40 truncate text-xs font-semibold text-stone-800">
+                {adminName}
+              </span>
             </span>
           </div>
           <a
