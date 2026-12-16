@@ -197,7 +197,12 @@ async function notifyShopOwner(
     });
     const result = await response.json().catch(() => null);
     if (!response.ok || result?.ok !== true) {
-      console.error("Shop-owner order notification failed.");
+      const telegramError = notificationText(result?.description, 200);
+      console.error(
+        "Shop-owner order notification failed:",
+        response.status,
+        telegramError || "Telegram returned no error detail.",
+      );
     }
   } catch {
     // A Telegram notification failure must not undo a successfully saved order.
@@ -911,7 +916,7 @@ Deno.serve(async (request) => {
           `*Order ${markdownText(orderId, 32)}*`,
           `${orderStatusEmoji(savedStatus)} Status: ${markdownText(savedStatus, 40)}`,
           `📅 Date: ${markdownText(formatOrderDate(createdAt), 40)}`,
-          `🕒 Time: ${markdownText(formatOrderTime(createdAt), 24)} (UTC+7)`,
+          `🕒 Time: ${markdownText(formatOrderTime(createdAt), 24)} · ${markdownText("UTC+7")}`,
           "",
           "👤 *CUSTOMER*",
           `• Name: ${markdownText(profile.display_name || "Telegram member", 80)}`,
