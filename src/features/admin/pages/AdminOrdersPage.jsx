@@ -3,6 +3,7 @@ import {
   AlertCircle,
   CalendarClock,
   Check,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
   ClipboardList,
@@ -111,7 +112,37 @@ function OrderDetails({ order, busy, onChangeStatus }) {
     ? `https://maps.google.com/?q=${order.delivery_lat},${order.delivery_lng}`
     : "";
   return (
-    <article className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+    <details className="group border-b border-stone-100 last:border-b-0">
+      <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 transition-colors hover:bg-stone-50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto_auto] sm:px-5">
+        <div className="flex min-w-0 items-center gap-3">
+          <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 sm:flex">
+            <Package className="h-4 w-4" />
+          </span>
+          <div className="min-w-0">
+            <p className="truncate font-mono text-xs font-semibold text-emerald-700">
+              {orderNumber || order.reference_code}
+            </p>
+            <p className="truncate text-sm font-semibold text-stone-900">
+              {order.product_name} <span className="font-medium text-stone-500">× {order.quantity}</span>
+            </p>
+            <p className="truncate text-xs text-stone-500 sm:hidden">
+              {buyerName} · {formatOrderDate(order.created_at)}
+            </p>
+          </div>
+        </div>
+        <p className="hidden min-w-0 truncate text-sm text-stone-700 sm:block">{buyerName}</p>
+        <p className="hidden whitespace-nowrap text-sm text-stone-600 sm:block">{formatOrderDate(order.created_at)}</p>
+        <p className="text-right text-sm font-semibold text-stone-900">
+          {formatPrice(order.item_subtotal_usd)}
+          <span className="block text-[11px] font-normal text-stone-500">item total</span>
+        </p>
+        <div className="flex items-center gap-2">
+          {formatStatus(order.status)}
+          <ChevronDown className="h-4 w-4 shrink-0 text-stone-400 transition-transform group-open:rotate-180" />
+        </div>
+      </summary>
+
+      <article className="mx-3 mb-3 overflow-hidden rounded-xl border border-stone-200 bg-white sm:mx-5">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 px-4 py-4 sm:px-5">
         <div className="min-w-0">
           <p className="break-all font-mono text-xs font-semibold text-emerald-700">{orderNumber || order.reference_code}</p>
@@ -189,7 +220,8 @@ function OrderDetails({ order, busy, onChangeStatus }) {
         <span className="text-xs text-stone-500">Order inquiry · payment is not recorded</span>
         <OrderActions order={order} busy={busy} onChangeStatus={onChangeStatus} />
       </div>
-    </article>
+      </article>
+    </details>
   );
 }
 
@@ -331,7 +363,14 @@ function AdminOrdersPage() {
           <p className="mt-1 text-sm text-stone-500">Buyer product requests will appear here.</p>
         </div>
       ) : (
-        <div className="space-y-3">
+        <div className="overflow-hidden rounded-2xl border border-stone-200 bg-white shadow-sm">
+          <div className="hidden grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto_auto] gap-3 border-b border-stone-200 bg-stone-50 px-5 py-2.5 text-[11px] font-semibold uppercase tracking-wide text-stone-500 sm:grid">
+            <span>Product / Order</span>
+            <span>Buyer</span>
+            <span>Order date</span>
+            <span className="text-right">Subtotal</span>
+            <span>Status</span>
+          </div>
           {orders.map((order) => (
             <OrderDetails key={order.id} order={order} busy={updatingId === order.id} onChangeStatus={changeStatus} />
           ))}
