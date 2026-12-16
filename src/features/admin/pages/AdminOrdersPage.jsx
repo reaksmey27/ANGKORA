@@ -67,6 +67,23 @@ function getBuyerName(order) {
   return order.buyer?.display_name?.trim() || "Telegram buyer";
 }
 
+function OrderProductImage({ src, size = "h-10 w-10" }) {
+  return (
+    <span className={`relative inline-flex ${size} shrink-0 items-center justify-center overflow-hidden rounded-xl bg-emerald-50 text-emerald-700`}>
+      <Package className="h-4 w-4" />
+      {src && (
+        <img
+          src={src}
+          alt=""
+          loading="lazy"
+          onError={(event) => { event.currentTarget.hidden = true; }}
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+      )}
+    </span>
+  );
+}
+
 function OrderActions({ order, busy, onChangeStatus }) {
   const actions = order.status === "Pending Review"
     ? [
@@ -115,9 +132,7 @@ function OrderDetails({ order, busy, onChangeStatus }) {
     <details className="group border-b border-stone-100 last:border-b-0">
       <summary className="grid cursor-pointer list-none grid-cols-[minmax(0,1fr)_auto] items-center gap-3 px-4 py-3 transition-colors hover:bg-stone-50 sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)_minmax(0,1fr)_auto_auto] sm:px-5">
         <div className="flex min-w-0 items-center gap-3">
-          <span className="hidden h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-700 sm:flex">
-            <Package className="h-4 w-4" />
-          </span>
+          <OrderProductImage src={order.product_image_url} size="h-9 w-9 sm:h-10 sm:w-10" />
           <div className="min-w-0">
             <p className="truncate font-mono text-xs font-semibold text-emerald-700">
               {orderNumber || order.reference_code}
@@ -144,14 +159,17 @@ function OrderDetails({ order, busy, onChangeStatus }) {
 
       <article className="mx-3 mb-3 overflow-hidden rounded-xl border border-stone-200 bg-white sm:mx-5">
       <div className="flex flex-wrap items-start justify-between gap-3 border-b border-stone-100 px-4 py-4 sm:px-5">
-        <div className="min-w-0">
-          <p className="break-all font-mono text-xs font-semibold text-emerald-700">{orderNumber || order.reference_code}</p>
-          {orderNumber && <p className="mt-0.5 break-all font-mono text-[10px] text-stone-400">Item ref {order.reference_code}</p>}
-          <h2 className="mt-1 truncate font-semibold text-stone-900">
-            {order.product_name}
-            <span className="ml-2 text-sm font-medium text-stone-500">× {order.quantity}</span>
-          </h2>
-          {order.product_sku && <p className="mt-1 text-xs text-stone-500">SKU: {order.product_sku}</p>}
+        <div className="flex min-w-0 items-center gap-3">
+          <OrderProductImage src={order.product_image_url} size="h-14 w-14" />
+          <div className="min-w-0">
+            <p className="break-all font-mono text-xs font-semibold text-emerald-700">{orderNumber || order.reference_code}</p>
+            {orderNumber && <p className="mt-0.5 break-all font-mono text-[10px] text-stone-400">Item ref {order.reference_code}</p>}
+            <h2 className="mt-1 truncate font-semibold text-stone-900">
+              {order.product_name}
+              <span className="ml-2 text-sm font-medium text-stone-500">× {order.quantity}</span>
+            </h2>
+            {order.product_sku && <p className="mt-1 text-xs text-stone-500">SKU: {order.product_sku}</p>}
+          </div>
         </div>
         {formatStatus(order.status)}
       </div>
